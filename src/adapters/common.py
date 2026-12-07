@@ -1,19 +1,22 @@
-"""Shared code for the ISSP adapters (handbook Step 1.4).
+"""Shared code for the survey adapters (handbook Step 1.4 and 1.5).
 
 Each adapter reads one SPSS file with raw numeric codes (pyreadstat, user_missing=True,
-apply_value_formats=False), keeps GB and US respondents and the substantive question
-variables (plain v1, v2, ...), and writes:
+apply_value_formats=False), keeps the GB and US respondents (plus GB2022 in EVS/WVS) and
+the substantive question variables, and writes:
 
     data/interim/{name}.parquet         long table: respondent_id, module, country, var,
-                                        raw_code, code_class, weight
+                                        raw_code, code_class, weight, weight_untrimmed
     data/interim/{name}.codes.parquet   per-file code table, used to build the mapping
     data/mapping_{module}.csv           one row per (var, code), for checking against the
                                         variable reports
 
 Every code gets a code_class from its value label, never from its number, because missing
-codes differ between files (8/9 and 98/99 in 2016 and 2018; negative codes in 2021). The
-class must also agree with the file's own SPSS missing-value declaration. Anything that
-can't be classified, or that disagrees, stops the run.
+codes differ between files (8/9 and 98/99 in 2016 and 2018; negative codes in 2021 and
+EVS/WVS). The class must also agree with the file's own SPSS missing-value declaration.
+Anything that can't be classified, or that disagrees, stops the run.
+
+`weight` is the file's recommended weight trimmed at 5 (notes/decisions.md, "Weights are
+trimmed at 5"); `weight_untrimmed` is the weight as delivered.
 """
 
 from __future__ import annotations
@@ -31,7 +34,12 @@ ROOT = Path(__file__).resolve().parents[2]
 INTERIM = ROOT / "data" / "interim"
 MAPPING_DIR = ROOT / "data"
 
-COUNTRIES = ("GB", "US")
+COUNTRIES = ("GB", "US")  # the two publics compared
+COUNTRY_ORDER = ("GB", "US", "GB2022")  # GB2022: EVS/WVS Britain 2022, diagnostic only
+
+WEIGHT_CAP = 5.0
+WEIGHT_MAX_ROUNDS = 20
+
 CODE_CLASSES = (
     "substantive",
     "cant_choose",
@@ -60,6 +68,8 @@ MISSING_LABELS: list[tuple[str, re.Pattern]] = [
         ("no_answer", r"no answer(,.*)?"),  # incl. "No answer, no second most influence"
         ("no_answer", r"missing answer"),  # ZA8783 (NatCen web panel), code -11
         ("not_applicable", r"not applicable"),
+        ("not_applicable", r"not asked in survey"),  # EVS/WVS -4
+        ("not_applicable", r"missing: other"),  # EVS/WVS -5 (multiple answers, not available)
         ("not_applicable", r"nap\b.*"),  # "NAP (HU: ...)", "NAP, no mother, ..."
         ("not_applicable", r"nav\b.*"),  # not asked in the listed countries
         ("not_available", r"not available\b.*"),
@@ -79,7 +89,9 @@ COUNTRY_PREFIX = re.compile(r"^([A-Z]{2}(?:\s*,\s*[A-Z]{2})*)\s*:\s*(.*)$")
 
 
 def _normalise(label: str) -> str:
-    return re.sub(r"\s+", " ", label.replace("’", "'").replace("‘", "'")).strip()
+    for quote in ("\u2019", "\u2018", "\u00b4"):  # ’ ‘ ´ (EVS/WVS writes "Don´t know")
+        label = label.replace(quote, "'")
+    return re.sub(r"\s+", " ", label).strip()
 
 
 def split_label(label: str) -> tuple[list[str] | None, str]:
@@ -130,44 +142,51 @@ def classify_label(label: str, user_missing: bool) -> str:
 
 @dataclass(frozen=True)
 class Source:
-    name: str  # adapter name, also the output file stem: issp2016, issp2021_gb, ...
-    module: str  # issp2016, issp2018, issp2021
+    name: str  # adapter name, also the output file stem: issp2016, issp2021_gb, evs_wvs, ...
+    module: str  # issp2016, issp2018, issp2021, evs_wvs
     path: Path
     weight_var: str
-    country_var: str | None  # c_alphan in the integrated files; None if single-country
-    country_codes: dict[str, str]  # value of country_var -> GB / US
+    country_var: str | None  # c_alphan / cntry_y; None if single-country
+    country_codes: dict  # value of country_var -> GB / US / GB2022
     fixed_country: str | None = None  # for single-country files
-    exclude_vars: frozenset[str] = field(default_factory=frozenset)  # by lower-case name
+    exclude_vars: frozenset[str] = field(default_factory=frozenset)  # by output name
     extra_vars: tuple[str, ...] = ()  # read for the adapter's own report
+    id_var: str = "CASEID"
+    mode_var: str = "MODE"
+    question_var: re.Pattern = QUESTION_VAR  # which variables are questions
+    lowercase_vars: bool = True  # ISSP: V53 -> v53. EVS/WVS keeps A001, E069_01, ...
+
+    def out_name(self, var: str) -> str:
+        return var.lower() if self.lowercase_vars else var
 
 
 def _is_user_missing(meta, var: str, code: float) -> bool:
     return any(r["lo"] <= code <= r["hi"] for r in meta.missing_ranges.get(var, []))
 
 
-def question_vars(meta, exclude: frozenset[str]) -> list[str]:
-    """Plain vN variables (original spelling), in file order, minus the excluded ones."""
+def question_vars(src: Source, meta) -> list[str]:
+    """Question variables (original spelling), in file order, minus the excluded ones."""
     return [
         v
         for v in meta.column_names
-        if QUESTION_VAR.fullmatch(v) and v.lower() not in exclude
+        if src.question_var.fullmatch(v) and src.out_name(v) not in src.exclude_vars
     ]
 
 
 def read_source(src: Source, limit: int | None = None):
-    """Read the file. Returns (wide GB/US dataframe, metadata, question vars in file order)."""
+    """Read the file. Returns (wide dataframe of kept respondents, metadata, question vars)."""
     _, meta = pyreadstat.read_sav(src.path, metadataonly=True, user_missing=True)
-    qvars = question_vars(meta, src.exclude_vars)
+    qvars = question_vars(src, meta)
     if limit is not None:
         qvars = qvars[:limit]
-    id_vars = ["CASEID", src.weight_var, *([src.country_var] if src.country_var else [])]
-    usecols = list(dict.fromkeys([*id_vars, "MODE", *src.extra_vars, *qvars]))
+    id_vars = [src.id_var, src.weight_var, *([src.country_var] if src.country_var else [])]
+    usecols = list(dict.fromkeys([*id_vars, src.mode_var, *src.extra_vars, *qvars]))
     df, meta = pyreadstat.read_sav(
         src.path, usecols=usecols, user_missing=True, apply_value_formats=False
     )
 
     if src.country_var:
-        df = df[df[src.country_var].isin(src.country_codes)].copy()
+        df = df[df[src.country_var].isin(list(src.country_codes))].copy()
         df["country"] = df[src.country_var].map(src.country_codes)
     else:
         df["country"] = src.fixed_country
@@ -178,24 +197,30 @@ def read_source(src: Source, limit: int | None = None):
     return df, meta, qvars
 
 
-def respondent_ids(df: pd.DataFrame, module: str) -> pd.Series:
-    caseid = df["CASEID"]
+def countries_in(df: pd.DataFrame) -> list[str]:
+    present = set(df["country"])
+    return [c for c in COUNTRY_ORDER if c in present]
+
+
+def respondent_ids(df: pd.DataFrame, src: Source) -> pd.Series:
+    caseid = df[src.id_var]
     if caseid.dtype.kind == "f":
         if not (caseid == caseid.round()).all():
-            raise ClassificationError("CASEID has non-integer values")
+            raise ClassificationError(f"{src.id_var} has non-integer values")
         caseid = caseid.astype("int64")
-    ids = module + "-" + df["country"] + "-" + caseid.astype(str)
+    ids = src.module + "-" + df["country"] + "-" + caseid.astype(str).str.strip()
     if ids.duplicated().any():
         raise ClassificationError(f"duplicate respondent ids: {ids[ids.duplicated()].head().tolist()}")
     return ids
 
 
 def code_table(src: Source, df: pd.DataFrame, meta, qvars: Sequence[str]) -> pd.DataFrame:
-    """One row per (var, code, country): labelled codes plus any code seen in GB/US data."""
+    """One row per (var, code, country): labelled codes plus any code seen in the kept data."""
+    countries = countries_in(df)
     rows = []
-    for var in qvars:
+    for order, var in enumerate(qvars):
         labels = meta.variable_value_labels.get(var, {})
-        counts = {c: df.loc[df["country"] == c, var].value_counts() for c in COUNTRIES}
+        counts = {c: df.loc[df["country"] == c, var].value_counts() for c in countries}
         observed = set().union(*(s.index for s in counts.values()))
         if df[var].isna().any():
             raise ClassificationError(f"{src.name} {var}: system-missing values")
@@ -205,72 +230,118 @@ def code_table(src: Source, df: pd.DataFrame, meta, qvars: Sequence[str]) -> pd.
             if code not in labels:
                 raise ClassificationError(f"{src.name} {var}: code {code:g} has no value label")
             label = labels[code]
+            missing = _is_user_missing(meta, var, code)
             try:
-                cls = classify_label(label, _is_user_missing(meta, var, code))
+                cls = classify_label(label, missing)
             except ClassificationError as e:
                 raise ClassificationError(f"{src.name} {var} code {code:g}: {e}") from None
-            countries, _ = split_label(label)
-            foreign_only = countries is not None and not set(countries) & set(COUNTRIES)
-            for country in COUNTRIES:
+            prefix, _ = split_label(label)
+            foreign_only = prefix is not None and not set(prefix) & set(COUNTRIES)
+            for country in countries:
                 n = int(counts[country].get(code, 0))
                 if n and foreign_only:
                     raise ClassificationError(
-                        f"{src.name} {var} code {code:g} ({label!r}) is for {countries} "
+                        f"{src.name} {var} code {code:g} ({label!r}) is for {prefix} "
                         f"but {n} {country} respondents have it"
                     )
-                if country not in set(df["country"]):
-                    continue
                 rows.append(
                     {
                         "module": src.module,
                         "source": src.name,
                         "country": country,
-                        "var": var.lower(),
+                        "var": src.out_name(var),
+                        "var_order": order,
                         "var_label": meta.column_names_to_labels.get(var) or "",
                         "code": int(code),
                         "value_label": label,
                         "code_class": cls,
-                        "spss_missing": _is_user_missing(meta, var, code),
+                        "spss_missing": missing,
                         "n": n,
                     }
                 )
     return pd.DataFrame(rows)
 
 
+# --- Weights ------------------------------------------------------------------------------
+
+
+def trim_weights(
+    w: pd.Series, cap: float = WEIGHT_CAP, max_rounds: int = WEIGHT_MAX_ROUNDS
+) -> tuple[pd.Series, int]:
+    """Rescale to mean 1, cap at `cap`, and repeat until the maximum is at most `cap`.
+
+    Apply within one country. Returns (trimmed weights, rounds used). Each round rescales to
+    mean 1 and, if the maximum is still above `cap`, caps. The cap-and-rescale cycle only
+    approaches `cap` from above, so after `max_rounds` rounds the weights are returned
+    rescaled to mean 1 with a maximum that can be a hair above `cap` (the report prints it).
+    """
+    w = w.astype("float64")
+    if w.isna().any() or (w <= 0).any():
+        raise ClassificationError("weights must be present and positive before trimming")
+    for rounds in range(1, max_rounds + 1):
+        w = w / w.mean()
+        if w.max() <= cap or rounds == max_rounds:
+            return w, rounds
+        w = w.clip(upper=cap)
+    raise AssertionError("unreachable")
+
+
+def trimmed_by_country(df: pd.DataFrame, weight_var: str) -> tuple[pd.Series, dict[str, int]]:
+    out, rounds = [], {}
+    for country, w in df.groupby("country")[weight_var]:
+        trimmed, r = trim_weights(w)
+        out.append(trimmed)
+        rounds[country] = r
+    return pd.concat(out).reindex(df.index), rounds
+
+
+def kish_n(w: pd.Series) -> float:
+    return float(w.sum() ** 2 / (w**2).sum())
+
+
+# --- Long table and mapping ---------------------------------------------------------------
+
+
 def long_table(src: Source, df: pd.DataFrame, qvars: Sequence[str], codes: pd.DataFrame) -> pd.DataFrame:
-    weights = df[src.weight_var]
-    if weights.isna().any() or (weights <= 0).any():
+    raw = df[src.weight_var]
+    if raw.isna().any() or (raw <= 0).any():
         raise ClassificationError(f"{src.name}: missing or non-positive {src.weight_var}")
+    trimmed, _ = trimmed_by_country(df, src.weight_var)
     base = pd.DataFrame(
         {
-            "respondent_id": respondent_ids(df, src.module),
+            "respondent_id": respondent_ids(df, src),
             "module": src.module,
             "country": df["country"],
-            "weight": weights.astype("float64"),
+            "weight": trimmed,
+            "weight_untrimmed": raw.astype("float64"),
         }
     )
-    long = (
-        pd.concat([base, df[list(qvars)].rename(columns=str.lower)], axis=1)
-        .melt(id_vars=list(base.columns), var_name="var", value_name="raw_code")
+    answers = df[list(qvars)].rename(columns=src.out_name)
+    long = pd.concat([base, answers], axis=1).melt(
+        id_vars=list(base.columns), var_name="var", value_name="raw_code"
     )
     long["raw_code"] = long["raw_code"].astype("int64")
     classes = codes[["country", "var", "code", "code_class"]].rename(columns={"code": "raw_code"})
     long = long.merge(classes, on=["country", "var", "raw_code"], how="left", validate="many_to_one")
     if long["code_class"].isna().any():
         raise ClassificationError(f"{src.name}: rows without a code class")
-    cols = ["respondent_id", "module", "country", "var", "raw_code", "code_class", "weight"]
-    return long[cols].sort_values(["var", "respondent_id"], kind="stable").reset_index(drop=True)
+    cols = [
+        "respondent_id", "module", "country", "var", "raw_code", "code_class",
+        "weight", "weight_untrimmed",
+    ]
+    return long[cols].reset_index(drop=True)
 
 
 def write_mapping(module: str, interim_dir: Path, mapping_dir: Path) -> Path:
     """data/mapping_{module}.csv from every code table of that module found in interim_dir.
 
-    GB and US columns are separate because in 2021 they come from different files, whose
-    labels (and so possibly classes) can differ.
+    Each country has its own label, class and n columns, because in 2021 GB and US come from
+    different files whose labels (and so possibly classes) can differ.
     """
     parts = [pd.read_parquet(p) for p in sorted(interim_dir.glob("*.codes.parquet"))]
     codes = pd.concat(parts)
     codes = codes[codes["module"] == module]
+    order = codes.groupby("var")["var_order"].min()
     wide = codes.pivot_table(
         index=["var", "code"],
         columns="country",
@@ -278,42 +349,41 @@ def write_mapping(module: str, interim_dir: Path, mapping_dir: Path) -> Path:
         aggfunc="first",
     )
     wide.columns = [f"{field}_{country.lower()}" for field, country in wide.columns]
-    for c in COUNTRIES:
-        for field in ("var_label", "value_label", "code_class", "n"):
-            if f"{field}_{c.lower()}" not in wide.columns:
-                wide[f"{field}_{c.lower()}"] = pd.NA
+    countries = [c for c in COUNTRY_ORDER if c in set(codes["country"]) or c in COUNTRIES]
+    for c in countries:
+        for fld in ("var_label", "value_label", "code_class", "n"):
+            if f"{fld}_{c.lower()}" not in wide.columns:
+                wide[f"{fld}_{c.lower()}"] = pd.NA
     wide = wide.reset_index()
-    wide["_order"] = wide["var"].str[1:].astype(int)
+    wide["_order"] = wide["var"].map(order)
     wide = wide.sort_values(["_order", "code"]).drop(columns="_order")
-    wide["n_gb"] = wide["n_gb"].fillna(0).astype(int)
-    wide["n_us"] = wide["n_us"].fillna(0).astype(int)
-    out = wide[
-        [
-            "var", "code",
-            "value_label_gb", "value_label_us",
-            "code_class_gb", "code_class_us",
-            "n_gb", "n_us",
-            "var_label_gb", "var_label_us",
-        ]
-    ]
+    cols = ["var", "code"]
+    for fld in ("value_label", "code_class", "n"):
+        cols += [f"{fld}_{c.lower()}" for c in countries]
+    cols += [f"var_label_{c.lower()}" for c in countries]
+    for c in countries:
+        wide[f"n_{c.lower()}"] = wide[f"n_{c.lower()}"].fillna(0).astype(int)
     path = mapping_dir / f"mapping_{module}.csv"
-    out.to_csv(path, index=False)
+    wide[cols].to_csv(path, index=False)
     return path
 
 
-# --- Weights and mode report --------------------------------------------------------------
-
-
-def kish_n(w: pd.Series) -> float:
-    return float(w.sum() ** 2 / (w**2).sum())
+# --- Reports ------------------------------------------------------------------------------
 
 
 def weight_report(src: Source, df: pd.DataFrame) -> str:
-    lines = [f"weights ({src.weight_var}):"]
-    lines.append(f"  {'country':7} {'n':>6} {'min':>8} {'max':>8} {'mean':>8} {'Kish n':>9}")
-    for country, w in df.groupby("country")[src.weight_var]:
+    trimmed, rounds = trimmed_by_country(df, src.weight_var)
+    lines = [f"weights ({src.weight_var}; trimmed = mean 1, cap {WEIGHT_CAP:g}):"]
+    lines.append(
+        f"  {'country':7} {'n':>6} {'min':>8} {'max':>8} {'mean':>7} {'Kish n':>8}"
+        f" | {'trimmed max':>11} {'Kish n':>8} {'rounds':>6} {'capped':>6}"
+    )
+    for country in countries_in(df):
+        mask = df["country"] == country
+        w, t = df.loc[mask, src.weight_var], trimmed[mask]
         lines.append(
-            f"  {country:7} {len(w):>6} {w.min():>8.4f} {w.max():>8.4f} {w.mean():>8.4f} {kish_n(w):>9.1f}"
+            f"  {country:7} {len(w):>6} {w.min():>8.4f} {w.max():>8.4f} {w.mean():>7.4f} {kish_n(w):>8.1f}"
+            f" | {t.max():>11.6f} {kish_n(t):>8.1f} {rounds[country]:>6} {int((t >= WEIGHT_CAP - 1e-9).sum()):>6}"
         )
     return "\n".join(lines)
 
@@ -321,12 +391,12 @@ def weight_report(src: Source, df: pd.DataFrame) -> str:
 def distribution_report(df: pd.DataFrame, meta, var: str) -> str:
     labels = meta.variable_value_labels.get(var, {})
     lines = [f"{var} ({meta.column_names_to_labels.get(var)}):"]
-    for country, sub in df.groupby("country"):
+    for country in countries_in(df):
+        sub = df[df["country"] == country]
         counts = sub[var].value_counts().sort_index()
         lines.append(f"  {country} (n={len(sub)})")
         for code, n in counts.items():
-            share = n / len(sub)
-            lines.append(f"    {code:>5g}  {n:>5}  {share:6.1%}  {labels.get(code, '(no label)')}")
+            lines.append(f"    {code:>5g}  {n:>5}  {n / len(sub):6.1%}  {labels.get(code, '(no label)')}")
     return "\n".join(lines)
 
 
@@ -334,7 +404,7 @@ def distribution_report(df: pd.DataFrame, meta, var: str) -> str:
 
 
 def run(src: Source, argv: Sequence[str] | None = None, extra_report=None) -> pd.DataFrame:
-    parser = argparse.ArgumentParser(description=f"ISSP adapter: {src.name} ({src.path.name})")
+    parser = argparse.ArgumentParser(description=f"Survey adapter: {src.name} ({src.path.name})")
     parser.add_argument("--limit", type=int, help="only the first N question variables")
     parser.add_argument("--out-dir", type=Path, help="default data/interim (data/interim/limitN with --limit)")
     parser.add_argument("--mapping-dir", type=Path, help="default data/ (the out dir with --limit)")
@@ -357,7 +427,7 @@ def run(src: Source, argv: Sequence[str] | None = None, extra_report=None) -> pd
     print(f"question vars: {len(qvars)} ({qvars[0]} to {qvars[-1]}); rows: {len(long)}")
     print("code classes:", long["code_class"].value_counts().to_dict())
     print(weight_report(src, df))
-    print(distribution_report(df, meta, "MODE"))
+    print(distribution_report(df, meta, src.mode_var))
     if extra_report:
         print(extra_report(df, meta))
     print(f"wrote {out_dir / (src.name + '.parquet')} and {mapping}")

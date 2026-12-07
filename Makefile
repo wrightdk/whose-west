@@ -1,7 +1,11 @@
 .PHONY: items prompts run score report reproduce
 
+ADAPTERS = issp2016 issp2018 issp2021 issp2021_gb evs_wvs
+
+# Step 1: survey files -> data/interim/ -> distributions and data/items_draft.csv
 items:
-	@echo "not yet implemented"
+	@for a in $(ADAPTERS); do uv run python -m src.adapters.$$a || exit 1; done
+	uv run python -m src.build_distributions
 
 prompts:
 	@echo "not yet implemented"
