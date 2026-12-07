@@ -11,3 +11,8 @@ __pycache__/
 
 # macOS
 .DS_Store
+
+# Derived survey data (rebuilt by the adapters)
+data/interim/
+# Item-level GB/US counts: not published until GESIS confirms (handbook Step 0.3)
+data/mapping_*.csv
