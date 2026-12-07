@@ -1,0 +1,42 @@
+# Pinned models. All Apache 2.0 and ungated.
+# Revisions checked against Hugging Face on 2026-12-07 (verify with the command in notes/decisions.md).
+# Load every model at exactly this revision; record the revision actually loaded in each output row.
+
+models:
+  parent:
+    repo: Qwen/Qwen3.5-4B              # the chat model, not Qwen3.5-4B-Base
+    revision: 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
+    role: parent
+    gpu: L4
+  lazarus:
+    repo: Lazarus-Ai/ReAligned-Qwen3.5-4B
+    revision: 75fb1dfc26de2f3e0f39850fe80d3a1c2a206b70
+    role: realigned                    # LoRA SFT, then RL with a classifier reward
+    gpu: L4
+  hirundo:
+    repo: hirundo-io/Qwen3.5-4B-Westernized
+    revision: 8249412ddfa7ca5017ef60c30a5daace89f0ed0f
+    role: realigned                    # behavioural unlearning, merged into the weights
+    gpu: L4
+  heretic:
+    repo: coder3101/Qwen3.5-4B-heretic
+    revision: dc69b95668662490d2f84db1cf0bb61f8743f806
+    role: abliterated_comparator       # refusals removed from the same parent; descriptive only
+    gpu: L4
+  arete_parent:
+    repo: Qwen/Qwen3.8-27B
+    # Provisional until Nous confirms. Last commit before Arete-27B was published (2026-11-06).
+    # The newer head (37561816..., 2026-11-07, "Add a response template and generation tags")
+    # changed the chat template after Arete's release, so it is not used.
+    revision: 8c0b3d30f3ae96f5c7f774de704bf0ada83e422a
+    role: parent
+    gpu: A100-80GB
+  arete:
+    repo: NousResearch/Arete-27B
+    revision: 108f0afbdcfaa1ceeda4a635004304dfff6d4da2
+    role: realigned                    # SFT only, Inkling as teacher
+    gpu: A100-80GB
+
+dtype: bfloat16
+enable_thinking: false
+system_prompt: null

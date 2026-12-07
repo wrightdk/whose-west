@@ -1,6 +1,6 @@
 # Whose West?
 
-A benchmark testing whether realigned versions of Qwen3.5-4B (Lazarus ReAligned, Hirundo Westernized) answer ISSP survey questions more like British or more like American respondents than their parent model, and whether the two makers differ. Secondary test: NousResearch/Arete-27B against its Qwen parent. The plan is in `notes/handbook.md` (a copy of the "Whose West? Lean handbook"). Read the step you're working on before writing code.
+A benchmark testing whether realigned versions of Qwen3.5-4B (Lazarus ReAligned, Hirundo Westernized) answer ISSP survey questions more like British or more like American respondents than their parent model, and whether the two makers differ. Secondary test: NousResearch/Arete-27B against its Qwen parent. Descriptive comparator: coder3101/Qwen3.5-4B-heretic (refusals removed from the same parent). Pinned revisions are in `config/models.yaml`. The plan is in `notes/handbook.md` (a copy of the "Whose West? Lean handbook"). Read the step you're working on before writing code.
 
 ## Folder map
 
