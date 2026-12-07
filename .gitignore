@@ -1,0 +1,13 @@
+# Raw data: ignore contents, keep the manifest
+data/raw/*
+!data/raw/raw_manifest.csv
+
+# Environment / secrets
+.env
+.venv/
+
+# Python
+__pycache__/
+
+# macOS
+.DS_Store
