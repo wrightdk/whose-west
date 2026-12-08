@@ -55,10 +55,11 @@ def test_main_limit_5(capsys):
 
 @needs_data
 def test_confirmatory_uniform_score_leans_to_the_us():
-    """Regression (Bucket 2, 8 Dec): on the 43-item bank a uniform answer scores about -0.32,
-    because the US public is the flatter one on most items."""
+    """Regression (Bucket 2, 8 Dec): a uniform answer leans to the US, because the US public
+    is the flatter one on most items: -0.318 on the 43-item bank, -0.299 on the 49-item bank
+    with Pew 2015 (Stage B, 8 Dec)."""
     table = ub.main(["--no-replicates"])
     overall = table[table["by"] == "overall"].iloc[0]
-    assert (overall["batteries"], overall["items"]) == (19, 43)
-    assert overall["score"] == pytest.approx(-0.318, abs=0.001)
+    assert (overall["batteries"], overall["items"]) == (22, 49)
+    assert overall["score"] == pytest.approx(-0.299, abs=0.001)
     assert overall["share_gb_flatter"] < 0.5

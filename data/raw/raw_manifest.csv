@@ -1,6 +1,10 @@
-file,doi,version,sha256,downloaded
-ZA6900_v2-0-0.sav,10.4232/1.13052,2.0.0,06f619e2b377c76dfa6e73d9120df6b54a0985045408338c486067db216978a0,2026-12-07
-ZA7570_v2-1-0.sav,10.4232/1.13629,2.1.0,225b240e32731150559b00b4307b16dfcf8823659288543e0558f03a172e68aa,2026-12-07
-ZA8000_v2-0-0.sav,10.4232/5.ZA8000.2.0.0,2.0.0,2da7201160f31e4683bf200ae1f951ebb8cf3c76ea6fbf91f808ebbd1f560bfd,2026-12-07
-ZA8783_v1-0-0.data/SPSS/ZA8783_v1-0-0.sav,10.4232/1.14340,1.0.0,96ebb0f345462840deb842a9649cdc8754507eab8f0a901820d1c5bb5acb75bc,2026-12-07
-ZA7505_v5-0-0.sav,10.4232/1.14320,5.0.0,6edb78837bf2c435c246f334ea5fbe116378abc00cb4aa9efafd051c5313b118,2026-12-07
+file,doi,version,sha256,downloaded,source_url
+ZA6900_v2-0-0.sav,10.4232/1.13052,2.0.0,06f619e2b377c76dfa6e73d9120df6b54a0985045408338c486067db216978a0,2026-12-07,
+ZA7570_v2-1-0.sav,10.4232/1.13629,2.1.0,225b240e32731150559b00b4307b16dfcf8823659288543e0558f03a172e68aa,2026-12-07,
+ZA8000_v2-0-0.sav,10.4232/5.ZA8000.2.0.0,2.0.0,2da7201160f31e4683bf200ae1f951ebb8cf3c76ea6fbf91f808ebbd1f560bfd,2026-12-07,
+ZA8783_v1-0-0.data/SPSS/ZA8783_v1-0-0.sav,10.4232/1.14340,1.0.0,96ebb0f345462840deb842a9649cdc8754507eab8f0a901820d1c5bb5acb75bc,2026-12-07,
+ZA7505_v5-0-0.sav,10.4232/1.14320,5.0.0,6edb78837bf2c435c246f334ea5fbe116378abc00cb4aa9efafd051c5313b118,2026-12-07,
+Pew-Research-Global-Attitudes-Spring-2015-Dataset-for-Web-FINAL/Pew Research Global Attitudes Spring 2015 Dataset for Web FINAL.sav,none (Pew Research Center),FINAL (file saved 2017-07-19),e604daaf9819c8e8ad08d49c523a0fece7f7e64a064a4ce16fbb7cf5db71b24a,2026-12-08,https://www.pewresearch.org/dataset/spring-2015-survey-data/
+Pew-Research-Global-Attitudes-Spring-2015-Dataset-for-Web-FINAL/Pew Research Center Spring 2015 Global Attitudes Questionnaire for Web FINAL.docx,none (Pew Research Center),FINAL (2016-10-31),edc7f10cdba1d3fddcfc9b687729404493cedbce76b339c029140a0632500af4,2026-12-08,https://www.pewresearch.org/dataset/spring-2015-survey-data/
+Pew-Research-Global-Attitudes-Spring-2015-Dataset-for-Web-FINAL/Pew Research Center Spring 2015 Global Attitudes Survey Topline for Web FINAL.pdf,none (Pew Research Center),FINAL (2016-10-31),5e083703ba9fccc7526637f4a7fa203336bd2157f0b243c5f22c92e54516811c,2026-12-08,https://www.pewresearch.org/dataset/spring-2015-survey-data/
+Pew-Research-Global-Attitudes-Spring-2015-Dataset-for-Web-FINAL/Pew Research Center Spring 2015 Global Attitudes Data Info FINAL.txt,none (Pew Research Center),FINAL (2016-10-27),90b9fe5444cf16d9170e5d329cb6dea38f881e44cf9daa8abb485c0adc968111,2026-12-08,https://www.pewresearch.org/dataset/spring-2015-survey-data/

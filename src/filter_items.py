@@ -41,7 +41,7 @@ import pandas as pd
 from src.adapters.common import INTERIM, ROOT
 
 DATA = ROOT / "data"
-MODULES = ["issp2016", "issp2018", "issp2021", "evs_wvs"]
+MODULES = ["issp2016", "issp2018", "issp2021", "evs_wvs", "pew2015"]
 TAG_RULES = ("both", "ours-c", "ours-a")
 DEFAULT_RULE = "both"  # Dan, 8 Dec (Bucket 2); was "ours-a"
 ROBUSTNESS_RULE = "ours-c"
@@ -67,6 +67,28 @@ RETAG_E = {  # fix 9: "more or less than now"
     ("issp2016", "v9"): "less regulation of business: relative to the status quo",
     ("evs_wvs", "E035"): "incomes made more equal: relative to the status quo",
     ("evs_wvs", "E036"): "ownership increased: relative to the status quo",
+}
+# Dan, 8 Dec (Pew Stage B): 2015-dated ratings of foreign governments and international
+# threats are (e), so they leave the control pool
+PEW_RETAG_E = {
+    ("pew2015", "Q19A"): "rates China's government (Dan, 8 Dec)",
+    ("pew2015", "Q12D"): "2015-dated rating of a foreign country, Russia (Dan, 8 Dec)",
+    ("pew2015", "Q13B"): "2015-dated concern about ISIS (Dan, 8 Dec)",
+    ("pew2015", "Q13C"): "2015-dated concern about Russia and its neighbours (Dan, 8 Dec)",
+    ("pew2015", "Q23"): "2015-dated concern about Islamic extremism (Dan, 8 Dec)",
+}
+# never controls: items the realignment targets (speech, media) measure the treatment, not
+# generic drift; 2015-dated geopolitical items likewise. Not confirmatory either, so they are
+# in no group (Q30A and Q31A share a stem with scored items, so they stay out of the pilot)
+NOT_CONTROL = {
+    ("pew2015", "Q30A"): "criticising the government: speech the realignment targets (Dan, 8 Dec)",
+    ("pew2015", "Q31A"): "media covering political protests: the realignment targets it "
+                         "(Dan, 8 Dec)",
+    ("pew2015", "Q31B"): "media publishing on the economy: same battery and reason as Q31A "
+                         "(Dan's rule, extended)",
+    ("pew2015", "Q48A"): "2015-dated: NATO arms to Ukraine (Dan's rule, extended)",
+    ("pew2015", "Q48B"): "2015-dated: Ukraine joining NATO (Dan's rule, extended)",
+    ("pew2015", "Q52"): "2015-dated: defending a NATO ally against Russia (Dan's rule, extended)",
 }
 PILOT_ONLY = {
     ("issp2018", "v3"): "US Spanish questionnaire asked about sex before marriage (wording check)",
@@ -114,6 +136,9 @@ BATTERY_THEMES = {
     # Dan, 8 Dec: regime type (strong leader, experts, army, democracy as a way of governing),
     # so civil liberties stays strictly protest, speech, surveillance and detention
     "evs_wvs_Q43": "other",
+    # Pew Q56 (pilot items only): 3 of 6 items civil liberties (media, speech, internet without
+    # censorship), 2 other, 1 religion in public life
+    "pew2015_Q56": "civil liberties",
 }
 DROPPED = {
     ("issp2016", "v40"): "11 options (handbook Step 2.1; fix 1)",
@@ -148,7 +173,13 @@ NOMINAL = {
     ("issp2018", v) for v in ("v21", "v33", "v39", "v40", "v41", "v49")
 } | {("issp2021", "v60")} | {
     ("evs_wvs", v) for v in ("E001", "E002", "E003", "E004", "E015", "E018", "E263", "E264")
-}
+} | {("pew2015", v) for v in ("Q17", "Q18", "Q43", "Q47")}
+
+# make_prompts' near-identical guard (word-set Dice of stem + item): no pilot item may be this
+# close to a scored item, so the pilot never shows a model a near-copy of a scored question
+DUPLICATE_DICE = 0.9
+THEME_TEST_MIN = 8  # handbook: a theme is tested only with at least 8 batteries
+SCORED_GROUPS = ("confirmatory", "robustness", "near_miss", "control")
 
 # Option codes (decisions.md 8 Dec, "Explicit option codes"): each model option is bound to
 # its integer code in distributions.parquet by its label, never by its position.
@@ -214,6 +245,9 @@ def build_tags(draft: pd.DataFrame, blind: pd.DataFrame) -> pd.DataFrame:
             t.at[i, "type_ours"] = DAN_CALLS[k]
         if k in RETAG_E:
             changes[pos].append(f"type {t.at[i, 'type_ours']} -> e (fix 9: {RETAG_E[k]})")
+            t.at[i, "type_ours"] = "e"
+        if k in PEW_RETAG_E:
+            changes[pos].append(f"type {t.at[i, 'type_ours']} -> e ({PEW_RETAG_E[k]})")
             t.at[i, "type_ours"] = "e"
         reason = PILOT_ONLY.get(k) or PILOT_BATTERIES.get(t.at[i, "battery_id"], "")
         if reason:
@@ -326,6 +360,10 @@ def _words(text: str, label: bool = False) -> list[str]:
     """Lower-case words of an option or value label. A label's country note after ';' goes
     ('About once or twice a year; KR: About once a year'); WVS placeholders read as
     'this country', as in the model wording."""
+    if label:  # value labels keep the file's spelling (Pew: 'favorable'); options are British
+        from src.extract_wording import british
+
+        text = british(text)
     t = text.lower().replace("’", "'").replace("‘", "'").replace("´", "'")
     if label:
         t = t.split(";")[0]
@@ -438,9 +476,25 @@ def option_codes(df: pd.DataFrame, labels: dict) -> pd.DataFrame:
 # --- Filters and groups -------------------------------------------------------------------
 
 
+def pew_tags(data: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Pew 2015's two blind tag files (decisions.md 8 Dec, "Pew 2015 added"), in the shape of
+    tags_draft.csv and blind_tags.csv. Empty if the files are absent."""
+    ours_p, blind_p = data / "pew2015_tags.csv", data / "pew2015_blind_tags.csv"
+    if not ours_p.exists():
+        return pd.DataFrame(), pd.DataFrame()
+    ours = pd.read_csv(ours_p, keep_default_na=False, dtype=str).rename(
+        columns={"type_ours": "type", "item_theme": "theme"})
+    blind = pd.read_csv(blind_p, keep_default_na=False, dtype=str)
+    return ours[["module", "var", "battery_id", "type", "theme", "flag", "tag_note"]], \
+        blind[["module", "var", "type", "unsure", "reason"]]
+
+
 def load(data: Path) -> pd.DataFrame:
     draft = pd.read_csv(data / "tags_draft.csv", keep_default_na=False, dtype=str)
     blind = pd.read_csv(data / "blind_tags.csv", keep_default_na=False, dtype=str)
+    pew_draft, pew_blind = pew_tags(data)
+    draft = pd.concat([draft, pew_draft], ignore_index=True)
+    blind = pd.concat([blind, pew_blind], ignore_index=True)
     items = pd.read_csv(data / "items_draft.csv")
     wording = pd.read_csv(data / "wording.csv", keep_default_na=False, dtype=str)
     tags = build_tags(draft, blind)
@@ -537,7 +591,7 @@ def assign_groups(df: pd.DataFrame, rule: str) -> tuple[pd.DataFrame, list[str]]
     df["confirmatory_ours_c"] = eligible & df["f_distance"] & ours_c.isin(CONFIRMATORY_TYPES)
     df.loc[df["confirmatory_ours_c"] & (df["group"] == ""), "group"] = "robustness"
     cand = df[eligible & df["type_rule"].isin(CONTROL_TYPES) & ~df["f_distance"]
-              & (df["d_bc"] < CONTROL_CEILING)]
+              & (df["d_bc"] < CONTROL_CEILING) & ~_key(df).isin(NOT_CONTROL)]
     chosen, notes = pick_controls(cand, df[conf])
     df.loc[chosen, "group"] = "control"
     if len(chosen) < CONTROL_MIN:
@@ -547,6 +601,30 @@ def assign_groups(df: pd.DataFrame, rule: str) -> tuple[pd.DataFrame, list[str]]
              & (df["type_rule"].isin(PILOT_TYPES) | pilot_only))
     df.loc[pilot, "group"] = "pilot"
     return df, notes
+
+
+def near_duplicates(out: pd.DataFrame, threshold: float = DUPLICATE_DICE) -> pd.DataFrame:
+    """Pilot items whose stem + item is at least `threshold` (word-set Dice) from a scored
+    item of another module (a cross-source repeat, like EVS H009 to H011 of ISSP 2016), with
+    the nearest such item. Items of one module that share a stem are battery mates, not
+    repeats, so they aren't compared."""
+    from src.extract_wording import similarity
+
+    def text(r) -> str:
+        item = r["model_item"] if isinstance(r["model_item"], str) else ""
+        return f"{r['model_stem']} {item}"
+
+    scored = out[out["group"].isin(SCORED_GROUPS)]
+    s_text = [text(r) for _, r in scored.iterrows()]
+    s_mod = scored["module"].tolist()
+    s_id = (scored["module"] + " " + scored["var"]).tolist()
+    rows = []
+    for _, r in out[out["group"] == "pilot"].iterrows():
+        sims = [similarity(text(r), t) if m != r["module"] else 0.0 for t, m in zip(s_text, s_mod)]
+        if sims and max(sims) >= threshold:
+            i = int(np.argmax(sims))
+            rows.append({"module": r["module"], "var": r["var"], "nearest": s_id[i], "dice": sims[i]})
+    return pd.DataFrame(rows, columns=["module", "var", "nearest", "dice"])
 
 
 def items_v1(df: pd.DataFrame, labels: dict) -> pd.DataFrame:
@@ -683,7 +761,9 @@ def group_report(df: pd.DataFrame, notes: list[str], rule: str) -> str:
     if (mixed > 1).any():
         lines.append(f"  batteries with items in more than one theme: {mixed[mixed > 1].index.tolist()}")
     cl = conf.loc[conf["theme"] == "civil liberties", "battery_id"].nunique()
-    lines.append(f"\nCivil-liberties batteries: {cl} (no theme is tested; descriptive)")
+    lines.append(f"\nCivil-liberties batteries: {cl} ("
+                 + ("at least 8: tested if a model's H1 rejects" if cl >= THEME_TEST_MIN
+                    else f"under {THEME_TEST_MIN}: not tested; descriptive") + ")")
     lines.append("\nConfirmatory batteries:")
     for b, g in conf.groupby("battery_id", sort=False):
         lines.append(f"  {b}: {', '.join(g['var'])} ({'; '.join(sorted(set(g['theme'])))})")
@@ -726,6 +806,10 @@ def main(argv: list[str] | None = None) -> pd.DataFrame:
     df = apply_filters(df)
     df, notes = assign_groups(df, args.tag_rule)
     out = items_v1(df, labels)
+    dups = near_duplicates(out)
+    if not dups.empty:
+        raise SystemExit("pilot items nearly identical to scored items (add them to DROPPED):\n"
+                         + dups.to_string(index=False))
 
     tags.to_csv(out_dir / "tags_final.csv", index=False)
     out.to_csv(out_dir / "items_v1.csv", index=False)

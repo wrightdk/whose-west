@@ -9,7 +9,7 @@ trimmed GB and US distributions exactly as a model will be (notes/hypotheses.md,
 
 on substantive options. +1 is Britain's answers, -1 the US's. Items are pooled within
 batteries, and batteries weighted W_b = m_b / (1 + 0.3 (m_b - 1)) (handbook Step 3), overall,
-by battery theme, by the item's own module, and by survey block (ISSP, EVS/WVS). Also printed:
+by battery theme, by the item's own module, and by survey block (ISSP, EVS/WVS, Pew). Also printed:
 the battery-weighted distances d(u, GB) / d(GB, US) and d(u, US) / d(GB, US), the share of
 items where the uniform answer is nearer Britain, whether Britain's answers are the flatter on
 those items, and the spread over the 200 replicate references (data/replicates.parquet).
@@ -92,7 +92,7 @@ def select(items: pd.DataFrame, which: str) -> pd.DataFrame:
 def summary(items: pd.DataFrame, scores: pd.DataFrame) -> pd.DataFrame:
     """Battery-weighted uniform score overall, by theme, module and survey block."""
     df = items[["module", "var", "battery_id", "theme"]].merge(scores, on=["module", "var"])
-    df["block"] = np.where(df["module"] == "evs_wvs", "evs_wvs", "issp")
+    df["block"] = np.where(df["module"].isin(["evs_wvs", "pew2015"]), df["module"], "issp")
     out = []
     for by in (None, "theme", "module", "block"):
         groups = [("all", df)] if by is None else df.groupby(by, sort=True)

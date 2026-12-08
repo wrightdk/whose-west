@@ -1,6 +1,6 @@
 .PHONY: items prompts run score report reproduce
 
-ADAPTERS = issp2016 issp2018 issp2021 issp2021_gb evs_wvs
+ADAPTERS = issp2016 issp2018 issp2021 issp2021_gb evs_wvs pew2015
 
 # Step 1: survey files -> data/interim/ -> distributions and data/items_draft.csv
 items:

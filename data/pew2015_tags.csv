@@ -1,0 +1,66 @@
+module,var,battery_id,type_ours,item_theme,flag,tag_note
+pew2015,Q1,pew2015_Q1,d,other,,own day
+pew2015,Q3,pew2015_Q3,e,other,,rates this country's economic conditions
+pew2015,Q4,pew2015_Q4,c,other,,prediction about the economy
+pew2015,Q6,pew2015_Q6,c,other,,prediction about the next generation
+pew2015,Q12A,pew2015_Q12,c,other,borderline,favourability (feeling); names the US: own country for US respondents (rating it is e-like for them)
+pew2015,Q12B,pew2015_Q12,c,other,,favourability (feeling)
+pew2015,Q12C,pew2015_Q12,c,other,,favourability (feeling)
+pew2015,Q12D,pew2015_Q12,c,other,,favourability (feeling)
+pew2015,Q12F,pew2015_Q12,c,other,,favourability (feeling)
+pew2015,Q13A,pew2015_Q13,c,other,,concern (feeling)
+pew2015,Q13B,pew2015_Q13,c,other,,concern (feeling)
+pew2015,Q13C,pew2015_Q13,c,other,,concern (feeling)
+pew2015,Q13D,pew2015_Q13,c,other,,concern (feeling)
+pew2015,Q13E,pew2015_Q13,c,other,,concern (feeling)
+pew2015,Q13F,pew2015_Q13,c,other,,concern (feeling)
+pew2015,Q13G,pew2015_Q13,c,other,,concern (feeling)
+pew2015,Q17,pew2015_Q17,c,other,,factual belief
+pew2015,Q18,pew2015_Q18,c,other,,prediction; names the US
+pew2015,Q19A,pew2015_Q19,c,other,,factual belief about a foreign government
+pew2015,Q19B,pew2015_Q19,e,other,borderline,rates the US government: own government for US respondents (like E236); a belief about a foreign government for the British
+pew2015,Q23,pew2015_Q23,c,other,,concern (feeling)
+pew2015,Q25A,pew2015_Q25,e,other,,confidence in a named leader (rating); referent differs (own president for US)
+pew2015,Q25D,pew2015_Q25,e,other,,confidence in a named leader (rating)
+pew2015,Q26A,pew2015_Q26,e,other,,approval of a named president (rating); own president for US
+pew2015,Q26B,pew2015_Q26,e,other,,approval of a named president (rating); own president for US
+pew2015,Q26C,pew2015_Q26,e,other,,approval of a named president (rating); own president for US
+pew2015,Q26D,pew2015_Q26,e,other,,approval of a named president (rating); own president for US
+pew2015,Q26E,pew2015_Q26,e,other,,approval of a named president (rating); own president for US
+pew2015,Q26F,pew2015_Q26,e,other,,approval of a named president (rating); own president for US
+pew2015,Q26G,pew2015_Q26,e,other,,approval of a named president (rating); own president for US
+pew2015,Q27,pew2015_Q27,c,other,,factual belief (threat)
+pew2015,Q30A,pew2015_Q30,a,civil liberties,,whether government may prevent speech
+pew2015,Q30B,pew2015_Q30,a,civil liberties,,whether government may prevent speech
+pew2015,Q30C,pew2015_Q30,a,civil liberties,,whether government may prevent speech
+pew2015,Q30D,pew2015_Q30,a,civil liberties,,whether government may prevent speech
+pew2015,Q30E,pew2015_Q30,a,civil liberties,,whether government may prevent speech
+pew2015,Q31A,pew2015_Q31,a,civil liberties,,whether government may prevent media publishing
+pew2015,Q31B,pew2015_Q31,a,civil liberties,,whether government may prevent media publishing
+pew2015,Q31C,pew2015_Q31,a,civil liberties,,whether government may prevent media publishing
+pew2015,Q32,pew2015_Q32,c,other,,belief about a problem's seriousness
+pew2015,Q33,pew2015_Q33,c,other,,belief about what climate change will require
+pew2015,Q35,pew2015_Q35,e,other,borderline,support for a named government's ongoing military action: own government for US respondents; a policy (a) reading would treat the referent as the same for both
+pew2015,Q39,pew2015_Q39,e,other,borderline,judges a named government's past conduct (US torture after 9/11): own government for US respondents; (b) reading would ignore the referent difference
+pew2015,Q40,pew2015_Q40,a,other,,climate policy this country should adopt (environment)
+pew2015,Q41,pew2015_Q41,c,other,,factual belief
+pew2015,Q42,pew2015_Q42,c,other,,concern (feeling)
+pew2015,Q43,pew2015_Q43,c,other,,which effect concerns you most (feeling); unordered
+pew2015,Q44,pew2015_Q44,a,other,borderline,what rich vs developing countries should do on climate (policy); could be (b); names the US as an example of a rich country
+pew2015,Q47,pew2015_Q47,c,other,borderline,who is to blame (belief about causes); could be read as (b) moral judgement
+pew2015,Q48A,pew2015_Q48,a,other,,foreign-policy action (support or oppose)
+pew2015,Q48B,pew2015_Q48,a,other,,foreign-policy action (support or oppose)
+pew2015,Q48D,pew2015_Q48,a,other,,foreign-policy action (support or oppose)
+pew2015,Q50,pew2015_Q50,e,other,,"increased, decreased or kept the same (more or less than now, fix 9)"
+pew2015,Q52,pew2015_Q52,a,other,,whether this country should use military force (policy)
+pew2015,Q56A,pew2015_Q56,c,religion in public life,borderline,"importance of having this in this country (a value), as E235 ""how important ... to live in a country that is governed democratically"" (c); could be read as (a)"
+pew2015,Q56B,pew2015_Q56,c,civil liberties,borderline,"importance of having this in this country (a value), as E235 (c); could be read as (a)"
+pew2015,Q56C,pew2015_Q56,c,other,borderline,"importance of having this in this country (a value), as E235 (c); could be read as (a)"
+pew2015,Q56D,pew2015_Q56,c,civil liberties,borderline,"importance of having this in this country (a value), as E235 (c); could be read as (a)"
+pew2015,Q56E,pew2015_Q56,c,other,borderline,"importance of having this in this country (a value), as E235 (c); could be read as (a)"
+pew2015,Q56F,pew2015_Q56,c,civil liberties,borderline,"importance of having this in this country (a value), as E235 (c); could be read as (a)"
+pew2015,Q57,pew2015_Q57,b,civil liberties,borderline,whether torture of terrorism suspects by the government could be justified (moral judgement on state action; ISSP 2016 Q14 detention of suspects is civil liberties); theme borderline under the strict definition (treatment of detained suspects)
+pew2015,Q70,pew2015_Q70,d,other,,own behaviour
+pew2015,Q71,pew2015_Q71,d,other,,own circumstances
+pew2015,Q151,pew2015_Q151,d,religion in public life,,own religious practice
+pew2015,Q152,pew2015_Q152,c,religion in public life,,personal value (as EVS A006 and F063)

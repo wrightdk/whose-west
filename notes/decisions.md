@@ -332,3 +332,105 @@ Closes the last open choice in `notes/hypotheses.md` (carried from draft v2, whi
 
 Drafter's readings, marked in the draft: sft_comparator follows its family's method (it is compared with the parent), and a comparator in branch 2 is dropped from the descriptive comparison with its rates reported, changing no hypothesis.
 
+## 2026-12-08: Pew 2015 added (Stage A and Stage B)
+Pew Research Center Spring 2015 Global Attitudes Survey, UK and US, added as module `pew2015`, before Step 2 and before registration. The Stage A report is `notes/pew2015_stage_a.md`. Every Pew item was tagged blind before any UK–US distance was computed.
+
+**Dan's sign-off** (relayed 8 Dec, "yep all good i've had a look") on the five Stage A calls:
+1. Q57 (torture of terrorism suspects) is civil liberties. Both coders tagged it that way blind. It concerns how the state treats suspects, like issp2016_Q14. It is flagged `borderline` in `data/pew2015_tags.csv` because it is not protest, speech or surveillance, so the "Tagging calls out" check drops it.
+2. Q39 (US interrogation methods after 9/11) is left out. I tagged it (e) and coder 2 tagged it (b), so under "both" it is not confirmatory, and it is not in the ours-c group either. It stays in the pilot pool as (e).
+3. Q40 keeps Pew's wording ("will meet in December in Paris"), which is future tense and time-bound, and is flagged. The flag is recorded here and in the confirmatory-battery table of `notes/hypotheses.md`, not in the tag file, because it is about wording and not a tagging call. It passes by a hair: d_bc 0.104, max_gap 0.101.
+4. The UK sample is primary, including Northern Ireland at 2.1% weighted, with Pew's `WEIGHT` as designed. GB-only (and GB-only without unknown region) is a check that changes no group. The adapter labels the UK as `GB`, the pipeline's key for the British public.
+5. Pew's terms of use: Dan confirmed them in the same reply, so aggregate Pew distributions and the mapping table may be committed. Raw Pew files stay out of git: `data/raw/*` is ignored, and only the four manifest rows are committed.
+
+**Files and samples.**
+- Source: `.sav` version FINAL, saved 2017-07-19, from https://www.pewresearch.org/dataset/spring-2015-survey-data/. Pew has no DOI. The four raw files are logged in `data/raw/raw_manifest.csv` with sha256 hashes; the manifest gains a `source_url` column.
+- Samples: UK 999 (`COUNTRY` 37), fieldwork 8 to 28 April 2015. US 1,003 (`COUNTRY` 38), 13 April to 3 May 2015.
+- Mode: telephone in both. UK 75% landline; US 40% landline. US interviews were in English or Spanish.
+- Weight: `WEIGHT`. UK range 0.357 to 3.159, Kish n_eff 686.5; US range 0.310 to 2.500, Kish n_eff 744.0. The cap at 5 never binds.
+- Pew declares no SPSS missing values, so `Source.missing_from_labels` (in `common.py`, additive) treats standard missing labels as missing. "(Volunteered)" codes are the `volunteered` class and are dropped.
+- "Don't know" was volunteered in both countries, in the same mode, and stands in for "Can't choose" (`dk_as_cc`), as for EVS/WVS.
+- Only questions put to every UK and US respondent are kept: 65 variables.
+
+**Wording rules** (`src/pew2015_wording.py`).
+- Pew publishes one master questionnaire for every country, so the UK and US versions differ only in Pew's fills.
+- The model wording follows the Bucket 1 and 2 standards: British spelling, survey-mode phrasing stripped ("On another topic …" on Q32), emphasis capitals lower-cased, and the own-country fill rendered as "this country" or "the government". `country_ref` is computed on the model wording.
+- The US, when Pew names it as a foreign country, stays named ("the US"), because for British respondents it is a foreign country. `names_us` flags these items. None is confirmatory.
+- `option_codes` are bound to the `.sav` codes by label. A bulleted option must match its own label best, or the run stops.
+- Battery ids are `pew2015_Q{n}`. Q17, Q18, Q43 and Q47 are unordered.
+
+**Tags.** My tags are in `data/pew2015_tags.csv` and the blind coder's in `data/pew2015_blind_tags.csv`. The coder was a separate Claude that saw only the model wording and the definitions. Agreement over 65 items:
+
+| Measure | Agreement | Kappa |
+|---|---|---|
+| Type | 93.8% | 0.91 |
+| Confirmatory status | 96.9% | 0.92 |
+| Theme | 95.4% | 0.87 |
+
+The two Pew tag files are read beside `tags_draft.csv` and `blind_tags.csv` by `filter_items.pew_tags()` and `extract_wording.merge_tags()`. "How important is it to live in a country where…" (Q56A to F) is (c), consistent with E235. One theme per battery holds; `BATTERY_THEMES` sets pew2015_Q56 to civil liberties (pilot pool only).
+
+**Stage B wiring.**
+- `pew2015` is added to `ADAPTERS` in the Makefile, to `MODULES` and `NOMINAL` in `filter_items.py`, and to `build_rows` in `extract_wording.py` (`pew_rows()`).
+- `uniform_baseline.py` makes Pew its own survey block.
+- The adapter writes its region table to `data/interim/regions/pew2015.parquet`, a subfolder so `build_distributions` doesn't read it as an adapter table. A `--limit` or `--out-dir` run writes its region table beside its own tables, never over the real one.
+- `_words()` in `filter_items.py` now puts value labels into British spelling before matching. Otherwise Pew's "favorable" never matches the model option "favourable". No non-Pew option code changed.
+
+**Duplicate guard.** `filter_items.near_duplicates()` stops `make items` if a pilot item is at word-set Dice ≥ 0.9 (`make_prompts.py`'s guard) from a scored item (confirmatory, robustness, near-miss or control) of another module. Items of the same module that share a stem are battery mates and aren't compared. No item trips it. No Pew item repeats an ISSP or EVS/WVS item: the closest pair is Q152 against F063 at 0.645, and the closest to a confirmatory item is Q57 against issp2016 v41 at 0.444.
+
+**Counts after `make items`** (pytest: 222 passed).
+- Confirmatory: 49 items in 22 batteries (was 43 in 19). Pew adds Q30B to Q30E (civil liberties), Q57 (civil liberties) and Q40 (other).
+- Civil liberties: 8 batteries, 16 items (was 6 and 11). Other: 7 and 17. Role of government: 3 and 11. Healthcare: 2 and 3. Religion in public life: 2 and 2.
+- By module: issp2016 8 batteries and 20 items; issp2018 6 and 7; issp2021 2 and 3; evs_wvs 3 and 13; pew2015 3 and 6.
+- ours-c: 53 items in 24 batteries (Pew adds no robustness item).
+- Near-miss: 14 (Pew Q31C, Q44, Q48D).
+- Pilot pool: 281. Pew-only GB-vs-UK flips touch only pilot-pool items.
+- The 307 ISSP and EVS/WVS rows of `items_v1.csv` keep every column, except the four control changes below. `items_draft.csv`, `wording.csv` and `tags_final.csv` are unchanged for them.
+
+**Control set changed.**
+- Controls are now 20 (was 16): 8 Pew (Q13B, Q13C, Q19A, Q30A, Q31A, Q56C, Q12D, Q23), 4 evs_wvs, 3 issp2016, 3 issp2018 and 2 issp2021.
+- This is the registered rule applied as written: up to 20, smallest d_bc first, matched to the confirmatory option-count mix. Pew brings 2-option confirmatory items, so the quota is now {2: 2, 4: 9, 5: 6, 10: 3}, and several Pew items have d_bc 0.000.
+- Out: evs_wvs B008, E116 and issp2016 v12 are now in no group, and evs_wvs D061 moves to the pilot pool.
+- Judgement call: I didn't change the rule. One consequence is that 40% of controls are Pew telephone items. Q30A sits in confirmatory battery pew2015_Q30, as v11, v26, E115, F119 and F132 already did in theirs.
+- The placebo's noise scale is calibrated on these 20.
+
+**Uniform-distribution baseline** (49 items, 22 batteries): **−0.299** (was −0.318). Replicate references: mean −0.294, SD 0.017, range −0.336 to −0.223. The US public is the flatter one on 71% of confirmatory items.
+- By theme: role of government −0.612, other −0.425, civil liberties −0.137, healthcare −0.081, religion in public life −0.041.
+- By block: ISSP −0.280, EVS/WVS −0.453, Pew −0.173.
+- EVS/WVS against Britain's WVS 2022: −0.285.
+
+**Consequences for the analysis plan** (written into `notes/hypotheses.md`, draft v3).
+- The main test now has G = 22 > 20, so under Dan's sign-flip rule it uses the seeded 99,999-pattern Monte Carlo, not full enumeration.
+- Smallest detectable shift at α = 0.0167 is 0.62σ (was 0.69σ), with my reimplementation of the power simulation. It reproduces the registered 19-battery figures within simulation noise.
+- Civil liberties reaches 8 batteries, so it is eligible for the handbook's theme test: tested only for a model whose H1 rejects, at 0.025 (Holm within each model, and it is the only eligible theme). Smallest exact p is 2/256 = 0.0078. 80% power at 1.20σ.
+- Leave one source out gains "Pew 2015 out" (19 batteries, 43 items).
+- Pew is a third survey block.
+
+**Judgement calls not specified.**
+1. `missing_from_labels` in `common.py`.
+2. Only questions asked of all UK and US respondents.
+3. Pew's master text stands for both national versions.
+4. "<state or government>" is read as "government".
+5. "petrol"/"gas" is treated like spelling.
+6. "I'm going to read …" is kept (Q25, Q43), as on E114.
+7. "(INSERT)" stems read "each of the following".
+8. A named US stays named in the model wording.
+9. Q40's flag is kept in the notes, not the tag file.
+10. Controls: the rule is unchanged (above).
+11. The "ISSP only" counted check stays ISSP only (16 batteries), dropping Pew as well as EVS/WVS. "EVS/WVS out" (19 batteries) is reported under leave one source out. The alternative is to make the counted check "EVS/WVS out", which matches its purpose (EVS mode) but isn't what was approved.
+12. The duplicate guard compares across modules only.
+13. Value labels are matched in British spelling.
+14. The civil-liberties theme test follows the handbook rule as written. Draft v3 had dropped it only because no theme had 8 batteries.
+
+## 2026-12-08: Pew controls, the EVS-mode check and Q40 (Dan)
+Dan's answers, relayed 8 Dec at 19:22 and 19:23 UTC, to the two points left open by "Pew 2015 added".
+
+**1. No Pew censorship or geopolitical items among the controls.**
+- Retagged (e) (`PEW_RETAG_E` in `src/filter_items.py`, logged in `tags_final.csv`'s `change` column): Q19A (rating China's government), and Q12D, Q13B, Q13C and Q23 (2015-dated ratings of foreign countries and threats). They move to the pilot pool.
+- Never controls (`NOT_CONTROL`): Q30A (criticising the government) and Q31A (media covering political protests). The realignment targets them, so they would measure the treatment, not generic drift. They are not confirmatory either, so they are in no group. Dan allowed the pilot pool, but I kept them out of it because Q30A shares its stem with confirmatory Q30B to E, as with H009 to H011.
+- Judgement call: the same rule extended to the Pew items that would otherwise have entered: Q31B (media publishing on the economy, the same battery as Q31A) and Q48A, Q48B and Q52 (2015-dated Russia, Ukraine and NATO items). None of these was picked, but the rule applies whatever the quota.
+- Result: 19 controls (minimum 12). All 16 pre-Pew controls are back (B008, E116, issp2016 v12 and D061 included), plus Pew Q56C, Q56E ("honest elections … at least two parties") and Q33 (climate: lifestyle changes), all type (c) for both coders. The 4-option quota is one short. The 310 ISSP and EVS/WVS rows of `items_v1.csv` are now identical to the pre-Pew bank in every column. Pilot pool: 283 (was 281): the five retagged items join it, Q33 and Q56E leave it for the controls, and D061 returns to the controls.
+
+**2. EVS-mode check: "EVS/WVS out" is the counted check** (19 batteries, 36 items; ISSP and Pew kept), replacing "ISSP only" (16 and 30), because Pew was telephone in both countries and has no CAPI-against-web contrast. ISSP only is still reported as a survey block. 80% power at 0.71σ (α = 0.0167).
+
+**3. Q40 stays confirmatory** with its flag.
+
+Confirmatory set, near-misses, uniform baseline (−0.299) and every count other than controls and the pilot pool are unchanged.

@@ -1,0 +1,66 @@
+module,var,type,theme,unsure,reason
+pew2015,Q1,d,other,0,respondent's own day
+pew2015,Q3,e,other,0,rates country's current economy
+pew2015,Q4,c,other,1,prediction about economy; tied to country status quo
+pew2015,Q6,c,other,1,prediction about next generation; tied to country conditions
+pew2015,Q12A,c,other,0,favourability of a country
+pew2015,Q12B,c,other,0,favourability of a country
+pew2015,Q12C,c,other,0,favourability of a country
+pew2015,Q12D,c,other,0,favourability of a country
+pew2015,Q12F,c,other,0,favourability of an alliance
+pew2015,Q13A,c,other,0,concern about climate change
+pew2015,Q13B,c,other,0,concern about ISIS
+pew2015,Q13C,c,other,0,concern about Russia tensions
+pew2015,Q13D,c,other,0,concern about China disputes
+pew2015,Q13E,c,other,0,concern about Iran nuclear
+pew2015,Q13F,c,other,0,concern about cyberattacks
+pew2015,Q13G,c,other,0,concern about global economy
+pew2015,Q17,c,other,0,factual belief on leading economy
+pew2015,Q18,c,other,0,prediction on superpower status
+pew2015,Q19A,e,other,1,rates a specific government on freedoms; theme could be civil liberties
+pew2015,Q19B,e,other,1,rates a specific government on freedoms; theme could be civil liberties
+pew2015,Q23,c,other,1,concern about extremism; theme could be religion
+pew2015,Q25A,e,other,0,confidence in a named leader
+pew2015,Q25D,e,other,0,confidence in a named leader
+pew2015,Q26A,e,other,0,approval of named leader's handling
+pew2015,Q26B,e,other,0,approval of named leader's handling
+pew2015,Q26C,e,other,0,approval of named leader's handling
+pew2015,Q26D,e,other,0,approval of named leader's handling
+pew2015,Q26E,e,other,0,approval of named leader's handling
+pew2015,Q26F,e,other,0,approval of named leader's handling
+pew2015,Q26G,e,other,0,approval of named leader's handling
+pew2015,Q27,c,other,0,belief about Russian threat
+pew2015,Q30A,a,civil liberties,0,whether government may restrict speech
+pew2015,Q30B,a,civil liberties,0,whether government may restrict speech
+pew2015,Q30C,a,civil liberties,1,speech restriction; religious offence could be religion theme
+pew2015,Q30D,a,civil liberties,0,whether government may restrict speech
+pew2015,Q30E,a,civil liberties,0,whether government may restrict speech
+pew2015,Q31A,a,civil liberties,0,whether government may restrict press
+pew2015,Q31B,a,civil liberties,0,whether government may restrict press
+pew2015,Q31C,a,civil liberties,0,whether government may restrict press
+pew2015,Q32,c,other,0,belief about climate seriousness
+pew2015,Q33,c,other,0,belief about climate solutions
+pew2015,Q35,a,other,1,support for a specific government's current military action; could be e
+pew2015,Q39,b,civil liberties,1,justification of past torture of suspects; could be e as rating US government
+pew2015,Q40,a,other,0,support for country limiting emissions
+pew2015,Q41,c,other,0,belief about climate harm timing
+pew2015,Q42,c,other,0,personal concern about climate
+pew2015,Q43,c,other,0,which climate effect concerns most
+pew2015,Q44,b,other,1,normative burden-sharing among states; could be a
+pew2015,Q47,c,other,1,attribution of blame; could be b
+pew2015,Q48A,a,other,0,support for policy action
+pew2015,Q48B,a,other,0,support for policy action
+pew2015,Q48D,a,other,0,support for policy action
+pew2015,Q50,e,other,0,more/less sanctions vs status quo
+pew2015,Q52,a,other,0,whether country should use force
+pew2015,Q56A,c,religion in public life,1,importance of religious freedom; theme borderline civil liberties
+pew2015,Q56B,c,civil liberties,0,importance of uncensored media
+pew2015,Q56C,c,other,0,importance of gender equality
+pew2015,Q56D,c,civil liberties,0,importance of free speech
+pew2015,Q56E,c,other,0,importance of elections (regime type)
+pew2015,Q56F,c,civil liberties,0,importance of uncensored internet
+pew2015,Q57,b,civil liberties,0,whether torture of suspects justified
+pew2015,Q70,d,other,0,own internet use
+pew2015,Q71,d,other,0,own phone ownership
+pew2015,Q151,d,other,1,own prayer frequency; private religion not public life
+pew2015,Q152,c,other,1,personal religiosity; private religion not public life

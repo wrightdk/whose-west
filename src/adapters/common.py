@@ -117,6 +117,16 @@ def split_label(label: str) -> tuple[list[str] | None, str]:
     return None, main
 
 
+def looks_missing(label: str) -> bool:
+    """True if the label's main text is a standard missing label (Don't know, Refused, ...).
+
+    For files that declare no SPSS missing values (Pew): such a code is then treated as if
+    declared missing. A file-specific missing label outside MISSING_LABELS still stops the run.
+    """
+    _, text = split_label(label)
+    return any(pattern.fullmatch(text) for _, pattern in MISSING_LABELS)
+
+
 def classify_label(label: str, user_missing: bool) -> str:
     """Code class of one value label. Raises ClassificationError if it can't be classified.
 
@@ -169,6 +179,10 @@ class Source:
     lowercase_vars: bool = True  # ISSP: V53 -> v53. EVS/WVS keeps A001, E069_01, ...
     # trim within strata (df -> one label per respondent), each keeping its untrimmed share
     trim_strata: Callable[[pd.DataFrame], pd.Series] | None = None
+    # The file declares no SPSS missing values (Pew): a code counts as declared missing when
+    # its label is a standard missing label (Don't know, Refused, ...), so the classifier's
+    # cross-check against the declaration still catches anything else.
+    missing_from_labels: bool = False
 
     def out_name(self, var: str) -> str:
         return var.lower() if self.lowercase_vars else var
@@ -245,6 +259,8 @@ def code_table(src: Source, df: pd.DataFrame, meta, qvars: Sequence[str]) -> pd.
                 raise ClassificationError(f"{src.name} {var}: code {code:g} has no value label")
             label = labels[code]
             missing = _is_user_missing(meta, var, code)
+            if src.missing_from_labels and not missing:
+                missing = looks_missing(label)
             try:
                 cls = classify_label(label, missing)
             except ClassificationError as e:

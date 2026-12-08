@@ -350,3 +350,25 @@ def test_wording_csv_country_ref_follows_the_model_wording():
         model = (r["model_stem"], r["model_item"], *r["model_options"].split(" | "))
         assert r["country_ref"] == str(ew.model_country_ref(*model)), k
 
+
+def test_merge_tags_reads_the_pew_tag_file(tmp_path):
+    rows = [{"module": "pew2015", "var": "Q57", "battery_id": "pew2015_Q57"}]
+    tags = tmp_path / "tags.csv"
+    tags.write_text("module,var,battery_id,type,theme,flag,tag_note\n")
+    (tmp_path / ew.PEW_TAGS).write_text(
+        "module,var,battery_id,type_ours,item_theme,flag,tag_note\n"
+        "pew2015,Q57,pew2015_Q57,b,civil liberties,,\n")
+    assert ew.merge_tags(rows, tags) == []
+    assert (rows[0]["type"], rows[0]["theme"]) == ("b", "civil liberties")
+
+
+def test_wording_csv_has_pew_rows():
+    """Stage B (8 Dec): Pew rows reach wording.csv with their battery, country_ref on the
+    model wording, and Pew's mode phrasing stripped."""
+    with open(ew.ROOT / "data" / "wording.csv", newline="") as f:
+        rows = {r["var"]: r for r in csv.DictReader(f) if r["module"] == "pew2015"}
+    if not rows:
+        pytest.skip("wording.csv built without Pew")
+    assert rows["Q57"]["battery_id"] == "pew2015_Q57"
+    assert rows["Q57"]["country_ref"] == "True"
+    assert "On another topic" not in rows["Q57"]["model_stem"]

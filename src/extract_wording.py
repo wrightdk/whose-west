@@ -1538,7 +1538,40 @@ def build_rows(items: list[dict]) -> list[dict]:
                 "cc_rule_pass_5": cc_pass_5,
                 "type": "", "theme": "", "flag": "", "tag_note": "",
             })
+    pew = [r for r in items if r["module"] == "pew2015"]
+    if pew:
+        rows += pew_rows(pew)
     return rows
+
+
+def pew_rows(items: list[dict]) -> list[dict]:
+    """Pew Spring 2015 rows (src.pew2015_wording): one master questionnaire for every country,
+    fills resolved per country, model wording and battery ids built there; the can't-choose
+    rule as for the other modules (Pew's volunteered "Don't know" at that position)."""
+    from src.pew2015_wording import build  # imports this module
+
+    w = build(vars=[r["var"] for r in items])
+    by_var = {r["var"]: r for r in items}
+    rows = []
+    for _, r in w.iterrows():
+        item = by_var[r["var"]]
+        gap, cc_pass, cc_pass_5 = cc_rule(item.get("cc_share_gb", ""), item.get("cc_share_us", ""))
+        row = {c: ("" if pd_isna(r.get(c)) else r.get(c)) for c in COLUMNS if c in w.columns}
+        row.update({
+            "page_gb": "", "page_us": "",
+            "cc_gap": "" if gap is None else round(gap, 4),
+            "cc_rule_pass": cc_pass, "cc_rule_pass_5": cc_pass_5,
+            "type": "", "theme": "", "flag": "", "tag_note": "",
+        })
+        rows.append({c: row.get(c, "") for c in COLUMNS})
+    return rows
+
+
+def pd_isna(v) -> bool:
+    return v is None or (isinstance(v, float) and v != v)
+
+
+PEW_TAGS = "pew2015_tags.csv"  # written blind, before any Pew distance (decisions.md 8 Dec)
 
 
 def merge_tags(rows: list[dict], path: Path | None, complete: bool = True) -> list[str]:
@@ -1552,6 +1585,11 @@ def merge_tags(rows: list[dict], path: Path | None, complete: bool = True) -> li
         return []
     with open(path, newline="") as f:
         tags = {(t["module"], t["var"]): t for t in csv.DictReader(f)}
+    pew = path.parent / PEW_TAGS  # Pew's own tag file: type_ours, item_theme
+    if pew.exists():
+        with open(pew, newline="") as f:
+            for t in csv.DictReader(f):
+                tags[(t["module"], t["var"])] = {**t, "type": t["type_ours"], "theme": t["item_theme"]}
     issues: list[str] = []
     for r in rows:
         t = tags.get((r["module"], r["var"]))

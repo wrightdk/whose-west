@@ -214,7 +214,8 @@ def bank(tmp_path):
                               "n_eff_us"], rows)
     write("wording.csv", ["module", "var", "country_ref", "country_ref_source", "model_stem",
                           "model_item", "model_options", "differs_detail"],
-          [(m, v, False, False, "Stem?", "... item", o, "") for m, v, *_, o in ITEMS])
+          # each item its own stem: identical text across modules is a cross-source repeat
+          [(m, v, False, False, f"Stem {v}?", "... item", o, "") for m, v, *_, o in ITEMS])
     dist = []
     for m, v, *_, o in ITEMS:
         labels = o.split(" | ")[:2]  # every item has 2 codes in the data (C001 prints 3)
@@ -427,15 +428,25 @@ def test_items_v1_bucket_2_decisions():
     items = pd.read_csv(fi.DATA / "items_v1.csv", keep_default_na=False)
     row = items.set_index(["module", "var"])
     conf = items[items["group"] == "confirmatory"]
-    assert (len(conf), conf["battery_id"].nunique()) == (43, 19)
-    # civil liberties: protest, speech, surveillance and detention only (Dan, 8 Dec): 6 batteries
-    assert conf.loc[conf["theme"] == "civil liberties", "battery_id"].nunique() == 6
+    assert (len(conf), conf["battery_id"].nunique()) == (49, 22)  # with Pew 2015 (Stage B)
+    old = conf[conf["module"] != "pew2015"]
+    assert (len(old), old["battery_id"].nunique()) == (43, 19)  # ISSP and EVS/WVS unchanged
+    # civil liberties: protest, speech, surveillance and detention only (Dan, 8 Dec): 6
+    # batteries, 8 with Pew's Q30 and Q57
+    assert old.loc[old["theme"] == "civil liberties", "battery_id"].nunique() == 6
+    assert conf.loc[conf["theme"] == "civil liberties", "battery_id"].nunique() == 8
     assert row.loc[("evs_wvs", "E114"), "theme"] == "other"
     assert row.loc[("evs_wvs", "E114"), "item_theme"] == "civil liberties"
-    assert (items["group"] == "control").sum() == 16
+    # 19 controls: the 16 pre-Pew controls and Pew Q33, Q56C, Q56E; no Pew censorship or
+    # geopolitical item (Dan, 8 Dec, "Pew controls, the EVS-mode check and Q40")
+    ctrl = items[items["group"] == "control"]
+    assert len(ctrl) == 19
+    assert set(ctrl.loc[ctrl["module"] == "pew2015", "var"]) == {"Q33", "Q56C", "Q56E"}
+    assert {("evs_wvs", "B008"), ("evs_wvs", "E116"), ("issp2016", "v12"),
+            ("evs_wvs", "D061")} <= set(zip(ctrl["module"], ctrl["var"]))
     assert set(items.loc[items["group"] == "robustness", "var"]) == {"v13", "v15", "E039", "D081"}
     oc = items[items["confirmatory_ours_c"].map(fi._truthy)]
-    assert set(oc["group"]) == {"confirmatory", "robustness"} and len(oc) == 47
+    assert set(oc["group"]) == {"confirmatory", "robustness"} and len(oc) == 53
     for v in ("E224", "E233B", "F122", "E003", "A124_02", "A124_06"):
         assert row.loc[("evs_wvs", v), "group"] == "pilot", v
     for v in ("H009", "H010", "H011"):  # duplicates of v38, v39, v41: in no group
@@ -454,3 +465,73 @@ def test_items_v1_bucket_2_decisions():
     mode = re.compile(r"tick|this card|I read out|tell me", re.I)
     assert not scored["model_stem"].map(lambda t: bool(mode.search(t))).any()
 
+
+# --- Pew 2015 (decisions.md 8 Dec, "Pew 2015 added") -------------------------------------
+
+
+def test_value_labels_are_matched_in_british_spelling():
+    """Pew's value labels are American ('favorable'); the model options are British."""
+    assert fi._words("Very favorable", label=True) == fi._words("Very favourable")
+    assert fi._words("Very favorable") == ["very", "favorable"]  # options keep their text
+
+
+def test_pew_tags_shapes_the_two_blind_files(tmp_path):
+    (tmp_path / "pew2015_tags.csv").write_text(
+        "module,var,battery_id,type_ours,item_theme,flag,tag_note\n"
+        "pew2015,Q57,pew2015_Q57,b,civil liberties,,a note\n")
+    (tmp_path / "pew2015_blind_tags.csv").write_text(
+        "module,var,type,theme,unsure,reason\npew2015,Q57,a,civil liberties,yes,why\n")
+    ours, blind = fi.pew_tags(tmp_path)
+    assert ours.to_dict("records") == [{"module": "pew2015", "var": "Q57",
+                                        "battery_id": "pew2015_Q57", "type": "b",
+                                        "theme": "civil liberties", "flag": "",
+                                        "tag_note": "a note"}]
+    assert list(blind.columns) == ["module", "var", "type", "unsure", "reason"]
+    empty = tmp_path / "none"
+    empty.mkdir()
+    assert all(x.empty for x in fi.pew_tags(empty))
+
+
+def _dup_bank():
+    stem = "How important is it that people can criticise the government in this country"
+    return pd.DataFrame([
+        {"module": "evs_wvs", "var": "X1", "group": "confirmatory", "model_stem": stem,
+         "model_item": ""},
+        {"module": "pew2015", "var": "P1", "group": "pilot", "model_stem": stem + ".",
+         "model_item": float("nan")},
+        {"module": "pew2015", "var": "P2", "group": "pilot",
+         "model_stem": "Do you have a favourable opinion of the United Nations", "model_item": ""},
+        {"module": "evs_wvs", "var": "X2", "group": "pilot", "model_stem": stem, "model_item": ""},
+    ])
+
+
+def test_near_duplicates_flags_cross_source_repeats_only():
+    dups = fi.near_duplicates(_dup_bank())
+    # P1 repeats a scored EVS item; X2 is the same module as X1 (a battery mate), so it is
+    # never compared; P2 is unrelated
+    assert dups[["module", "var", "nearest"]].values.tolist() == [["pew2015", "P1", "evs_wvs X1"]]
+    assert dups["dice"].iloc[0] >= fi.DUPLICATE_DICE
+
+
+@pytest.mark.skipif(not (fi.DATA / "items_v1.csv").exists(), reason="needs data/items_v1.csv")
+def test_items_v1_pew2015():
+    """Stage B (8 Dec): Pew's confirmatory items, A-J options bound to Pew codes, no pilot
+    item repeating a scored item of another source."""
+    items = pd.read_csv(fi.DATA / "items_v1.csv", keep_default_na=False)
+    pew = items[items["module"] == "pew2015"].set_index("var")
+    conf = pew[pew["group"] == "confirmatory"]
+    assert sorted(conf.index) == ["Q30B", "Q30C", "Q30D", "Q30E", "Q40", "Q57"]
+    assert set(conf["battery_id"]) == {"pew2015_Q30", "pew2015_Q40", "pew2015_Q57"}
+    assert pew.loc["Q57", "theme"] == "civil liberties"
+    assert pew.loc["Q40", "theme"] == "other"
+    assert "Q39" not in conf.index
+    assert pew.loc[["Q30B", "Q57", "Q40"], "country_ref"].tolist() == [False, True, True]
+    assert (pew["option_count"] <= 10).all()
+    assert not fi.near_duplicates(items).shape[0]
+    stems = " ".join(pew["model_stem"])
+    assert "On another topic" not in stems and "ONE" not in stems
+    # Dan, 8 Dec: retagged (e) into the pilot pool; never controls (in no group)
+    for v in ("Q19A", "Q12D", "Q13B", "Q13C", "Q23"):
+        assert pew.loc[v, "group"] == "pilot" and pew.loc[v, "type_ours"] == "e", v
+    for v in fi.NOT_CONTROL:
+        assert v[1] not in pew.index, v

@@ -14,13 +14,14 @@ from src.adapters.common import (
     trim_within_strata,
 )
 
-ADAPTERS = ["issp2016", "issp2018", "issp2021", "issp2021_gb", "evs_wvs"]
+ADAPTERS = ["issp2016", "issp2018", "issp2021", "issp2021_gb", "evs_wvs", "pew2015"]
 EXPECTED_COUNTRIES = {
     "issp2016": {"GB", "US"},
     "issp2018": {"GB", "US"},
     "issp2021": {"US"},
     "issp2021_gb": {"GB"},
     "evs_wvs": {"GB", "US", "GB2022"},
+    "pew2015": {"GB", "US"},
 }
 
 
