@@ -1,4 +1,5 @@
-# Raw data: ignore contents, keep the manifest
+# Raw and respondent-level data never go in git (GESIS terms, decisions.md 8 Dec):
+# ignore data/raw/ except the manifest, and the respondent-level long tables in data/interim/
 data/raw/*
 !data/raw/raw_manifest.csv
 
@@ -12,9 +13,5 @@ __pycache__/
 # macOS
 .DS_Store
 
-# Derived survey data (rebuilt by the adapters)
+# Respondent-level long tables (rebuilt by the adapters)
 data/interim/
-# Item-level GB/US counts: not published until GESIS confirms (handbook Step 0.3)
-data/mapping_*.csv
-data/distributions.parquet
-data/replicates.parquet

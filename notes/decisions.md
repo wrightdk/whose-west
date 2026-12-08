@@ -241,3 +241,15 @@ The other rules under the same filters: both, 20 batteries / 48 items / 7 civil 
 **Under 25 batteries.** The study carries on, and Step 3 registers the smallest shift it can detect with 23 batteries (handbook decision rule, Step 1.12). EVS/WVS is already added.
 
 **Open, for Dan before committing: resolved 8 Dec.** The wording check now covers near-misses and controls (wording rule, above).
+
+## 2026-12-08: 2016 British weight and the self-completion questionnaire (resolves the open item in fix 10)
+BSA 34 technical details (NatCen, fieldwork July to October 2016; https://natcen.ac.uk/sites/default/files/2023-08/bsa34_technical-details_fin.pdf, pp. 10 and 21): the ISSP module was on self-completion versions A and C. 18% of interviewed respondents didn't return the form (return rates 79% A, 86% B, 80% C), and NatCen judged that "it was not necessary to apply additional weights to correct for non-response". So there is no separate self-completion weight for 2016: ZA6900 `WEIGHT` (the main BSA weight) is the right one, and the handbook's Step 1.5 check is answered. Pre-registration note: in 2016, unlike 2018, the GB weight doesn't adjust for self-completion non-return.
+
+## 2026-12-08: GESIS publishing answer
+GESIS replied (relayed by Dan, 8 Dec): item-level results, question wordings and aggregated GB/US response distributions can be published freely, with no pre-publication clearance; the raw respondent-level data files can't be redistributed in a public repository or benchmark. Consequences: the derived aggregate files held back "until GESIS confirms" (`data/mapping_*.csv`, `data/distributions.parquet`, `data/replicates.parquet`, `data/items_draft.csv`, `data/wording.csv`/`.xlsx`) may now be committed. `data/raw/*` (except the manifest) and `data/interim/` (respondent-level long tables) stay out of git for good. The repo can be made public later on that basis.
+
+## 2026-12-08: Every item read (Step 1 "done when")
+Dan skimmed all 323 items in the "All items" sheet on 8 Dec and found the types and themes sound. Together with Claude's wording checks (confirmatory items 7 Dec; near-misses and controls 8 Dec), this meets the handbook's "you've read every item".
+
+## 2026-12-08: issp2018 v4 stem made standalone (red-team finding)
+With v3 moved to the pilot pool, v4's model stem "And what about sexual relations between two adults of the same sex, is it …" refers back to a question the model never sees. Model stem changed to "Do you think it is wrong or not wrong if two adults of the same sex have sexual relations? Is it …", taking the lead-in from the ISSP Q3 stem respondents had just read. Logged as a wording deviation; items_v1.csv is not frozen against edits until Step 3.

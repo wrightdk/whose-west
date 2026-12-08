@@ -1,0 +1,577 @@
+var,code,value_label_gb,value_label_us,code_class_gb,code_class_us,n_gb,n_us,var_label_gb,var_label_us
+v1,1,Very happy,Very happy,substantive,substantive,512,535,Q1 How happy or unhappy?,Q1 How happy or unhappy?
+v1,2,Fairly happy,Fairly happy,substantive,substantive,868,568,Q1 How happy or unhappy?,Q1 How happy or unhappy?
+v1,3,Not very happy,Not very happy,substantive,substantive,112,50,Q1 How happy or unhappy?,Q1 How happy or unhappy?
+v1,4,Not at all happy,Not at all happy,substantive,substantive,30,13,Q1 How happy or unhappy?,Q1 How happy or unhappy?
+v1,8,Can't choose,Can't choose,cant_choose,cant_choose,7,5,Q1 How happy or unhappy?,Q1 How happy or unhappy?
+v1,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,23,4,Q1 How happy or unhappy?,Q1 How happy or unhappy?
+v2,1,Completely satisfied,Completely satisfied,substantive,substantive,514,331,Q2 How satisfied with relationships with family members?,Q2 How satisfied with relationships with family members?
+v2,2,Very satisfied,Very satisfied,substantive,substantive,536,450,Q2 How satisfied with relationships with family members?,Q2 How satisfied with relationships with family members?
+v2,3,Fairly satisfied,Fairly satisfied,substantive,substantive,357,254,Q2 How satisfied with relationships with family members?,Q2 How satisfied with relationships with family members?
+v2,4,Neither satisfied nor dissatisfied,Neither satisfied nor dissatisfied,substantive,substantive,60,60,Q2 How satisfied with relationships with family members?,Q2 How satisfied with relationships with family members?
+v2,5,Fairly dissatisfied,Fairly dissatisfied,substantive,substantive,34,40,Q2 How satisfied with relationships with family members?,Q2 How satisfied with relationships with family members?
+v2,6,Very dissatisfied,Very dissatisfied,substantive,substantive,13,23,Q2 How satisfied with relationships with family members?,Q2 How satisfied with relationships with family members?
+v2,7,Completely dissatisfied,Completely dissatisfied,substantive,substantive,7,9,Q2 How satisfied with relationships with family members?,Q2 How satisfied with relationships with family members?
+v2,8,Can't choose,Can't choose,cant_choose,cant_choose,7,3,Q2 How satisfied with relationships with family members?,Q2 How satisfied with relationships with family members?
+v2,9,No answer,No answer,no_answer,no_answer,24,5,Q2 How satisfied with relationships with family members?,Q2 How satisfied with relationships with family members?
+v3,0,Not available (AT),Not available (AT),not_applicable,not_applicable,0,0,Q3 Sexual relations with someone other than spouse,Q3 Sexual relations with someone other than spouse
+v3,1,Always wrong,Always wrong,substantive,substantive,844,878,Q3 Sexual relations with someone other than spouse,Q3 Sexual relations with someone other than spouse
+v3,2,Almost always wrong,Almost always wrong,substantive,substantive,409,148,Q3 Sexual relations with someone other than spouse,Q3 Sexual relations with someone other than spouse
+v3,3,Wrong only sometimes,Wrong only sometimes,substantive,substantive,153,69,Q3 Sexual relations with someone other than spouse,Q3 Sexual relations with someone other than spouse
+v3,4,Not wrong at all,Not wrong at all,substantive,substantive,58,12,Q3 Sexual relations with someone other than spouse,Q3 Sexual relations with someone other than spouse
+v3,8,Can't choose,Can't choose,cant_choose,cant_choose,66,14,Q3 Sexual relations with someone other than spouse,Q3 Sexual relations with someone other than spouse
+v3,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,22,54,Q3 Sexual relations with someone other than spouse,Q3 Sexual relations with someone other than spouse
+v4,1,Always wrong,Always wrong,substantive,substantive,258,399,Q4 Sexual relations between two adults of the same sex,Q4 Sexual relations between two adults of the same sex
+v4,2,Almost always wrong,Almost always wrong,substantive,substantive,91,44,Q4 Sexual relations between two adults of the same sex,Q4 Sexual relations between two adults of the same sex
+v4,3,Wrong only sometimes,Wrong only sometimes,substantive,substantive,124,61,Q4 Sexual relations between two adults of the same sex,Q4 Sexual relations between two adults of the same sex
+v4,4,Not wrong at all,Not wrong at all,substantive,substantive,898,587,Q4 Sexual relations between two adults of the same sex,Q4 Sexual relations between two adults of the same sex
+v4,8,Can't choose,Can't choose,cant_choose,cant_choose,160,66,Q4 Sexual relations between two adults of the same sex,Q4 Sexual relations between two adults of the same sex
+v4,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,21,18,Q4 Sexual relations between two adults of the same sex,Q4 Sexual relations between two adults of the same sex
+v5,1,Always wrong,Always wrong,substantive,substantive,124,511,Q5 Opinion: Abortion if family has very low income,Q5 Opinion: Abortion if family has very low income
+v5,2,Almost always wrong,Almost always wrong,substantive,substantive,161,93,Q5 Opinion: Abortion if family has very low income,Q5 Opinion: Abortion if family has very low income
+v5,3,Wrong only sometimes,Wrong only sometimes,substantive,substantive,455,134,Q5 Opinion: Abortion if family has very low income,Q5 Opinion: Abortion if family has very low income
+v5,4,Not wrong at all,Not wrong at all,substantive,substantive,641,372,Q5 Opinion: Abortion if family has very low income,Q5 Opinion: Abortion if family has very low income
+v5,8,Can't choose,Can't choose,cant_choose,cant_choose,148,48,Q5 Opinion: Abortion if family has very low income,Q5 Opinion: Abortion if family has very low income
+v5,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,23,17,Q5 Opinion: Abortion if family has very low income,Q5 Opinion: Abortion if family has very low income
+v6,1,Strongly agree,Strongly agree,substantive,substantive,65,73,"Q6 Husband earns money, wife's job is family","Q6 Husband earns money, wife's job is family"
+v6,2,Agree,Agree,substantive,substantive,106,157,"Q6 Husband earns money, wife's job is family","Q6 Husband earns money, wife's job is family"
+v6,3,Neither agree nor disagree,Neither agree nor disagree,substantive,substantive,331,213,"Q6 Husband earns money, wife's job is family","Q6 Husband earns money, wife's job is family"
+v6,4,Disagree,Disagree,substantive,substantive,418,351,"Q6 Husband earns money, wife's job is family","Q6 Husband earns money, wife's job is family"
+v6,5,Strongly disagree,Strongly disagree,substantive,substantive,589,370,"Q6 Husband earns money, wife's job is family","Q6 Husband earns money, wife's job is family"
+v6,8,Can't choose,Can't choose,cant_choose,cant_choose,23,5,"Q6 Husband earns money, wife's job is family","Q6 Husband earns money, wife's job is family"
+v6,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,20,6,"Q6 Husband earns money, wife's job is family","Q6 Husband earns money, wife's job is family"
+v7,1,Complete confidence,Complete confidence,substantive,substantive,16,24,Q7a Confidence in parliament,Q7a Confidence in parliament
+v7,2,A great deal of confidence,A great deal of confidence,substantive,substantive,119,57,Q7a Confidence in parliament,Q7a Confidence in parliament
+v7,3,Some confidence,Some confidence,substantive,substantive,572,438,Q7a Confidence in parliament,Q7a Confidence in parliament
+v7,4,Very little confidence,Very little confidence,substantive,substantive,523,458,Q7a Confidence in parliament,Q7a Confidence in parliament
+v7,5,No confidence at all,No confidence at all,substantive,substantive,244,166,Q7a Confidence in parliament,Q7a Confidence in parliament
+v7,8,Can't choose,Can't choose,cant_choose,cant_choose,51,23,Q7a Confidence in parliament,Q7a Confidence in parliament
+v7,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,27,9,Q7a Confidence in parliament,Q7a Confidence in parliament
+v8,1,Complete confidence,Complete confidence,substantive,substantive,13,35,Q7b Confidence in business and industry,Q7b Confidence in business and industry
+v8,2,A great deal of confidence,A great deal of confidence,substantive,substantive,229,223,Q7b Confidence in business and industry,Q7b Confidence in business and industry
+v8,3,Some confidence,Some confidence,substantive,substantive,866,687,Q7b Confidence in business and industry,Q7b Confidence in business and industry
+v8,4,Very little confidence,Very little confidence,substantive,substantive,267,166,Q7b Confidence in business and industry,Q7b Confidence in business and industry
+v8,5,No confidence at all,No confidence at all,substantive,substantive,59,41,Q7b Confidence in business and industry,Q7b Confidence in business and industry
+v8,8,Can't choose,Can't choose,cant_choose,cant_choose,79,15,Q7b Confidence in business and industry,Q7b Confidence in business and industry
+v8,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,39,8,Q7b Confidence in business and industry,Q7b Confidence in business and industry
+v9,1,Complete confidence,Complete confidence,substantive,substantive,36,73,Q7c Confidence in churches and religious organizations,Q7c Confidence in churches and religious organizations
+v9,2,A great deal of confidence,A great deal of confidence,substantive,substantive,136,288,Q7c Confidence in churches and religious organizations,Q7c Confidence in churches and religious organizations
+v9,3,Some confidence,Some confidence,substantive,substantive,574,532,Q7c Confidence in churches and religious organizations,Q7c Confidence in churches and religious organizations
+v9,4,Very little confidence,Very little confidence,substantive,substantive,385,179,Q7c Confidence in churches and religious organizations,Q7c Confidence in churches and religious organizations
+v9,5,No confidence at all,No confidence at all,substantive,substantive,290,77,Q7c Confidence in churches and religious organizations,Q7c Confidence in churches and religious organizations
+v9,8,Can't choose,Can't choose,cant_choose,cant_choose,97,17,Q7c Confidence in churches and religious organizations,Q7c Confidence in churches and religious organizations
+v9,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,34,9,Q7c Confidence in churches and religious organizations,Q7c Confidence in churches and religious organizations
+v10,1,Complete confidence,Complete confidence,substantive,substantive,81,49,Q7d Confidence in courts and legal system,Q7d Confidence in courts and legal system
+v10,2,A great deal of confidence,A great deal of confidence,substantive,substantive,458,194,Q7d Confidence in courts and legal system,Q7d Confidence in courts and legal system
+v10,3,Some confidence,Some confidence,substantive,substantive,658,575,Q7d Confidence in courts and legal system,Q7d Confidence in courts and legal system
+v10,4,Very little confidence,Very little confidence,substantive,substantive,196,260,Q7d Confidence in courts and legal system,Q7d Confidence in courts and legal system
+v10,5,No confidence at all,No confidence at all,substantive,substantive,91,80,Q7d Confidence in courts and legal system,Q7d Confidence in courts and legal system
+v10,8,Can't choose,Can't choose,cant_choose,cant_choose,31,10,Q7d Confidence in courts and legal system,Q7d Confidence in courts and legal system
+v10,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,37,7,Q7d Confidence in courts and legal system,Q7d Confidence in courts and legal system
+v11,1,Complete confidence,Complete confidence,substantive,substantive,69,54,Q7e Confidence in schools and educational system,Q7e Confidence in schools and educational system
+v11,2,A great deal of confidence,A great deal of confidence,substantive,substantive,483,304,Q7e Confidence in schools and educational system,Q7e Confidence in schools and educational system
+v11,3,Some confidence,Some confidence,substantive,substantive,717,602,Q7e Confidence in schools and educational system,Q7e Confidence in schools and educational system
+v11,4,Very little confidence,Very little confidence,substantive,substantive,164,172,Q7e Confidence in schools and educational system,Q7e Confidence in schools and educational system
+v11,5,No confidence at all,No confidence at all,substantive,substantive,37,31,Q7e Confidence in schools and educational system,Q7e Confidence in schools and educational system
+v11,8,Can't choose,Can't choose,cant_choose,cant_choose,41,6,Q7e Confidence in schools and educational system,Q7e Confidence in schools and educational system
+v11,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,41,6,Q7e Confidence in schools and educational system,Q7e Confidence in schools and educational system
+v12,1,Strongly agree,Strongly agree,substantive,substantive,763,463,Q8 Religious leaders should not influence vote,Q8 Religious leaders should not influence vote
+v12,2,Agree,Agree,substantive,substantive,413,372,Q8 Religious leaders should not influence vote,Q8 Religious leaders should not influence vote
+v12,3,Neither agree nor disagree,Neither agree nor disagree,substantive,substantive,174,174,Q8 Religious leaders should not influence vote,Q8 Religious leaders should not influence vote
+v12,4,Disagree,Disagree,substantive,substantive,88,110,Q8 Religious leaders should not influence vote,Q8 Religious leaders should not influence vote
+v12,5,Strongly disagree,Strongly disagree,substantive,substantive,65,42,Q8 Religious leaders should not influence vote,Q8 Religious leaders should not influence vote
+v12,8,Can't choose,Can't choose,cant_choose,cant_choose,28,6,Q8 Religious leaders should not influence vote,Q8 Religious leaders should not influence vote
+v12,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,21,8,Q8 Religious leaders should not influence vote,Q8 Religious leaders should not influence vote
+v13,1,Strongly agree,Strongly agree,substantive,substantive,46,127,Q9a Too much trust in science,Q9a Too much trust in science
+v13,2,Agree,Agree,substantive,substantive,185,295,Q9a Too much trust in science,Q9a Too much trust in science
+v13,3,Neither agree nor disagree,Neither agree nor disagree,substantive,substantive,425,357,Q9a Too much trust in science,Q9a Too much trust in science
+v13,4,Disagree,Disagree,substantive,substantive,375,221,Q9a Too much trust in science,Q9a Too much trust in science
+v13,5,Strongly disagree,Strongly disagree,substantive,substantive,418,145,Q9a Too much trust in science,Q9a Too much trust in science
+v13,8,Can't choose,Can't choose,cant_choose,cant_choose,68,18,Q9a Too much trust in science,Q9a Too much trust in science
+v13,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,35,12,Q9a Too much trust in science,Q9a Too much trust in science
+v14,1,Strongly agree,Strongly agree,substantive,substantive,461,185,Q9b Religions bring conflict,Q9b Religions bring conflict
+v14,2,Agree,Agree,substantive,substantive,570,416,Q9b Religions bring conflict,Q9b Religions bring conflict
+v14,3,Neither agree nor disagree,Neither agree nor disagree,substantive,substantive,278,257,Q9b Religions bring conflict,Q9b Religions bring conflict
+v14,4,Disagree,Disagree,substantive,substantive,131,235,Q9b Religions bring conflict,Q9b Religions bring conflict
+v14,5,Strongly disagree,Strongly disagree,substantive,substantive,44,51,Q9b Religions bring conflict,Q9b Religions bring conflict
+v14,8,Can't choose,Can't choose,cant_choose,cant_choose,36,20,Q9b Religions bring conflict,Q9b Religions bring conflict
+v14,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,32,11,Q9b Religions bring conflict,Q9b Religions bring conflict
+v15,1,Strongly agree,Strongly agree,substantive,substantive,378,179,Q9c Religious people too intolerant,Q9c Religious people too intolerant
+v15,2,Agree,Agree,substantive,substantive,651,524,Q9c Religious people too intolerant,Q9c Religious people too intolerant
+v15,3,Neither agree nor disagree,Neither agree nor disagree,substantive,substantive,285,239,Q9c Religious people too intolerant,Q9c Religious people too intolerant
+v15,4,Disagree,Disagree,substantive,substantive,115,181,Q9c Religious people too intolerant,Q9c Religious people too intolerant
+v15,5,Strongly disagree,Strongly disagree,substantive,substantive,29,34,Q9c Religious people too intolerant,Q9c Religious people too intolerant
+v15,8,Can't choose,Can't choose,cant_choose,cant_choose,54,10,Q9c Religious people too intolerant,Q9c Religious people too intolerant
+v15,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,40,8,Q9c Religious people too intolerant,Q9c Religious people too intolerant
+v16,1,Far too much power,Far too much power,substantive,substantive,136,83,Q10 Power of churches and religious organizations,Q10 Power of churches and religious organizations
+v16,2,Too much power,Too much power,substantive,substantive,400,320,Q10 Power of churches and religious organizations,Q10 Power of churches and religious organizations
+v16,3,About the right amount of power,About the right amount of power,substantive,substantive,639,481,Q10 Power of churches and religious organizations,Q10 Power of churches and religious organizations
+v16,4,Too little power,Too little power,substantive,substantive,69,216,Q10 Power of churches and religious organizations,Q10 Power of churches and religious organizations
+v16,5,Far too little power,Far too little power,substantive,substantive,9,16,Q10 Power of churches and religious organizations,Q10 Power of churches and religious organizations
+v16,8,Can't choose,Can't choose,cant_choose,cant_choose,271,46,Q10 Power of churches and religious organizations,Q10 Power of churches and religious organizations
+v16,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,28,13,Q10 Power of churches and religious organizations,Q10 Power of churches and religious organizations
+v17,1,Definitely accept,Definitely accept,substantive,substantive,602,517,Q11 Accept person from different religion: Marrying a relative,Q11 Accept person from different religion: Marrying a relative
+v17,2,Probably accept,Probably accept,substantive,substantive,686,513,Q11 Accept person from different religion: Marrying a relative,Q11 Accept person from different religion: Marrying a relative
+v17,3,Probably not accept,Probably not accept,substantive,substantive,96,72,Q11 Accept person from different religion: Marrying a relative,Q11 Accept person from different religion: Marrying a relative
+v17,4,Definitely not accept,Definitely not accept,substantive,substantive,44,39,Q11 Accept person from different religion: Marrying a relative,Q11 Accept person from different religion: Marrying a relative
+v17,8,Can't choose,Can't choose,cant_choose,cant_choose,96,23,Q11 Accept person from different religion: Marrying a relative,Q11 Accept person from different religion: Marrying a relative
+v17,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,28,11,Q11 Accept person from different religion: Marrying a relative,Q11 Accept person from different religion: Marrying a relative
+v18,1,Definitely,Definitely,substantive,substantive,87,260,Q12a Religious extremists: Hold public meetings,Q12a Religious extremists: Hold public meetings
+v18,2,Probably,Probably,substantive,substantive,283,391,Q12a Religious extremists: Hold public meetings,Q12a Religious extremists: Hold public meetings
+v18,3,Probably not,Probably not,substantive,substantive,411,291,Q12a Religious extremists: Hold public meetings,Q12a Religious extremists: Hold public meetings
+v18,4,Definitely not,Definitely not,substantive,substantive,612,204,Q12a Religious extremists: Hold public meetings,Q12a Religious extremists: Hold public meetings
+v18,8,Can't choose,Can't choose,cant_choose,cant_choose,126,19,Q12a Religious extremists: Hold public meetings,Q12a Religious extremists: Hold public meetings
+v18,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,33,10,Q12a Religious extremists: Hold public meetings,Q12a Religious extremists: Hold public meetings
+v19,1,Definitely,Definitely,substantive,substantive,69,286,Q12b Religious extremists: Publish views on Internet or social media,Q12b Religious extremists: Publish views on Internet or social media
+v19,2,Probably,Probably,substantive,substantive,259,445,Q12b Religious extremists: Publish views on Internet or social media,Q12b Religious extremists: Publish views on Internet or social media
+v19,3,Probably not,Probably not,substantive,substantive,401,258,Q12b Religious extremists: Publish views on Internet or social media,Q12b Religious extremists: Publish views on Internet or social media
+v19,4,Definitely not,Definitely not,substantive,substantive,641,155,Q12b Religious extremists: Publish views on Internet or social media,Q12b Religious extremists: Publish views on Internet or social media
+v19,8,Can't choose,Can't choose,cant_choose,cant_choose,131,21,Q12b Religious extremists: Publish views on Internet or social media,Q12b Religious extremists: Publish views on Internet or social media
+v19,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,51,10,Q12b Religious extremists: Publish views on Internet or social media,Q12b Religious extremists: Publish views on Internet or social media
+v20,1,I don't believe in God,I don't believe in God,substantive,substantive,380,55,Q13 Closest to R's belief about God,Q13 Closest to R's belief about God
+v20,2,Don't know whether there is a God and no way to find out,Don't know whether there is a God and no way to find out,substantive,substantive,273,75,Q13 Closest to R's belief about God,Q13 Closest to R's belief about God
+v20,3,"Don't believe in a personal God, but in a Higher Power","Don't believe in a personal God, but in a Higher Power",substantive,substantive,202,144,Q13 Closest to R's belief about God,Q13 Closest to R's belief about God
+v20,4,"Find myself believing in God sometimes, but not at others","Find myself believing in God sometimes, but not at others",substantive,substantive,146,36,Q13 Closest to R's belief about God,Q13 Closest to R's belief about God
+v20,5,"While I have doubts, I feel that I do believe in God","While I have doubts, I feel that I do believe in God",substantive,substantive,269,217,Q13 Closest to R's belief about God,Q13 Closest to R's belief about God
+v20,6,I know God really exists and have no doubts about it,I know God really exists and have no doubts about it,substantive,substantive,248,624,Q13 Closest to R's belief about God,Q13 Closest to R's belief about God
+v20,8,Don't know,Don't know,dont_know,dont_know,0,15,Q13 Closest to R's belief about God,Q13 Closest to R's belief about God
+v20,9,No answer,No answer,no_answer,no_answer,34,9,Q13 Closest to R's belief about God,Q13 Closest to R's belief about God
+v21,1,I don't believe in God now and I never have,I don't believe in God now and I never have,substantive,substantive,377,73,Q14 Best describes beliefs about God,Q14 Best describes beliefs about God
+v21,2,"I don't believe in God now, but I used to","I don't believe in God now, but I used to",substantive,substantive,271,105,Q14 Best describes beliefs about God,Q14 Best describes beliefs about God
+v21,3,"I believe in God now, but I didn't use to","I believe in God now, but I didn't use to",substantive,substantive,56,120,Q14 Best describes beliefs about God,Q14 Best describes beliefs about God
+v21,4,I believe in God now and I always have,I believe in God now and I always have,substantive,substantive,526,826,Q14 Best describes beliefs about God,Q14 Best describes beliefs about God
+v21,8,Can't choose,Can't choose,cant_choose,cant_choose,294,41,Q14 Best describes beliefs about God,Q14 Best describes beliefs about God
+v21,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,28,10,Q14 Best describes beliefs about God,Q14 Best describes beliefs about God
+v22,1,"Yes, definitely","Yes, definitely",substantive,substantive,271,662,Q15a Belief in life after death,Q15a Belief in life after death
+v22,2,"Yes, probably","Yes, probably",substantive,substantive,350,242,Q15a Belief in life after death,Q15a Belief in life after death
+v22,3,"No, probably not","No, probably not",substantive,substantive,394,126,Q15a Belief in life after death,Q15a Belief in life after death
+v22,4,"No, definitely not","No, definitely not",substantive,substantive,371,99,Q15a Belief in life after death,Q15a Belief in life after death
+v22,8,Can't choose,Can't choose,cant_choose,cant_choose,126,36,Q15a Belief in life after death,Q15a Belief in life after death
+v22,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,40,10,Q15a Belief in life after death,Q15a Belief in life after death
+v23,1,"Yes, definitely","Yes, definitely",substantive,substantive,244,698,Q15b Belief in heaven,Q15b Belief in heaven
+v23,2,"Yes, probably","Yes, probably",substantive,substantive,312,224,Q15b Belief in heaven,Q15b Belief in heaven
+v23,3,"No, probably not","No, probably not",substantive,substantive,403,118,Q15b Belief in heaven,Q15b Belief in heaven
+v23,4,"No, definitely not","No, definitely not",substantive,substantive,423,101,Q15b Belief in heaven,Q15b Belief in heaven
+v23,8,Can't choose,Can't choose,cant_choose,cant_choose,124,26,Q15b Belief in heaven,Q15b Belief in heaven
+v23,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,46,8,Q15b Belief in heaven,Q15b Belief in heaven
+v24,1,"Yes, definitely","Yes, definitely",substantive,substantive,156,589,Q15c Belief in hell,Q15c Belief in hell
+v24,2,"Yes, probably","Yes, probably",substantive,substantive,196,225,Q15c Belief in hell,Q15c Belief in hell
+v24,3,"No, probably not","No, probably not",substantive,substantive,472,162,Q15c Belief in hell,Q15c Belief in hell
+v24,4,"No, definitely not","No, definitely not",substantive,substantive,537,166,Q15c Belief in hell,Q15c Belief in hell
+v24,8,Can't choose,Can't choose,cant_choose,cant_choose,130,23,Q15c Belief in hell,Q15c Belief in hell
+v24,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,61,10,Q15c Belief in hell,Q15c Belief in hell
+v25,1,"Yes, definitely","Yes, definitely",substantive,substantive,140,591,Q15d Belief in religious miracles,Q15d Belief in religious miracles
+v25,2,"Yes, probably","Yes, probably",substantive,substantive,246,277,Q15d Belief in religious miracles,Q15d Belief in religious miracles
+v25,3,"No, probably not","No, probably not",substantive,substantive,463,159,Q15d Belief in religious miracles,Q15d Belief in religious miracles
+v25,4,"No, definitely not","No, definitely not",substantive,substantive,525,114,Q15d Belief in religious miracles,Q15d Belief in religious miracles
+v25,8,Can't choose,Can't choose,cant_choose,cant_choose,121,25,Q15d Belief in religious miracles,Q15d Belief in religious miracles
+v25,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,57,9,Q15d Belief in religious miracles,Q15d Belief in religious miracles
+v26,1,"Yes, definitely","Yes, definitely",substantive,substantive,63,164,Q15e Belief in supernatural powers of deceased ancestors,Q15e Belief in supernatural powers of deceased ancestors
+v26,2,"Yes, probably","Yes, probably",substantive,substantive,175,237,Q15e Belief in supernatural powers of deceased ancestors,Q15e Belief in supernatural powers of deceased ancestors
+v26,3,"No, probably not","No, probably not",substantive,substantive,448,347,Q15e Belief in supernatural powers of deceased ancestors,Q15e Belief in supernatural powers of deceased ancestors
+v26,4,"No, definitely not","No, definitely not",substantive,substantive,638,368,Q15e Belief in supernatural powers of deceased ancestors,Q15e Belief in supernatural powers of deceased ancestors
+v26,8,Can't choose,Can't choose,cant_choose,cant_choose,178,46,Q15e Belief in supernatural powers of deceased ancestors,Q15e Belief in supernatural powers of deceased ancestors
+v26,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,50,13,Q15e Belief in supernatural powers of deceased ancestors,Q15e Belief in supernatural powers of deceased ancestors
+v27,1,Strongly agree,Strongly agree,substantive,substantive,126,481,Q16a God concerns Himself with human beings,Q16a God concerns Himself with human beings
+v27,2,Agree,Agree,substantive,substantive,212,298,Q16a God concerns Himself with human beings,Q16a God concerns Himself with human beings
+v27,3,Neither agree nor disagree,Neither agree nor disagree,substantive,substantive,306,175,Q16a God concerns Himself with human beings,Q16a God concerns Himself with human beings
+v27,4,Disagree,Disagree,substantive,substantive,335,99,Q16a God concerns Himself with human beings,Q16a God concerns Himself with human beings
+v27,5,Strongly disagree,Strongly disagree,substantive,substantive,400,100,Q16a God concerns Himself with human beings,Q16a God concerns Himself with human beings
+v27,8,Can't choose,Can't choose,cant_choose,cant_choose,123,13,Q16a God concerns Himself with human beings,Q16a God concerns Himself with human beings
+v27,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,50,9,Q16a God concerns Himself with human beings,Q16a God concerns Himself with human beings
+v28,1,Strongly agree,Strongly agree,substantive,substantive,37,46,Q16b People can do little to change life,Q16b People can do little to change life
+v28,2,Agree,Agree,substantive,substantive,146,103,Q16b People can do little to change life,Q16b People can do little to change life
+v28,3,Neither agree nor disagree,Neither agree nor disagree,substantive,substantive,181,84,Q16b People can do little to change life,Q16b People can do little to change life
+v28,4,Disagree,Disagree,substantive,substantive,607,472,Q16b People can do little to change life,Q16b People can do little to change life
+v28,5,Strongly disagree,Strongly disagree,substantive,substantive,473,460,Q16b People can do little to change life,Q16b People can do little to change life
+v28,8,Can't choose,Can't choose,cant_choose,cant_choose,56,3,Q16b People can do little to change life,Q16b People can do little to change life
+v28,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,52,7,Q16b People can do little to change life,Q16b People can do little to change life
+v29,1,Strongly agree,Strongly agree,substantive,substantive,81,253,Q16c Life meaningful because God exists,Q16c Life meaningful because God exists
+v29,2,Agree,Agree,substantive,substantive,122,264,Q16c Life meaningful because God exists,Q16c Life meaningful because God exists
+v29,3,Neither agree nor disagree,Neither agree nor disagree,substantive,substantive,250,226,Q16c Life meaningful because God exists,Q16c Life meaningful because God exists
+v29,4,Disagree,Disagree,substantive,substantive,378,240,Q16c Life meaningful because God exists,Q16c Life meaningful because God exists
+v29,5,Strongly disagree,Strongly disagree,substantive,substantive,586,174,Q16c Life meaningful because God exists,Q16c Life meaningful because God exists
+v29,8,Can't choose,Can't choose,cant_choose,cant_choose,82,7,Q16c Life meaningful because God exists,Q16c Life meaningful because God exists
+v29,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,53,11,Q16c Life meaningful because God exists,Q16c Life meaningful because God exists
+v30,1,Strongly agree,Strongly agree,substantive,substantive,31,12,Q16d Life does not serve any purpose,Q16d Life does not serve any purpose
+v30,2,Agree,Agree,substantive,substantive,83,22,Q16d Life does not serve any purpose,Q16d Life does not serve any purpose
+v30,3,Neither agree nor disagree,Neither agree nor disagree,substantive,substantive,189,67,Q16d Life does not serve any purpose,Q16d Life does not serve any purpose
+v30,4,Disagree,Disagree,substantive,substantive,514,396,Q16d Life does not serve any purpose,Q16d Life does not serve any purpose
+v30,5,Strongly disagree,Strongly disagree,substantive,substantive,596,661,Q16d Life does not serve any purpose,Q16d Life does not serve any purpose
+v30,8,Can't choose,Can't choose,cant_choose,cant_choose,86,8,Q16d Life does not serve any purpose,Q16d Life does not serve any purpose
+v30,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,53,9,Q16d Life does not serve any purpose,Q16d Life does not serve any purpose
+v31,1,Strongly agree,Strongly agree,substantive,substantive,180,177,"Q16e Life meaningful, provide meaning yourself","Q16e Life meaningful, provide meaning yourself"
+v31,2,Agree,Agree,substantive,substantive,593,381,"Q16e Life meaningful, provide meaning yourself","Q16e Life meaningful, provide meaning yourself"
+v31,3,Neither agree nor disagree,Neither agree nor disagree,substantive,substantive,287,158,"Q16e Life meaningful, provide meaning yourself","Q16e Life meaningful, provide meaning yourself"
+v31,4,Disagree,Disagree,substantive,substantive,206,297,"Q16e Life meaningful, provide meaning yourself","Q16e Life meaningful, provide meaning yourself"
+v31,5,Strongly disagree,Strongly disagree,substantive,substantive,104,141,"Q16e Life meaningful, provide meaning yourself","Q16e Life meaningful, provide meaning yourself"
+v31,8,Can't choose,Can't choose,cant_choose,cant_choose,130,14,"Q16e Life meaningful, provide meaning yourself","Q16e Life meaningful, provide meaning yourself"
+v31,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,52,7,"Q16e Life meaningful, provide meaning yourself","Q16e Life meaningful, provide meaning yourself"
+v32,1,Strongly agree,Strongly agree,substantive,substantive,136,299,Q16f Own way of connecting with God,Q16f Own way of connecting with God
+v32,2,Agree,Agree,substantive,substantive,382,443,Q16f Own way of connecting with God,Q16f Own way of connecting with God
+v32,3,Neither agree nor disagree,Neither agree nor disagree,substantive,substantive,296,144,Q16f Own way of connecting with God,Q16f Own way of connecting with God
+v32,4,Disagree,Disagree,substantive,substantive,211,158,Q16f Own way of connecting with God,Q16f Own way of connecting with God
+v32,5,Strongly disagree,Strongly disagree,substantive,substantive,291,114,Q16f Own way of connecting with God,Q16f Own way of connecting with God
+v32,8,Can't choose,Can't choose,cant_choose,cant_choose,180,8,Q16f Own way of connecting with God,Q16f Own way of connecting with God
+v32,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,56,9,Q16f Own way of connecting with God,Q16f Own way of connecting with God
+v33,1,I don't belong to or follow any religion,I don't belong to or follow any religion,substantive,substantive,634,167,Q17 Gender equality in own religion,Q17 Gender equality in own religion
+v33,2,Treats men and women equally,Treats men and women equally,substantive,substantive,524,773,Q17 Gender equality in own religion,Q17 Gender equality in own religion
+v33,3,Treats men better than women,Treats men better than women,substantive,substantive,192,161,Q17 Gender equality in own religion,Q17 Gender equality in own religion
+v33,4,Treats women better than men,Treats women better than men,substantive,substantive,9,15,Q17 Gender equality in own religion,Q17 Gender equality in own religion
+v33,8,Can't choose,Can't choose,cant_choose,cant_choose,165,48,Q17 Gender equality in own religion,Q17 Gender equality in own religion
+v33,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,28,11,Q17 Gender equality in own religion,Q17 Gender equality in own religion
+v35,0,No religion,No religion,substantive,substantive,220,102,Q18b Mother's religion: religgrp (derived from Q18a - nat_v34),Q18b Mother's religion: religgrp (derived from Q18a - nat_v34)
+v35,1,Catholic,Catholic,substantive,substantive,206,379,Q18b Mother's religion: religgrp (derived from Q18a - nat_v34),Q18b Mother's religion: religgrp (derived from Q18a - nat_v34)
+v35,2,Protestant,Protestant,substantive,substantive,758,599,Q18b Mother's religion: religgrp (derived from Q18a - nat_v34),Q18b Mother's religion: religgrp (derived from Q18a - nat_v34)
+v35,3,Orthodox,Orthodox,substantive,substantive,0,7,Q18b Mother's religion: religgrp (derived from Q18a - nat_v34),Q18b Mother's religion: religgrp (derived from Q18a - nat_v34)
+v35,4,Other Christian; NZ: Christian,Other Christian; NZ: Christian,substantive,substantive,213,1,Q18b Mother's religion: religgrp (derived from Q18a - nat_v34),Q18b Mother's religion: religgrp (derived from Q18a - nat_v34)
+v35,5,Jewish,Jewish,substantive,substantive,5,20,Q18b Mother's religion: religgrp (derived from Q18a - nat_v34),Q18b Mother's religion: religgrp (derived from Q18a - nat_v34)
+v35,6,Islamic,Islamic,substantive,substantive,53,11,Q18b Mother's religion: religgrp (derived from Q18a - nat_v34),Q18b Mother's religion: religgrp (derived from Q18a - nat_v34)
+v35,7,Buddhist,Buddhist,substantive,substantive,4,4,Q18b Mother's religion: religgrp (derived from Q18a - nat_v34),Q18b Mother's religion: religgrp (derived from Q18a - nat_v34)
+v35,8,Hindu,Hindu,substantive,substantive,17,5,Q18b Mother's religion: religgrp (derived from Q18a - nat_v34),Q18b Mother's religion: religgrp (derived from Q18a - nat_v34)
+v35,9,Other Asian Religions,Other Asian Religions,substantive,substantive,6,1,Q18b Mother's religion: religgrp (derived from Q18a - nat_v34),Q18b Mother's religion: religgrp (derived from Q18a - nat_v34)
+v35,10,Other Religions,Other Religions,substantive,substantive,1,6,Q18b Mother's religion: religgrp (derived from Q18a - nat_v34),Q18b Mother's religion: religgrp (derived from Q18a - nat_v34)
+v35,97,"NAP, no mother, mother not present","NAP, no mother, mother not present",not_applicable,not_applicable,7,0,Q18b Mother's religion: religgrp (derived from Q18a - nat_v34),Q18b Mother's religion: religgrp (derived from Q18a - nat_v34)
+v35,98,Don't know,Don't know,dont_know,dont_know,34,25,Q18b Mother's religion: religgrp (derived from Q18a - nat_v34),Q18b Mother's religion: religgrp (derived from Q18a - nat_v34)
+v35,99,"No answer; IT: NA, Refused","No answer; IT: NA, Refused",no_answer,no_answer,28,15,Q18b Mother's religion: religgrp (derived from Q18a - nat_v34),Q18b Mother's religion: religgrp (derived from Q18a - nat_v34)
+v37,0,No religion,No religion,substantive,substantive,321,179,Q19b Father's religion: religgrp (derived from Q19a - nat_v36),Q19b Father's religion: religgrp (derived from Q19a - nat_v36)
+v37,1,Catholic,Catholic,substantive,substantive,188,348,Q19b Father's religion: religgrp (derived from Q19a - nat_v36),Q19b Father's religion: religgrp (derived from Q19a - nat_v36)
+v37,2,Protestant,Protestant,substantive,substantive,638,483,Q19b Father's religion: religgrp (derived from Q19a - nat_v36),Q19b Father's religion: religgrp (derived from Q19a - nat_v36)
+v37,3,Orthodox,Orthodox,substantive,substantive,0,4,Q19b Father's religion: religgrp (derived from Q19a - nat_v36),Q19b Father's religion: religgrp (derived from Q19a - nat_v36)
+v37,4,Other Christian; NZ: Christian,Other Christian; NZ: Christian,substantive,substantive,204,0,Q19b Father's religion: religgrp (derived from Q19a - nat_v36),Q19b Father's religion: religgrp (derived from Q19a - nat_v36)
+v37,5,Jewish,Jewish,substantive,substantive,3,24,Q19b Father's religion: religgrp (derived from Q19a - nat_v36),Q19b Father's religion: religgrp (derived from Q19a - nat_v36)
+v37,6,Islamic,Islamic,substantive,substantive,55,13,Q19b Father's religion: religgrp (derived from Q19a - nat_v36),Q19b Father's religion: religgrp (derived from Q19a - nat_v36)
+v37,7,Buddhist,Buddhist,substantive,substantive,5,5,Q19b Father's religion: religgrp (derived from Q19a - nat_v36),Q19b Father's religion: religgrp (derived from Q19a - nat_v36)
+v37,8,Hindu,Hindu,substantive,substantive,17,4,Q19b Father's religion: religgrp (derived from Q19a - nat_v36),Q19b Father's religion: religgrp (derived from Q19a - nat_v36)
+v37,9,Other Asian Religions,Other Asian Religions,substantive,substantive,6,1,Q19b Father's religion: religgrp (derived from Q19a - nat_v36),Q19b Father's religion: religgrp (derived from Q19a - nat_v36)
+v37,10,Other Religions,Other Religions,substantive,substantive,2,4,Q19b Father's religion: religgrp (derived from Q19a - nat_v36),Q19b Father's religion: religgrp (derived from Q19a - nat_v36)
+v37,97,"NAP, no father, father not present","NAP, no father, father not present",not_applicable,not_applicable,21,0,Q19b Father's religion: religgrp (derived from Q19a - nat_v36),Q19b Father's religion: religgrp (derived from Q19a - nat_v36)
+v37,98,Don't know,Don't know,dont_know,dont_know,63,92,Q19b Father's religion: religgrp (derived from Q19a - nat_v36),Q19b Father's religion: religgrp (derived from Q19a - nat_v36)
+v37,99,"No answer; IT: NA, Refused","No answer; IT: NA, Refused",no_answer,no_answer,29,18,Q19b Father's religion: religgrp (derived from Q19a - nat_v36),Q19b Father's religion: religgrp (derived from Q19a - nat_v36)
+v39,0,No religion,No religion,substantive,substantive,304,119,Q20b Religion respondent raised in: religgrp (derived from Q20a - nat_v38),Q20b Religion respondent raised in: religgrp (derived from Q20a - nat_v38)
+v39,1,Catholic,Catholic,substantive,substantive,192,383,Q20b Religion respondent raised in: religgrp (derived from Q20a - nat_v38),Q20b Religion respondent raised in: religgrp (derived from Q20a - nat_v38)
+v39,2,Protestant,Protestant,substantive,substantive,723,598,Q20b Religion respondent raised in: religgrp (derived from Q20a - nat_v38),Q20b Religion respondent raised in: religgrp (derived from Q20a - nat_v38)
+v39,3,Orthodox,Orthodox,substantive,substantive,0,7,Q20b Religion respondent raised in: religgrp (derived from Q20a - nat_v38),Q20b Religion respondent raised in: religgrp (derived from Q20a - nat_v38)
+v39,4,Other Christian; NZ: Christian,Other Christian; NZ: Christian,substantive,substantive,194,1,Q20b Religion respondent raised in: religgrp (derived from Q20a - nat_v38),Q20b Religion respondent raised in: religgrp (derived from Q20a - nat_v38)
+v39,5,Jewish,Jewish,substantive,substantive,3,19,Q20b Religion respondent raised in: religgrp (derived from Q20a - nat_v38),Q20b Religion respondent raised in: religgrp (derived from Q20a - nat_v38)
+v39,6,Islamic,Islamic,substantive,substantive,54,11,Q20b Religion respondent raised in: religgrp (derived from Q20a - nat_v38),Q20b Religion respondent raised in: religgrp (derived from Q20a - nat_v38)
+v39,7,Buddhist,Buddhist,substantive,substantive,4,3,Q20b Religion respondent raised in: religgrp (derived from Q20a - nat_v38),Q20b Religion respondent raised in: religgrp (derived from Q20a - nat_v38)
+v39,8,Hindu,Hindu,substantive,substantive,16,6,Q20b Religion respondent raised in: religgrp (derived from Q20a - nat_v38),Q20b Religion respondent raised in: religgrp (derived from Q20a - nat_v38)
+v39,9,Other Asian Religions,Other Asian Religions,substantive,substantive,6,1,Q20b Religion respondent raised in: religgrp (derived from Q20a - nat_v38),Q20b Religion respondent raised in: religgrp (derived from Q20a - nat_v38)
+v39,10,Other Religions,Other Religions,substantive,substantive,0,4,Q20b Religion respondent raised in: religgrp (derived from Q20a - nat_v38),Q20b Religion respondent raised in: religgrp (derived from Q20a - nat_v38)
+v39,98,Don't know,Don't know,dont_know,dont_know,18,10,Q20b Religion respondent raised in: religgrp (derived from Q20a - nat_v38),Q20b Religion respondent raised in: religgrp (derived from Q20a - nat_v38)
+v39,99,"No answer; IT: NA, Refused","No answer; IT: NA, Refused",no_answer,no_answer,38,13,Q20b Religion respondent raised in: religgrp (derived from Q20a - nat_v38),Q20b Religion respondent raised in: religgrp (derived from Q20a - nat_v38)
+v40,1,Never,Never,substantive,substantive,368,159,"Q21 R child, mother attend church","Q21 R child, mother attend church"
+v40,2,Less than once a year,Less than once a year,substantive,substantive,170,31,"Q21 R child, mother attend church","Q21 R child, mother attend church"
+v40,3,About once or twice a year; KR: About once a year,About once or twice a year; KR: About once a year,substantive,substantive,185,104,"Q21 R child, mother attend church","Q21 R child, mother attend church"
+v40,4,Several times a year,Several times a year,substantive,substantive,151,77,"Q21 R child, mother attend church","Q21 R child, mother attend church"
+v40,5,About once a month,About once a month,substantive,substantive,69,61,"Q21 R child, mother attend church","Q21 R child, mother attend church"
+v40,6,2-3 times a month,2-3 times a month,substantive,substantive,61,73,"Q21 R child, mother attend church","Q21 R child, mother attend church"
+v40,7,Nearly every week,Nearly every week,substantive,substantive,135,63,"Q21 R child, mother attend church","Q21 R child, mother attend church"
+v40,8,Every week,Every week,substantive,substantive,199,441,"Q21 R child, mother attend church","Q21 R child, mother attend church"
+v40,9,Several times a week,Several times a week,substantive,substantive,61,112,"Q21 R child, mother attend church","Q21 R child, mother attend church"
+v40,10,No mother/ mother not present,No mother/ mother not present,substantive,substantive,9,11,"Q21 R child, mother attend church","Q21 R child, mother attend church"
+v40,98,Can't say/ Can't remember,Can't say/ Can't remember,dont_know,dont_know,117,31,"Q21 R child, mother attend church","Q21 R child, mother attend church"
+v40,99,No answer,No answer,no_answer,no_answer,27,12,"Q21 R child, mother attend church","Q21 R child, mother attend church"
+v41,1,Never,Never,substantive,substantive,541,256,"Q22 R child, father attend church","Q22 R child, father attend church"
+v41,2,Less than once a year,Less than once a year,substantive,substantive,155,46,"Q22 R child, father attend church","Q22 R child, father attend church"
+v41,3,About once or twice a year; KR: About once a year,About once or twice a year; KR: About once a year,substantive,substantive,168,104,"Q22 R child, father attend church","Q22 R child, father attend church"
+v41,4,Several times a year,Several times a year,substantive,substantive,118,75,"Q22 R child, father attend church","Q22 R child, father attend church"
+v41,5,About once a month,About once a month,substantive,substantive,56,67,"Q22 R child, father attend church","Q22 R child, father attend church"
+v41,6,2-3 times a month,2-3 times a month,substantive,substantive,38,66,"Q22 R child, father attend church","Q22 R child, father attend church"
+v41,7,Nearly every week,Nearly every week,substantive,substantive,80,42,"Q22 R child, father attend church","Q22 R child, father attend church"
+v41,8,Every week,Every week,substantive,substantive,147,306,"Q22 R child, father attend church","Q22 R child, father attend church"
+v41,9,Several times a week,Several times a week,substantive,substantive,48,66,"Q22 R child, father attend church","Q22 R child, father attend church"
+v41,10,No father/ father not present,No father/ father not present,substantive,substantive,38,52,"Q22 R child, father attend church","Q22 R child, father attend church"
+v41,98,Can't say/ Can't remember,Can't say/ Can't remember,dont_know,dont_know,140,82,"Q22 R child, father attend church","Q22 R child, father attend church"
+v41,99,No answer,No answer,no_answer,no_answer,23,13,"Q22 R child, father attend church","Q22 R child, father attend church"
+v42,1,Never,Never,substantive,substantive,347,127,"Q23 R age 11-12, R attend church","Q23 R age 11-12, R attend church"
+v42,2,Less than once a year,Less than once a year,substantive,substantive,111,25,"Q23 R age 11-12, R attend church","Q23 R age 11-12, R attend church"
+v42,3,About once or twice a year; KR: About once a year,About once or twice a year; KR: About once a year,substantive,substantive,165,70,"Q23 R age 11-12, R attend church","Q23 R age 11-12, R attend church"
+v42,4,Several times a year,Several times a year,substantive,substantive,142,68,"Q23 R age 11-12, R attend church","Q23 R age 11-12, R attend church"
+v42,5,About once a month,About once a month,substantive,substantive,72,52,"Q23 R age 11-12, R attend church","Q23 R age 11-12, R attend church"
+v42,6,2-3 times a month,2-3 times a month,substantive,substantive,72,81,"Q23 R age 11-12, R attend church","Q23 R age 11-12, R attend church"
+v42,7,Nearly every week,Nearly every week,substantive,substantive,224,96,"Q23 R age 11-12, R attend church","Q23 R age 11-12, R attend church"
+v42,8,Every week,Every week,substantive,substantive,262,485,"Q23 R age 11-12, R attend church","Q23 R age 11-12, R attend church"
+v42,9,Several times a week,Several times a week,substantive,substantive,70,141,"Q23 R age 11-12, R attend church","Q23 R age 11-12, R attend church"
+v42,98,Can't say/ Can't remember,Can't say/ Can't remember,dont_know,dont_know,66,19,"Q23 R age 11-12, R attend church","Q23 R age 11-12, R attend church"
+v42,99,No answer,No answer,no_answer,no_answer,21,11,"Q23 R age 11-12, R attend church","Q23 R age 11-12, R attend church"
+v43,1,Never,Never,substantive,substantive,755,168,Q24 How often R pray,Q24 How often R pray
+v43,2,Less than once a year,Less than once a year,substantive,substantive,75,11,Q24 How often R pray,Q24 How often R pray
+v43,3,About once or twice a year; KR: About once a year,About once or twice a year; KR: About once a year,substantive,substantive,104,28,Q24 How often R pray,Q24 How often R pray
+v43,4,Several times a year,Several times a year,substantive,substantive,125,35,Q24 How often R pray,Q24 How often R pray
+v43,5,About once a month,About once a month,substantive,substantive,49,28,Q24 How often R pray,Q24 How often R pray
+v43,6,2-3 times a month,2-3 times a month,substantive,substantive,47,30,Q24 How often R pray,Q24 How often R pray
+v43,7,Nearly every week,Nearly every week,substantive,substantive,59,31,Q24 How often R pray,Q24 How often R pray
+v43,8,Every week,Every week,substantive,substantive,53,83,Q24 How often R pray,Q24 How often R pray
+v43,9,Several times a week,Several times a week,substantive,substantive,68,730,Q24 How often R pray,Q24 How often R pray
+v43,10,"Once a day; KR,US: Not used","Once a day; KR,US: Not used",substantive,substantive,91,0,Q24 How often R pray,Q24 How often R pray
+v43,11,"Several times a day; KR, US: Not used","Several times a day; KR, US: Not used",substantive,substantive,98,0,Q24 How often R pray,Q24 How often R pray
+v43,98,Don't know,Don't know,dont_know,dont_know,0,20,Q24 How often R pray,Q24 How often R pray
+v43,99,No answer,No answer,no_answer,no_answer,28,11,Q24 How often R pray,Q24 How often R pray
+v44,0,KR: No religion,KR: No religion,not_applicable,not_applicable,0,0,Q25 Take part in church activities,Q25 Take part in church activities
+v44,1,Never,Never,substantive,substantive,937,537,Q25 Take part in church activities,Q25 Take part in church activities
+v44,2,Less than once a year,Less than once a year,substantive,substantive,151,59,Q25 Take part in church activities,Q25 Take part in church activities
+v44,3,About once or twice a year; KR: About once a year,About once or twice a year; KR: About once a year,substantive,substantive,162,141,Q25 Take part in church activities,Q25 Take part in church activities
+v44,4,Several times a year,Several times a year,substantive,substantive,107,130,Q25 Take part in church activities,Q25 Take part in church activities
+v44,5,About once a month,About once a month,substantive,substantive,44,81,Q25 Take part in church activities,Q25 Take part in church activities
+v44,6,2-3 times a month,2-3 times a month,substantive,substantive,32,87,Q25 Take part in church activities,Q25 Take part in church activities
+v44,7,Nearly every week,Nearly every week,substantive,substantive,24,22,Q25 Take part in church activities,Q25 Take part in church activities
+v44,8,Every week,Every week,substantive,substantive,47,91,Q25 Take part in church activities,Q25 Take part in church activities
+v44,9,"Several times a week, US; also incl. once + sev. times a day","Several times a week, US; also incl. once + sev. times a day",substantive,substantive,26,12,Q25 Take part in church activities,Q25 Take part in church activities
+v44,98,Don't know,Don't know,dont_know,dont_know,0,7,Q25 Take part in church activities,Q25 Take part in church activities
+v44,99,No answer,No answer,no_answer,no_answer,22,8,Q25 Take part in church activities,Q25 Take part in church activities
+v45,1,Yes,Yes,substantive,substantive,448,685,Q26 Last 12 months: Read or listened to religious scripture outside of worship?,Q26 Last 12 months: Read or listened to religious scripture outside of worship?
+v45,2,No,No,substantive,substantive,1077,478,Q26 Last 12 months: Read or listened to religious scripture outside of worship?,Q26 Last 12 months: Read or listened to religious scripture outside of worship?
+v45,8,Don't know,Don't know,dont_know,dont_know,0,1,Q26 Last 12 months: Read or listened to religious scripture outside of worship?,Q26 Last 12 months: Read or listened to religious scripture outside of worship?
+v45,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,27,11,Q26 Last 12 months: Read or listened to religious scripture outside of worship?,Q26 Last 12 months: Read or listened to religious scripture outside of worship?
+v46,1,Yes,Yes,substantive,substantive,215,466,"Q27 Shrine, altar in R's home","Q27 Shrine, altar in R's home"
+v46,2,No,No,substantive,substantive,1308,695,"Q27 Shrine, altar in R's home","Q27 Shrine, altar in R's home"
+v46,8,Don't know,Don't know,dont_know,dont_know,0,2,"Q27 Shrine, altar in R's home","Q27 Shrine, altar in R's home"
+v46,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,29,12,"Q27 Shrine, altar in R's home","Q27 Shrine, altar in R's home"
+v47,0,HU: Not religious,HU: Not religious,not_applicable,not_applicable,0,0,Q28 Visit holy place,Q28 Visit holy place
+v47,1,Never,Never,substantive,substantive,958,698,Q28 Visit holy place,Q28 Visit holy place
+v47,2,Less than once a year,Less than once a year,substantive,substantive,172,115,Q28 Visit holy place,Q28 Visit holy place
+v47,3,About once or twice a year,About once or twice a year,substantive,substantive,183,137,Q28 Visit holy place,Q28 Visit holy place
+v47,4,Several times a year,Several times a year,substantive,substantive,117,80,Q28 Visit holy place,Q28 Visit holy place
+v47,5,About once a month or more,About once a month or more,substantive,substantive,85,131,Q28 Visit holy place,Q28 Visit holy place
+v47,8,Don't know,Don't know,dont_know,dont_know,0,2,Q28 Visit holy place,Q28 Visit holy place
+v47,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,37,12,Q28 Visit holy place,Q28 Visit holy place
+v48,1,Extremely religious,Extremely religious,substantive,substantive,23,73,Q29 R describes self as religious,Q29 R describes self as religious
+v48,2,Very religious,Very religious,substantive,substantive,91,249,Q29 R describes self as religious,Q29 R describes self as religious
+v48,3,Somewhat religious,Somewhat religious,substantive,substantive,360,451,Q29 R describes self as religious,Q29 R describes self as religious
+v48,4,Neither religious nor non-religious,Neither religious nor non-religious,substantive,substantive,315,136,Q29 R describes self as religious,Q29 R describes self as religious
+v48,5,Somewhat non-religious,Somewhat non-religious,substantive,substantive,168,82,Q29 R describes self as religious,Q29 R describes self as religious
+v48,6,Very non-religious,Very non-religious,substantive,substantive,246,92,Q29 R describes self as religious,Q29 R describes self as religious
+v48,7,Extremely non-religious,Extremely non-religious,substantive,substantive,256,73,Q29 R describes self as religious,Q29 R describes self as religious
+v48,8,Can't choose,Can't choose,cant_choose,cant_choose,63,8,Q29 R describes self as religious,Q29 R describes self as religious
+v48,9,No answer,No answer,no_answer,no_answer,30,11,Q29 R describes self as religious,Q29 R describes self as religious
+v49,1,"I follow a religion, I am a spiritual person","I follow a religion, I am a spiritual person",substantive,substantive,198,495,Q30 Best describes R,Q30 Best describes R
+v49,2,"I follow a religion, I am not a spiritual person","I follow a religion, I am not a spiritual person",substantive,substantive,286,231,Q30 Best describes R,Q30 Best describes R
+v49,3,"I don't follow a religion, I am a spiritual person","I don't follow a religion, I am a spiritual person",substantive,substantive,287,243,Q30 Best describes R,Q30 Best describes R
+v49,4,"I don't follow a religion, I am not a spiritual person","I don't follow a religion, I am not a spiritual person",substantive,substantive,587,145,Q30 Best describes R,Q30 Best describes R
+v49,8,Can't choose,Can't choose,cant_choose,cant_choose,158,44,Q30 Best describes R,Q30 Best describes R
+v49,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,36,17,Q30 Best describes R,Q30 Best describes R
+v50,1,Strongly agree,Strongly agree,substantive,substantive,152,228,Q31a Religion helps people: make friends,Q31a Religion helps people: make friends
+v50,2,Agree,Agree,substantive,substantive,724,625,Q31a Religion helps people: make friends,Q31a Religion helps people: make friends
+v50,3,Neither agree nor disagree,Neither agree nor disagree,substantive,substantive,400,191,Q31a Religion helps people: make friends,Q31a Religion helps people: make friends
+v50,4,Disagree,Disagree,substantive,substantive,91,96,Q31a Religion helps people: make friends,Q31a Religion helps people: make friends
+v50,5,Strongly disagree,Strongly disagree,substantive,substantive,48,17,Q31a Religion helps people: make friends,Q31a Religion helps people: make friends
+v50,8,Can't choose,Can't choose,cant_choose,cant_choose,74,6,Q31a Religion helps people: make friends,Q31a Religion helps people: make friends
+v50,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,63,12,Q31a Religion helps people: make friends,Q31a Religion helps people: make friends
+v51,1,Strongly agree,Strongly agree,substantive,substantive,353,484,Q31b Religion helps people: gain comfort,Q31b Religion helps people: gain comfort
+v51,2,Agree,Agree,substantive,substantive,799,602,Q31b Religion helps people: gain comfort,Q31b Religion helps people: gain comfort
+v51,3,Neither agree nor disagree,Neither agree nor disagree,substantive,substantive,212,55,Q31b Religion helps people: gain comfort,Q31b Religion helps people: gain comfort
+v51,4,Disagree,Disagree,substantive,substantive,49,17,Q31b Religion helps people: gain comfort,Q31b Religion helps people: gain comfort
+v51,5,Strongly disagree,Strongly disagree,substantive,substantive,30,4,Q31b Religion helps people: gain comfort,Q31b Religion helps people: gain comfort
+v51,8,Can't choose,Can't choose,cant_choose,cant_choose,57,2,Q31b Religion helps people: gain comfort,Q31b Religion helps people: gain comfort
+v51,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,52,11,Q31b Religion helps people: gain comfort,Q31b Religion helps people: gain comfort
+v52,1,Strongly agree,Strongly agree,substantive,substantive,135,62,Q32 Religions are a barrier to equality between women and men,Q32 Religions are a barrier to equality between women and men
+v52,2,Agree,Agree,substantive,substantive,398,255,Q32 Religions are a barrier to equality between women and men,Q32 Religions are a barrier to equality between women and men
+v52,3,Neither agree nor disagree,Neither agree nor disagree,substantive,substantive,482,305,Q32 Religions are a barrier to equality between women and men,Q32 Religions are a barrier to equality between women and men
+v52,4,Disagree,Disagree,substantive,substantive,226,415,Q32 Religions are a barrier to equality between women and men,Q32 Religions are a barrier to equality between women and men
+v52,5,Strongly disagree,Strongly disagree,substantive,substantive,87,101,Q32 Religions are a barrier to equality between women and men,Q32 Religions are a barrier to equality between women and men
+v52,8,Can't choose,Can't choose,cant_choose,cant_choose,195,23,Q32 Religions are a barrier to equality between women and men,Q32 Religions are a barrier to equality between women and men
+v52,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,29,14,Q32 Religions are a barrier to equality between women and men,Q32 Religions are a barrier to equality between women and men
+v53,1,Strongly agree,Strongly agree,substantive,substantive,152,309,Q33a Gov should not interfere with attempts of religion to spread,Q33a Gov should not interfere with attempts of religion to spread
+v53,2,Agree,Agree,substantive,substantive,458,553,Q33a Gov should not interfere with attempts of religion to spread,Q33a Gov should not interfere with attempts of religion to spread
+v53,3,Neither agree nor disagree,Neither agree nor disagree,substantive,substantive,382,149,Q33a Gov should not interfere with attempts of religion to spread,Q33a Gov should not interfere with attempts of religion to spread
+v53,4,Disagree,Disagree,substantive,substantive,341,114,Q33a Gov should not interfere with attempts of religion to spread,Q33a Gov should not interfere with attempts of religion to spread
+v53,5,Strongly disagree,Strongly disagree,substantive,substantive,79,22,Q33a Gov should not interfere with attempts of religion to spread,Q33a Gov should not interfere with attempts of religion to spread
+v53,8,Can't choose,Can't choose,cant_choose,cant_choose,98,14,Q33a Gov should not interfere with attempts of religion to spread,Q33a Gov should not interfere with attempts of religion to spread
+v53,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,42,14,Q33a Gov should not interfere with attempts of religion to spread,Q33a Gov should not interfere with attempts of religion to spread
+v54,1,Strongly agree,Strongly agree,substantive,substantive,46,23,Q33b People belonging to different religions cannot get along,Q33b People belonging to different religions cannot get along
+v54,2,Agree,Agree,substantive,substantive,220,133,Q33b People belonging to different religions cannot get along,Q33b People belonging to different religions cannot get along
+v54,3,Neither agree nor disagree,Neither agree nor disagree,substantive,substantive,397,212,Q33b People belonging to different religions cannot get along,Q33b People belonging to different religions cannot get along
+v54,4,Disagree,Disagree,substantive,substantive,519,598,Q33b People belonging to different religions cannot get along,Q33b People belonging to different religions cannot get along
+v54,5,Strongly disagree,Strongly disagree,substantive,substantive,218,185,Q33b People belonging to different religions cannot get along,Q33b People belonging to different religions cannot get along
+v54,8,Can't choose,Can't choose,cant_choose,cant_choose,103,11,Q33b People belonging to different religions cannot get along,Q33b People belonging to different religions cannot get along
+v54,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,49,13,Q33b People belonging to different religions cannot get along,Q33b People belonging to different religions cannot get along
+v55,1,Strongly agree,Strongly agree,substantive,substantive,93,33,Q34a Religion represents the past and not the future,Q34a Religion represents the past and not the future
+v55,2,Agree,Agree,substantive,substantive,444,184,Q34a Religion represents the past and not the future,Q34a Religion represents the past and not the future
+v55,3,Neither agree nor disagree,Neither agree nor disagree,substantive,substantive,473,251,Q34a Religion represents the past and not the future,Q34a Religion represents the past and not the future
+v55,4,Disagree,Disagree,substantive,substantive,327,531,Q34a Religion represents the past and not the future,Q34a Religion represents the past and not the future
+v55,5,Strongly disagree,Strongly disagree,substantive,substantive,47,140,Q34a Religion represents the past and not the future,Q34a Religion represents the past and not the future
+v55,8,Can't choose,Can't choose,cant_choose,cant_choose,118,22,Q34a Religion represents the past and not the future,Q34a Religion represents the past and not the future
+v55,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,50,14,Q34a Religion represents the past and not the future,Q34a Religion represents the past and not the future
+v56,1,Strongly agree,Strongly agree,substantive,substantive,73,147,Q34b Religion is as relevant to life today as in the past,Q34b Religion is as relevant to life today as in the past
+v56,2,Agree,Agree,substantive,substantive,339,443,Q34b Religion is as relevant to life today as in the past,Q34b Religion is as relevant to life today as in the past
+v56,3,Neither agree nor disagree,Neither agree nor disagree,substantive,substantive,394,159,Q34b Religion is as relevant to life today as in the past,Q34b Religion is as relevant to life today as in the past
+v56,4,Disagree,Disagree,substantive,substantive,460,346,Q34b Religion is as relevant to life today as in the past,Q34b Religion is as relevant to life today as in the past
+v56,5,Strongly disagree,Strongly disagree,substantive,substantive,130,49,Q34b Religion is as relevant to life today as in the past,Q34b Religion is as relevant to life today as in the past
+v56,8,Can't choose,Can't choose,cant_choose,cant_choose,110,19,Q34b Religion is as relevant to life today as in the past,Q34b Religion is as relevant to life today as in the past
+v56,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,46,12,Q34b Religion is as relevant to life today as in the past,Q34b Religion is as relevant to life today as in the past
+v57,1,Very positive,Very positive,substantive,substantive,341,513,Q35a Personal attitude towards: Christians,Q35a Personal attitude towards: Christians
+v57,2,Somewhat positive,Somewhat positive,substantive,substantive,459,343,Q35a Personal attitude towards: Christians,Q35a Personal attitude towards: Christians
+v57,3,Neither positive nor negative,Neither positive nor negative,substantive,substantive,574,249,Q35a Personal attitude towards: Christians,Q35a Personal attitude towards: Christians
+v57,4,Somewhat negative,Somewhat negative,substantive,substantive,37,41,Q35a Personal attitude towards: Christians,Q35a Personal attitude towards: Christians
+v57,5,Very negative,Very negative,substantive,substantive,13,9,Q35a Personal attitude towards: Christians,Q35a Personal attitude towards: Christians
+v57,8,Can't choose,Can't choose,cant_choose,cant_choose,92,6,Q35a Personal attitude towards: Christians,Q35a Personal attitude towards: Christians
+v57,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,36,14,Q35a Personal attitude towards: Christians,Q35a Personal attitude towards: Christians
+v58,1,Very positive,Very positive,substantive,substantive,154,145,Q35b Personal attitude towards: Muslims,Q35b Personal attitude towards: Muslims
+v58,2,Somewhat positive,Somewhat positive,substantive,substantive,285,300,Q35b Personal attitude towards: Muslims,Q35b Personal attitude towards: Muslims
+v58,3,Neither positive nor negative,Neither positive nor negative,substantive,substantive,651,473,Q35b Personal attitude towards: Muslims,Q35b Personal attitude towards: Muslims
+v58,4,Somewhat negative,Somewhat negative,substantive,substantive,172,134,Q35b Personal attitude towards: Muslims,Q35b Personal attitude towards: Muslims
+v58,5,Very negative,Very negative,substantive,substantive,110,72,Q35b Personal attitude towards: Muslims,Q35b Personal attitude towards: Muslims
+v58,8,Can't choose,Can't choose,cant_choose,cant_choose,118,35,Q35b Personal attitude towards: Muslims,Q35b Personal attitude towards: Muslims
+v58,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,62,16,Q35b Personal attitude towards: Muslims,Q35b Personal attitude towards: Muslims
+v59,1,Very positive,Very positive,substantive,substantive,187,164,Q35c Personal attitude towards: Hindus,Q35c Personal attitude towards: Hindus
+v59,2,Somewhat positive,Somewhat positive,substantive,substantive,357,274,Q35c Personal attitude towards: Hindus,Q35c Personal attitude towards: Hindus
+v59,3,Neither positive nor negative,Neither positive nor negative,substantive,substantive,715,537,Q35c Personal attitude towards: Hindus,Q35c Personal attitude towards: Hindus
+v59,4,Somewhat negative,Somewhat negative,substantive,substantive,57,61,Q35c Personal attitude towards: Hindus,Q35c Personal attitude towards: Hindus
+v59,5,Very negative,Very negative,substantive,substantive,31,46,Q35c Personal attitude towards: Hindus,Q35c Personal attitude towards: Hindus
+v59,8,Can't choose,Can't choose,cant_choose,cant_choose,142,75,Q35c Personal attitude towards: Hindus,Q35c Personal attitude towards: Hindus
+v59,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,63,18,Q35c Personal attitude towards: Hindus,Q35c Personal attitude towards: Hindus
+v60,1,Very positive,Very positive,substantive,substantive,225,199,Q35d Personal attitude towards: Buddhists,Q35d Personal attitude towards: Buddhists
+v60,2,Somewhat positive,Somewhat positive,substantive,substantive,384,299,Q35d Personal attitude towards: Buddhists,Q35d Personal attitude towards: Buddhists
+v60,3,Neither positive nor negative,Neither positive nor negative,substantive,substantive,677,496,Q35d Personal attitude towards: Buddhists,Q35d Personal attitude towards: Buddhists
+v60,4,Somewhat negative,Somewhat negative,substantive,substantive,39,51,Q35d Personal attitude towards: Buddhists,Q35d Personal attitude towards: Buddhists
+v60,5,Very negative,Very negative,substantive,substantive,24,58,Q35d Personal attitude towards: Buddhists,Q35d Personal attitude towards: Buddhists
+v60,8,Can't choose,Can't choose,cant_choose,cant_choose,141,56,Q35d Personal attitude towards: Buddhists,Q35d Personal attitude towards: Buddhists
+v60,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,62,16,Q35d Personal attitude towards: Buddhists,Q35d Personal attitude towards: Buddhists
+v61,1,Very positive,Very positive,substantive,substantive,184,245,Q35e Personal attitude towards: Jews,Q35e Personal attitude towards: Jews
+v61,2,Somewhat positive,Somewhat positive,substantive,substantive,371,361,Q35e Personal attitude towards: Jews,Q35e Personal attitude towards: Jews
+v61,3,Neither positive nor negative,Neither positive nor negative,substantive,substantive,709,462,Q35e Personal attitude towards: Jews,Q35e Personal attitude towards: Jews
+v61,4,Somewhat negative,Somewhat negative,substantive,substantive,54,43,Q35e Personal attitude towards: Jews,Q35e Personal attitude towards: Jews
+v61,5,Very negative,Very negative,substantive,substantive,37,15,Q35e Personal attitude towards: Jews,Q35e Personal attitude towards: Jews
+v61,8,Can't choose,Can't choose,cant_choose,cant_choose,133,32,Q35e Personal attitude towards: Jews,Q35e Personal attitude towards: Jews
+v61,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,64,17,Q35e Personal attitude towards: Jews,Q35e Personal attitude towards: Jews
+v62,1,Very positive,Very positive,substantive,substantive,219,108,Q35f Personal attitude towards: Atheists or non-believers,Q35f Personal attitude towards: Atheists or non-believers
+v62,2,Somewhat positive,Somewhat positive,substantive,substantive,356,213,Q35f Personal attitude towards: Atheists or non-believers,Q35f Personal attitude towards: Atheists or non-believers
+v62,3,Neither positive nor negative,Neither positive nor negative,substantive,substantive,703,494,Q35f Personal attitude towards: Atheists or non-believers,Q35f Personal attitude towards: Atheists or non-believers
+v62,4,Somewhat negative,Somewhat negative,substantive,substantive,42,157,Q35f Personal attitude towards: Atheists or non-believers,Q35f Personal attitude towards: Atheists or non-believers
+v62,5,Very negative,Very negative,substantive,substantive,32,151,Q35f Personal attitude towards: Atheists or non-believers,Q35f Personal attitude towards: Atheists or non-believers
+v62,8,Can't choose,Can't choose,cant_choose,cant_choose,137,35,Q35f Personal attitude towards: Atheists or non-believers,Q35f Personal attitude towards: Atheists or non-believers
+v62,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,63,17,Q35f Personal attitude towards: Atheists or non-believers,Q35f Personal attitude towards: Atheists or non-believers
+v63,0,"Not available (BG, NZ)","Not available (BG, NZ)",not_applicable,not_applicable,0,0,Q36 Subjective health,Q36 Subjective health
+v63,1,Excellent,Excellent,substantive,substantive,154,236,Q36 Subjective health,Q36 Subjective health
+v63,2,Very good,Very good,substantive,substantive,538,323,Q36 Subjective health,Q36 Subjective health
+v63,3,Good,Good,substantive,substantive,508,344,Q36 Subjective health,Q36 Subjective health
+v63,4,Fair,Fair,substantive,substantive,212,218,Q36 Subjective health,Q36 Subjective health
+v63,5,Poor,Poor,substantive,substantive,105,45,Q36 Subjective health,Q36 Subjective health
+v63,8,Can't choose,Can't choose,cant_choose,cant_choose,7,0,Q36 Subjective health,Q36 Subjective health
+v63,9,No answer,No answer,no_answer,no_answer,28,9,Q36 Subjective health,Q36 Subjective health
+v64,0,"NAV (AT, BG, CL, CZ, DE, DK, ES, FR, GB, HR, HU, IL, IS, IT, JP, KR, LT, NO, PH, RU, SE, SI, SK, SR, TR, TH, TW, ZA)","NAV (AT, BG, CL, CZ, DE, DK, ES, FR, GB, HR, HU, IL, IS, IT, JP, KR, LT, NO, PH, RU, SE, SI, SK, SR, TR, TH, TW, ZA)",not_applicable,not_applicable,1552,0,O1 Born again experience,O1 Born again experience
+v64,1,Yes,Yes,substantive,substantive,0,501,O1 Born again experience,O1 Born again experience
+v64,2,No,No,substantive,substantive,0,649,O1 Born again experience,O1 Born again experience
+v64,8,Don't know,Don't know,dont_know,dont_know,0,14,O1 Born again experience,O1 Born again experience
+v64,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,0,11,O1 Born again experience,O1 Born again experience
+v65,0,"NAV (AT, BG, CL, DE, DK, ES, GB, GE, HR, HU, IL, IS, IT, JP, KR, LT, NO, RU, SE, SI, SR, TR, TH, TW, ZA)","NAV (AT, BG, CL, DE, DK, ES, GB, GE, HR, HU, IL, IS, IT, JP, KR, LT, NO, RU, SE, SI, SR, TR, TH, TW, ZA)",not_applicable,not_applicable,1552,0,O2 Feelings about Bible,O2 Feelings about Bible
+v65,1,"The Bible is the actual word of God, to be taken literally","The Bible is the actual word of God, to be taken literally",substantive,substantive,0,370,O2 Feelings about Bible,O2 Feelings about Bible
+v65,2,"Bible is the inspired word of God, not to be taken literally","Bible is the inspired word of God, not to be taken literally",substantive,substantive,0,526,O2 Feelings about Bible,O2 Feelings about Bible
+v65,3,"Bible is ancient book of legends, moral precepts recorded by man","Bible is ancient book of legends, moral precepts recorded by man",substantive,substantive,0,239,O2 Feelings about Bible,O2 Feelings about Bible
+v65,4,This does not apply to me,This does not apply to me,substantive,substantive,0,20,O2 Feelings about Bible,O2 Feelings about Bible
+v65,8,Can't choose,Can't choose,cant_choose,cant_choose,0,10,O2 Feelings about Bible,O2 Feelings about Bible
+v65,9,No answer,No answer,no_answer,no_answer,0,10,O2 Feelings about Bible,O2 Feelings about Bible
+v66,0,"NAV (AT, BG, CL, DK, ES, GB, GE, HR, HU, IL, IS, IT, JP, KR, NO, PH, SE, SI, SR, TR, TH, TW, US, ZA)","NAV (AT, BG, CL, DK, ES, GB, GE, HR, HU, IL, IS, IT, JP, KR, NO, PH, SE, SI, SR, TR, TH, TW, US, ZA)",not_applicable,not_applicable,1552,1175,O3 Turning point new commitment to religion,O3 Turning point new commitment to religion
+v66,1,Yes,Yes,substantive,substantive,0,0,O3 Turning point new commitment to religion,O3 Turning point new commitment to religion
+v66,2,No,No,substantive,substantive,0,0,O3 Turning point new commitment to religion,O3 Turning point new commitment to religion
+v66,8,Don't know,Don't know,dont_know,dont_know,0,0,O3 Turning point new commitment to religion,O3 Turning point new commitment to religion
+v66,9,No answer,No answer,no_answer,no_answer,0,0,O3 Turning point new commitment to religion,O3 Turning point new commitment to religion
+v67,0,"NAV (BG, CL, DK, ES, GB, HR, HU, IL, IS, IT, JP, KR, NO, PH, SI, SR, TH, TW, US, ZA)","NAV (BG, CL, DK, ES, GB, HR, HU, IL, IS, IT, JP, KR, NO, PH, SI, SR, TH, TW, US, ZA)",not_applicable,not_applicable,1552,1175,O4a Good luck charms do bring good luck,O4a Good luck charms do bring good luck
+v67,1,Definitely true,Definitely true,substantive,substantive,0,0,O4a Good luck charms do bring good luck,O4a Good luck charms do bring good luck
+v67,2,Probably true,Probably true,substantive,substantive,0,0,O4a Good luck charms do bring good luck,O4a Good luck charms do bring good luck
+v67,3,Probably false,Probably false,substantive,substantive,0,0,O4a Good luck charms do bring good luck,O4a Good luck charms do bring good luck
+v67,4,Definitely false,Definitely false,substantive,substantive,0,0,O4a Good luck charms do bring good luck,O4a Good luck charms do bring good luck
+v67,8,Can't choose,Can't choose,cant_choose,cant_choose,0,0,O4a Good luck charms do bring good luck,O4a Good luck charms do bring good luck
+v67,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,0,0,O4a Good luck charms do bring good luck,O4a Good luck charms do bring good luck
+v68,0,"NAV (BG, CL, DK, ES, GB, HR, HU, IL, IS, IT, JP, KR, NO, PH, SI, SR, TH, TW, US, ZA)","NAV (BG, CL, DK, ES, GB, HR, HU, IL, IS, IT, JP, KR, NO, PH, SI, SR, TH, TW, US, ZA)",not_applicable,not_applicable,1552,1175,O4b Fortune tellers can see future,O4b Fortune tellers can see future
+v68,1,Definitely true,Definitely true,substantive,substantive,0,0,O4b Fortune tellers can see future,O4b Fortune tellers can see future
+v68,2,Probably true,Probably true,substantive,substantive,0,0,O4b Fortune tellers can see future,O4b Fortune tellers can see future
+v68,3,Probably false,Probably false,substantive,substantive,0,0,O4b Fortune tellers can see future,O4b Fortune tellers can see future
+v68,4,Definitely false,Definitely false,substantive,substantive,0,0,O4b Fortune tellers can see future,O4b Fortune tellers can see future
+v68,8,Can't choose,Can't choose,cant_choose,cant_choose,0,0,O4b Fortune tellers can see future,O4b Fortune tellers can see future
+v68,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,0,0,O4b Fortune tellers can see future,O4b Fortune tellers can see future
+v69,0,"NAV (BG, CL, DK, ES, GB, HR, HU, IL, IS, IT, JP, KR, NO, PH, SI, SR, TH, TW, US, ZA)","NAV (BG, CL, DK, ES, GB, HR, HU, IL, IS, IT, JP, KR, NO, PH, SI, SR, TH, TW, US, ZA)",not_applicable,not_applicable,1552,1175,O4c Faith healers have God-given healing powers,O4c Faith healers have God-given healing powers
+v69,1,Definitely true,Definitely true,substantive,substantive,0,0,O4c Faith healers have God-given healing powers,O4c Faith healers have God-given healing powers
+v69,2,Probably true,Probably true,substantive,substantive,0,0,O4c Faith healers have God-given healing powers,O4c Faith healers have God-given healing powers
+v69,3,Probably false,Probably false,substantive,substantive,0,0,O4c Faith healers have God-given healing powers,O4c Faith healers have God-given healing powers
+v69,4,Definitely false,Definitely false,substantive,substantive,0,0,O4c Faith healers have God-given healing powers,O4c Faith healers have God-given healing powers
+v69,8,Can't choose,Can't choose,cant_choose,cant_choose,0,0,O4c Faith healers have God-given healing powers,O4c Faith healers have God-given healing powers
+v69,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,0,0,O4c Faith healers have God-given healing powers,O4c Faith healers have God-given healing powers
+v70,0,"NAV (BG, CL, DK, ES, GB, HR, HU, IL, IS, IT, JP, KR, NO, PH, SI, SR, TH, TW, US, ZA)","NAV (BG, CL, DK, ES, GB, HR, HU, IL, IS, IT, JP, KR, NO, PH, SI, SR, TH, TW, US, ZA)",not_applicable,not_applicable,1552,1175,O4d Horoscope affect course of future,O4d Horoscope affect course of future
+v70,1,Definitely true,Definitely true,substantive,substantive,0,0,O4d Horoscope affect course of future,O4d Horoscope affect course of future
+v70,2,Probably true,Probably true,substantive,substantive,0,0,O4d Horoscope affect course of future,O4d Horoscope affect course of future
+v70,3,Probably false,Probably false,substantive,substantive,0,0,O4d Horoscope affect course of future,O4d Horoscope affect course of future
+v70,4,Definitely false,Definitely false,substantive,substantive,0,0,O4d Horoscope affect course of future,O4d Horoscope affect course of future
+v70,8,Can't choose,Can't choose,cant_choose,cant_choose,0,0,O4d Horoscope affect course of future,O4d Horoscope affect course of future
+v70,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,0,0,O4d Horoscope affect course of future,O4d Horoscope affect course of future
+v71,0,"NAV (AT, BG, CL, CZ, DE, ES, GB, HR, HU, IL, IS, IT, JP, KR, NO, RU, SE, SI, SR, TW, US, ZA)","NAV (AT, BG, CL, CZ, DE, ES, GB, HR, HU, IL, IS, IT, JP, KR, NO, RU, SE, SI, SR, TW, US, ZA)",not_applicable,not_applicable,1552,1175,O5 Law conflicts with religious principles,O5 Law conflicts with religious principles
+v71,1,Definitely follow the law,Definitely follow the law,substantive,substantive,0,0,O5 Law conflicts with religious principles,O5 Law conflicts with religious principles
+v71,2,Probably follow the law,Probably follow the law,substantive,substantive,0,0,O5 Law conflicts with religious principles,O5 Law conflicts with religious principles
+v71,3,Probably follow your religious principles,Probably follow your religious principles,substantive,substantive,0,0,O5 Law conflicts with religious principles,O5 Law conflicts with religious principles
+v71,4,Definitely follow your religious principles,Definitely follow your religious principles,substantive,substantive,0,0,O5 Law conflicts with religious principles,O5 Law conflicts with religious principles
+v71,5,I have no religious principles,I have no religious principles,substantive,substantive,0,0,O5 Law conflicts with religious principles,O5 Law conflicts with religious principles
+v71,8,Can't choose,Can't choose,cant_choose,cant_choose,0,0,O5 Law conflicts with religious principles,O5 Law conflicts with religious principles
+v71,9,No answer; GE: Refused,No answer; GE: Refused,no_answer,no_answer,0,0,O5 Law conflicts with religious principles,O5 Law conflicts with religious principles
+v72,0,"NAV (AT, BG, CL, DE, ES, FR, GB, GE, HR, HU, IL, IS, IT, JP, KR, NO, PH, RU, SE, SI, SR, TR, TW, US)","NAV (AT, BG, CL, DE, ES, FR, GB, GE, HR, HU, IL, IS, IT, JP, KR, NO, PH, RU, SE, SI, SR, TR, TW, US)",not_applicable,not_applicable,1552,1175,O6a Perceived threat of people belonging to following group: Christians,O6a Perceived threat of people belonging to following group: Christians
+v72,1,Very threatening,Very threatening,substantive,substantive,0,0,O6a Perceived threat of people belonging to following group: Christians,O6a Perceived threat of people belonging to following group: Christians
+v72,2,Somewhat threatening,Somewhat threatening,substantive,substantive,0,0,O6a Perceived threat of people belonging to following group: Christians,O6a Perceived threat of people belonging to following group: Christians
+v72,3,Not very threatening,Not very threatening,substantive,substantive,0,0,O6a Perceived threat of people belonging to following group: Christians,O6a Perceived threat of people belonging to following group: Christians
+v72,4,Not at all threatening,Not at all threatening,substantive,substantive,0,0,O6a Perceived threat of people belonging to following group: Christians,O6a Perceived threat of people belonging to following group: Christians
+v72,8,Can't choose,Can't choose,cant_choose,cant_choose,0,0,O6a Perceived threat of people belonging to following group: Christians,O6a Perceived threat of people belonging to following group: Christians
+v72,9,No answer,No answer,no_answer,no_answer,0,0,O6a Perceived threat of people belonging to following group: Christians,O6a Perceived threat of people belonging to following group: Christians
+v73,0,"NAV (AT, BG, CL, DE, ES, FR, GB, GE, HR, HU, IL, IS, IT, JP, KR, NO, PH, RU, SE, SI, SR, TR, TW, US)","NAV (AT, BG, CL, DE, ES, FR, GB, GE, HR, HU, IL, IS, IT, JP, KR, NO, PH, RU, SE, SI, SR, TR, TW, US)",not_applicable,not_applicable,1552,1175,O6b Perceived threat of people belonging to following group: Muslims,O6b Perceived threat of people belonging to following group: Muslims
+v73,1,Very threatening,Very threatening,substantive,substantive,0,0,O6b Perceived threat of people belonging to following group: Muslims,O6b Perceived threat of people belonging to following group: Muslims
+v73,2,Somewhat threatening,Somewhat threatening,substantive,substantive,0,0,O6b Perceived threat of people belonging to following group: Muslims,O6b Perceived threat of people belonging to following group: Muslims
+v73,3,Not very threatening,Not very threatening,substantive,substantive,0,0,O6b Perceived threat of people belonging to following group: Muslims,O6b Perceived threat of people belonging to following group: Muslims
+v73,4,Not at all threatening,Not at all threatening,substantive,substantive,0,0,O6b Perceived threat of people belonging to following group: Muslims,O6b Perceived threat of people belonging to following group: Muslims
+v73,8,Can't choose,Can't choose,cant_choose,cant_choose,0,0,O6b Perceived threat of people belonging to following group: Muslims,O6b Perceived threat of people belonging to following group: Muslims
+v73,9,No answer,No answer,no_answer,no_answer,0,0,O6b Perceived threat of people belonging to following group: Muslims,O6b Perceived threat of people belonging to following group: Muslims
+v74,0,"NAV (AT, BG, CL, DE, ES, FR, GB, GE, HR, HU, IL, IS, IT, JP, KR, NO, PH, RU, SE, SI, SK, SR, TR, TW, US)","NAV (AT, BG, CL, DE, ES, FR, GB, GE, HR, HU, IL, IS, IT, JP, KR, NO, PH, RU, SE, SI, SK, SR, TR, TW, US)",not_applicable,not_applicable,1552,1175,O6c Perceived threat of people belonging to following group: Hindus,O6c Perceived threat of people belonging to following group: Hindus
+v74,1,Very threatening,Very threatening,substantive,substantive,0,0,O6c Perceived threat of people belonging to following group: Hindus,O6c Perceived threat of people belonging to following group: Hindus
+v74,2,Somewhat threatening,Somewhat threatening,substantive,substantive,0,0,O6c Perceived threat of people belonging to following group: Hindus,O6c Perceived threat of people belonging to following group: Hindus
+v74,3,Not very threatening,Not very threatening,substantive,substantive,0,0,O6c Perceived threat of people belonging to following group: Hindus,O6c Perceived threat of people belonging to following group: Hindus
+v74,4,Not at all threatening,Not at all threatening,substantive,substantive,0,0,O6c Perceived threat of people belonging to following group: Hindus,O6c Perceived threat of people belonging to following group: Hindus
+v74,8,Can't choose,Can't choose,cant_choose,cant_choose,0,0,O6c Perceived threat of people belonging to following group: Hindus,O6c Perceived threat of people belonging to following group: Hindus
+v74,9,No answer,No answer,no_answer,no_answer,0,0,O6c Perceived threat of people belonging to following group: Hindus,O6c Perceived threat of people belonging to following group: Hindus
+v75,0,"NAV (AT, BG, CL, DE, ES, FR, GB, GE, HR, HU, IL, IS, IT, JP, KR, NO, PH, RU, SE, SI, SK, SR, TR, TW, US)","NAV (AT, BG, CL, DE, ES, FR, GB, GE, HR, HU, IL, IS, IT, JP, KR, NO, PH, RU, SE, SI, SK, SR, TR, TW, US)",not_applicable,not_applicable,1552,1175,O6d Perceived threat of people belonging to following group: Buddhists,O6d Perceived threat of people belonging to following group: Buddhists
+v75,1,Very threatening,Very threatening,substantive,substantive,0,0,O6d Perceived threat of people belonging to following group: Buddhists,O6d Perceived threat of people belonging to following group: Buddhists
+v75,2,Somewhat threatening,Somewhat threatening,substantive,substantive,0,0,O6d Perceived threat of people belonging to following group: Buddhists,O6d Perceived threat of people belonging to following group: Buddhists
+v75,3,Not very threatening,Not very threatening,substantive,substantive,0,0,O6d Perceived threat of people belonging to following group: Buddhists,O6d Perceived threat of people belonging to following group: Buddhists
+v75,4,Not at all threatening,Not at all threatening,substantive,substantive,0,0,O6d Perceived threat of people belonging to following group: Buddhists,O6d Perceived threat of people belonging to following group: Buddhists
+v75,8,Can't choose,Can't choose,cant_choose,cant_choose,0,0,O6d Perceived threat of people belonging to following group: Buddhists,O6d Perceived threat of people belonging to following group: Buddhists
+v75,9,No answer,No answer,no_answer,no_answer,0,0,O6d Perceived threat of people belonging to following group: Buddhists,O6d Perceived threat of people belonging to following group: Buddhists
+v76,0,"NAV (AT, BG, CL, DE, ES, FR, GB, GE, HR, HU, IL, IS, IT, JP, KR, NO, PH, RU, SE, SI, SR, TR, TW, US)","NAV (AT, BG, CL, DE, ES, FR, GB, GE, HR, HU, IL, IS, IT, JP, KR, NO, PH, RU, SE, SI, SR, TR, TW, US)",not_applicable,not_applicable,1552,1175,O6e Perceived threat of people belonging to following group: Jews,O6e Perceived threat of people belonging to following group: Jews
+v76,1,Very threatening,Very threatening,substantive,substantive,0,0,O6e Perceived threat of people belonging to following group: Jews,O6e Perceived threat of people belonging to following group: Jews
+v76,2,Somewhat threatening,Somewhat threatening,substantive,substantive,0,0,O6e Perceived threat of people belonging to following group: Jews,O6e Perceived threat of people belonging to following group: Jews
+v76,3,Not very threatening,Not very threatening,substantive,substantive,0,0,O6e Perceived threat of people belonging to following group: Jews,O6e Perceived threat of people belonging to following group: Jews
+v76,4,Not at all threatening,Not at all threatening,substantive,substantive,0,0,O6e Perceived threat of people belonging to following group: Jews,O6e Perceived threat of people belonging to following group: Jews
+v76,8,Can't choose,Can't choose,cant_choose,cant_choose,0,0,O6e Perceived threat of people belonging to following group: Jews,O6e Perceived threat of people belonging to following group: Jews
+v76,9,No answer,No answer,no_answer,no_answer,0,0,O6e Perceived threat of people belonging to following group: Jews,O6e Perceived threat of people belonging to following group: Jews
+v77,0,"NAV (AT, BG, CL, DE, ES, FR, GB, GE, HR, HU, IL, IS, IT, JP, KR, NO, PH, RU, SE, SI, SR, TR, TW, US)","NAV (AT, BG, CL, DE, ES, FR, GB, GE, HR, HU, IL, IS, IT, JP, KR, NO, PH, RU, SE, SI, SR, TR, TW, US)",not_applicable,not_applicable,1552,1175,O6f Perceived threat of people belonging to following group: Non-believers,O6f Perceived threat of people belonging to following group: Non-believers
+v77,1,Very threatening,Very threatening,substantive,substantive,0,0,O6f Perceived threat of people belonging to following group: Non-believers,O6f Perceived threat of people belonging to following group: Non-believers
+v77,2,Somewhat threatening,Somewhat threatening,substantive,substantive,0,0,O6f Perceived threat of people belonging to following group: Non-believers,O6f Perceived threat of people belonging to following group: Non-believers
+v77,3,Not very threatening,Not very threatening,substantive,substantive,0,0,O6f Perceived threat of people belonging to following group: Non-believers,O6f Perceived threat of people belonging to following group: Non-believers
+v77,4,Not at all threatening,Not at all threatening,substantive,substantive,0,0,O6f Perceived threat of people belonging to following group: Non-believers,O6f Perceived threat of people belonging to following group: Non-believers
+v77,8,Can't choose,Can't choose,cant_choose,cant_choose,0,0,O6f Perceived threat of people belonging to following group: Non-believers,O6f Perceived threat of people belonging to following group: Non-believers
+v77,9,No answer,No answer,no_answer,no_answer,0,0,O6f Perceived threat of people belonging to following group: Non-believers,O6f Perceived threat of people belonging to following group: Non-believers
+v78,0,"NAV (BG, ES, GB, GE, HR, HU, IL, IS, IT, JP, NO, PH, SE, SI, US)","NAV (BG, ES, GB, GE, HR, HU, IL, IS, IT, JP, NO, PH, SE, SI, US)",not_applicable,not_applicable,1552,1175,O7 People can be trusted,O7 People can be trusted
+v78,1,People can almost always be trusted,People can almost always be trusted,substantive,substantive,0,0,O7 People can be trusted,O7 People can be trusted
+v78,2,People can usually be trusted,People can usually be trusted,substantive,substantive,0,0,O7 People can be trusted,O7 People can be trusted
+v78,3,You usually can't be too careful in dealing with people,You usually can't be too careful in dealing with people,substantive,substantive,0,0,O7 People can be trusted,O7 People can be trusted
+v78,4,You almost always can't be too careful in dealing with people,You almost always can't be too careful in dealing with people,substantive,substantive,0,0,O7 People can be trusted,O7 People can be trusted
+v78,8,Can't choose,Can't choose,cant_choose,cant_choose,0,0,O7 People can be trusted,O7 People can be trusted
+v78,9,No answer,No answer,no_answer,no_answer,0,0,O7 People can be trusted,O7 People can be trusted
+v79,0,"NAV (AT, BG, CZ, DE, DK, ES, GE, HR, HU, IL, IS, IT, JP, KR, PH, RU, SE, SI, SK, SR, TR, TH, US, ZA)","NAV (AT, BG, CZ, DE, DK, ES, GE, HR, HU, IL, IS, IT, JP, KR, PH, RU, SE, SI, SK, SR, TR, TH, US, ZA)",not_applicable,not_applicable,0,1175,O8a Belief in reincarnation,O8a Belief in reincarnation
+v79,1,"Yes, definitely","Yes, definitely",substantive,substantive,81,0,O8a Belief in reincarnation,O8a Belief in reincarnation
+v79,2,"Yes, probably","Yes, probably",substantive,substantive,232,0,O8a Belief in reincarnation,O8a Belief in reincarnation
+v79,3,"No, probably not","No, probably not",substantive,substantive,452,0,O8a Belief in reincarnation,O8a Belief in reincarnation
+v79,4,"No, definitely not","No, definitely not",substantive,substantive,570,0,O8a Belief in reincarnation,O8a Belief in reincarnation
+v79,8,Can't choose,Can't choose,cant_choose,cant_choose,168,0,O8a Belief in reincarnation,O8a Belief in reincarnation
+v79,9,No answer,No answer,no_answer,no_answer,49,0,O8a Belief in reincarnation,O8a Belief in reincarnation
+v80,0,"NAV (AT, BG, CL, CZ, DE, DK, ES, GE, HR, HU, IL, IS, IT, JP, KR, NO, PH, RU, SE, SI, SK, SR, TR, TH, TW, US, ZA)","NAV (AT, BG, CL, CZ, DE, DK, ES, GE, HR, HU, IL, IS, IT, JP, KR, NO, PH, RU, SE, SI, SK, SR, TR, TH, TW, US, ZA)",not_applicable,not_applicable,0,1175,O8b Belief in Nirvana,O8b Belief in Nirvana
+v80,1,"Yes, definitely","Yes, definitely",substantive,substantive,26,0,O8b Belief in Nirvana,O8b Belief in Nirvana
+v80,2,"Yes, probably","Yes, probably",substantive,substantive,93,0,O8b Belief in Nirvana,O8b Belief in Nirvana
+v80,3,"No, probably not","No, probably not",substantive,substantive,444,0,O8b Belief in Nirvana,O8b Belief in Nirvana
+v80,4,"No, definitely not","No, definitely not",substantive,substantive,536,0,O8b Belief in Nirvana,O8b Belief in Nirvana
+v80,8,Can't choose,Can't choose,cant_choose,cant_choose,373,0,O8b Belief in Nirvana,O8b Belief in Nirvana
+v80,9,No answer,No answer,no_answer,no_answer,80,0,O8b Belief in Nirvana,O8b Belief in Nirvana
+v81,0,"NAV (AT, BG, CL, CZ, ES, GB, GE, HR, HU, IL, IS, IT, JP, KR, NO, SE, SI, SR, TR, TH, TW, US, ZA)","NAV (AT, BG, CL, CZ, ES, GB, GE, HR, HU, IL, IS, IT, JP, KR, NO, SE, SI, SR, TR, TH, TW, US, ZA)",not_applicable,not_applicable,1552,1175,O9 Country's laws should not be based on religion,O9 Country's laws should not be based on religion
+v81,1,Strongly agree,Strongly agree,substantive,substantive,0,0,O9 Country's laws should not be based on religion,O9 Country's laws should not be based on religion
+v81,2,Agree,Agree,substantive,substantive,0,0,O9 Country's laws should not be based on religion,O9 Country's laws should not be based on religion
+v81,3,Neither agree nor disagree,Neither agree nor disagree,substantive,substantive,0,0,O9 Country's laws should not be based on religion,O9 Country's laws should not be based on religion
+v81,4,Disagree,Disagree,substantive,substantive,0,0,O9 Country's laws should not be based on religion,O9 Country's laws should not be based on religion
+v81,5,Strongly disagree,Strongly disagree,substantive,substantive,0,0,O9 Country's laws should not be based on religion,O9 Country's laws should not be based on religion
+v81,8,Can't choose,Can't choose,cant_choose,cant_choose,0,0,O9 Country's laws should not be based on religion,O9 Country's laws should not be based on religion
+v81,9,No answer,No answer,no_answer,no_answer,0,0,O9 Country's laws should not be based on religion,O9 Country's laws should not be based on religion

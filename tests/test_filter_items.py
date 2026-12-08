@@ -223,3 +223,17 @@ def test_wording_pilot_items_are_pilot_only_and_wording_drops():
     assert set(fi.WORDING_PILOT) <= set(fi.PILOT_ONLY)
     assert set(fi.WORDING_PILOT) <= fi.WORDING_DROPS
     assert ("evs_wvs", "C038") not in fi.WORDING_DROPS  # only the merged Q27 stem differs
+
+
+def test_stem_override_replaces_only_that_items_stem():
+    df = pd.DataFrame({
+        "module": ["issp2018", "issp2018"], "var": ["v4", "v5"], "group": ["confirmatory"] * 2,
+        "model_options": ["A | B", "A | B"], "model_stem": ["And what about …", "Stem?"],
+        "model_item": ["", "... item"],
+    })
+    df = df.reindex(columns=list(dict.fromkeys([*df.columns, *fi.ITEM_COLUMNS])), fill_value="")
+    out = fi.items_v1(df).set_index("var")
+    assert out.at["v4", "model_stem"] == (
+        "Do you think it is wrong or not wrong if two adults of the same sex have sexual "
+        "relations? Is it …")
+    assert out.at["v5", "model_stem"] == "Stem?"

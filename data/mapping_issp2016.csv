@@ -1,0 +1,432 @@
+var,code,value_label_gb,value_label_us,code_class_gb,code_class_us,n_gb,n_us,var_label_gb,var_label_us
+v1,1,Obey the law without exception,Obey the law without exception,substantive,substantive,731,568,Q1 Obey laws without exception,Q1 Obey laws without exception
+v1,2,Follow conscience on occasions,Follow conscience on occasions,substantive,substantive,719,795,Q1 Obey laws without exception,Q1 Obey laws without exception
+v1,8,Can't choose,Can't choose,cant_choose,cant_choose,84,16,Q1 Obey laws without exception,Q1 Obey laws without exception
+v1,9,No answer,No answer,no_answer,no_answer,29,11,Q1 Obey laws without exception,Q1 Obey laws without exception
+v2,1,Definitely allowed,Definitely allowed,substantive,substantive,866,709,Q2a Public protest meetings,Q2a Public protest meetings
+v2,2,Probably allowed,Probably allowed,substantive,substantive,479,401,Q2a Public protest meetings,Q2a Public protest meetings
+v2,3,Probably not allowed,Probably not allowed,substantive,substantive,101,165,Q2a Public protest meetings,Q2a Public protest meetings
+v2,4,Definitely not allowed,Definitely not allowed,substantive,substantive,46,84,Q2a Public protest meetings,Q2a Public protest meetings
+v2,8,Can't choose,Can't choose,cant_choose,cant_choose,42,20,Q2a Public protest meetings,Q2a Public protest meetings
+v2,9,No answer,No answer,no_answer,no_answer,29,11,Q2a Public protest meetings,Q2a Public protest meetings
+v3,1,Definitely allowed,Definitely allowed,substantive,substantive,618,686,Q2b Protest demonstrations,Q2b Protest demonstrations
+v3,2,Probably allowed,Probably allowed,substantive,substantive,505,430,Q2b Protest demonstrations,Q2b Protest demonstrations
+v3,3,Probably not allowed,Probably not allowed,substantive,substantive,215,153,Q2b Protest demonstrations,Q2b Protest demonstrations
+v3,4,Definitely not allowed,Definitely not allowed,substantive,substantive,108,93,Q2b Protest demonstrations,Q2b Protest demonstrations
+v3,8,Can't choose,Can't choose,cant_choose,cant_choose,42,18,Q2b Protest demonstrations,Q2b Protest demonstrations
+v3,9,No answer,No answer,no_answer,no_answer,75,10,Q2b Protest demonstrations,Q2b Protest demonstrations
+v4,1,Definitely allowed,Definitely allowed,substantive,substantive,310,669,Q3a Revolutionaries: hold public meetings,Q3a Revolutionaries: hold public meetings
+v4,2,Probably allowed,Probably allowed,substantive,substantive,440,375,Q3a Revolutionaries: hold public meetings,Q3a Revolutionaries: hold public meetings
+v4,3,Probably not allowed,Probably not allowed,substantive,substantive,336,168,Q3a Revolutionaries: hold public meetings,Q3a Revolutionaries: hold public meetings
+v4,4,Definitely not allowed,Definitely not allowed,substantive,substantive,409,151,Q3a Revolutionaries: hold public meetings,Q3a Revolutionaries: hold public meetings
+v4,8,Can't choose,Can't choose,cant_choose,cant_choose,47,18,Q3a Revolutionaries: hold public meetings,Q3a Revolutionaries: hold public meetings
+v4,9,No answer,No answer,no_answer,no_answer,21,9,Q3a Revolutionaries: hold public meetings,Q3a Revolutionaries: hold public meetings
+v5,1,Definitely allowed,Definitely allowed,substantive,substantive,309,719,Q3b Revolutionaries: publish books,Q3b Revolutionaries: publish books
+v5,2,Probably allowed,Probably allowed,substantive,substantive,499,418,Q3b Revolutionaries: publish books,Q3b Revolutionaries: publish books
+v5,3,Probably not allowed,Probably not allowed,substantive,substantive,334,132,Q3b Revolutionaries: publish books,Q3b Revolutionaries: publish books
+v5,4,Definitely not allowed,Definitely not allowed,substantive,substantive,286,92,Q3b Revolutionaries: publish books,Q3b Revolutionaries: publish books
+v5,8,Can't choose,Can't choose,cant_choose,cant_choose,64,18,Q3b Revolutionaries: publish books,Q3b Revolutionaries: publish books
+v5,9,No answer,No answer,no_answer,no_answer,71,11,Q3b Revolutionaries: publish books,Q3b Revolutionaries: publish books
+v6,1,Convict an innocent person,Convict an innocent person,substantive,substantive,854,1036,Q4 Worse type of justice error,Q4 Worse type of justice error
+v6,2,Let a guilty person go free,Let a guilty person go free,substantive,substantive,373,291,Q4 Worse type of justice error,Q4 Worse type of justice error
+v6,8,Can't choose,Can't choose,cant_choose,cant_choose,292,49,Q4 Worse type of justice error,Q4 Worse type of justice error
+v6,9,No answer,No answer,no_answer,no_answer,44,14,Q4 Worse type of justice error,Q4 Worse type of justice error
+v7,1,Strongly in favour of,Strongly in favour of,substantive,substantive,130,413,Q5a Government and economy: cuts in governments spending,Q5a Government and economy: cuts in governments spending
+v7,2,In favour of,In favour of,substantive,substantive,335,471,Q5a Government and economy: cuts in governments spending,Q5a Government and economy: cuts in governments spending
+v7,3,Neither in favour of nor against,Neither in favour of nor against,substantive,substantive,402,294,Q5a Government and economy: cuts in governments spending,Q5a Government and economy: cuts in governments spending
+v7,4,Against,Against,substantive,substantive,425,143,Q5a Government and economy: cuts in governments spending,Q5a Government and economy: cuts in governments spending
+v7,5,Strongly against,Strongly against,substantive,substantive,172,54,Q5a Government and economy: cuts in governments spending,Q5a Government and economy: cuts in governments spending
+v7,8,Can't choose,Can't choose,cant_choose,cant_choose,44,7,Q5a Government and economy: cuts in governments spending,Q5a Government and economy: cuts in governments spending
+v7,9,No answer,No answer,no_answer,no_answer,55,8,Q5a Government and economy: cuts in governments spending,Q5a Government and economy: cuts in governments spending
+v8,1,Strongly in favour of,Strongly in favour of,substantive,substantive,389,481,Q5b Government and economy: financing projects for new jobs,Q5b Government and economy: financing projects for new jobs
+v8,2,In favour of,In favour of,substantive,substantive,884,681,Q5b Government and economy: financing projects for new jobs,Q5b Government and economy: financing projects for new jobs
+v8,3,Neither in favour of nor against,Neither in favour of nor against,substantive,substantive,155,135,Q5b Government and economy: financing projects for new jobs,Q5b Government and economy: financing projects for new jobs
+v8,4,Against,Against,substantive,substantive,46,56,Q5b Government and economy: financing projects for new jobs,Q5b Government and economy: financing projects for new jobs
+v8,5,Strongly against,Strongly against,substantive,substantive,8,21,Q5b Government and economy: financing projects for new jobs,Q5b Government and economy: financing projects for new jobs
+v8,8,Can't choose,Can't choose,cant_choose,cant_choose,30,8,Q5b Government and economy: financing projects for new jobs,Q5b Government and economy: financing projects for new jobs
+v8,9,No answer,No answer,no_answer,no_answer,51,8,Q5b Government and economy: financing projects for new jobs,Q5b Government and economy: financing projects for new jobs
+v9,1,Strongly in favour of,Strongly in favour of,substantive,substantive,137,236,Q5c Government and economy: less government regulation of business,Q5c Government and economy: less government regulation of business
+v9,2,In favour of,In favour of,substantive,substantive,424,470,Q5c Government and economy: less government regulation of business,Q5c Government and economy: less government regulation of business
+v9,3,Neither in favour of nor against,Neither in favour of nor against,substantive,substantive,575,399,Q5c Government and economy: less government regulation of business,Q5c Government and economy: less government regulation of business
+v9,4,Against,Against,substantive,substantive,210,191,Q5c Government and economy: less government regulation of business,Q5c Government and economy: less government regulation of business
+v9,5,Strongly against,Strongly against,substantive,substantive,69,60,Q5c Government and economy: less government regulation of business,Q5c Government and economy: less government regulation of business
+v9,8,Can't choose,Can't choose,cant_choose,cant_choose,90,24,Q5c Government and economy: less government regulation of business,Q5c Government and economy: less government regulation of business
+v9,9,No answer,No answer,no_answer,no_answer,58,10,Q5c Government and economy: less government regulation of business,Q5c Government and economy: less government regulation of business
+v10,1,Strongly in favour of,Strongly in favour of,substantive,substantive,471,325,Q5d Government and economy: support industry to develop new products,Q5d Government and economy: support industry to develop new products
+v10,2,In favour of,In favour of,substantive,substantive,821,764,Q5d Government and economy: support industry to develop new products,Q5d Government and economy: support industry to develop new products
+v10,3,Neither in favour of nor against,Neither in favour of nor against,substantive,substantive,177,221,Q5d Government and economy: support industry to develop new products,Q5d Government and economy: support industry to develop new products
+v10,4,Against,Against,substantive,substantive,12,43,Q5d Government and economy: support industry to develop new products,Q5d Government and economy: support industry to develop new products
+v10,5,Strongly against,Strongly against,substantive,substantive,2,15,Q5d Government and economy: support industry to develop new products,Q5d Government and economy: support industry to develop new products
+v10,8,Can't choose,Can't choose,cant_choose,cant_choose,30,13,Q5d Government and economy: support industry to develop new products,Q5d Government and economy: support industry to develop new products
+v10,9,No answer,No answer,no_answer,no_answer,50,9,Q5d Government and economy: support industry to develop new products,Q5d Government and economy: support industry to develop new products
+v11,1,Strongly in favour of,Strongly in favour of,substantive,substantive,283,252,Q5e Government and economy: support declining industries to protect jobs,Q5e Government and economy: support declining industries to protect jobs
+v11,2,In favour of,In favour of,substantive,substantive,588,595,Q5e Government and economy: support declining industries to protect jobs,Q5e Government and economy: support declining industries to protect jobs
+v11,3,Neither in favour of nor against,Neither in favour of nor against,substantive,substantive,386,292,Q5e Government and economy: support declining industries to protect jobs,Q5e Government and economy: support declining industries to protect jobs
+v11,4,Against,Against,substantive,substantive,193,189,Q5e Government and economy: support declining industries to protect jobs,Q5e Government and economy: support declining industries to protect jobs
+v11,5,Strongly against,Strongly against,substantive,substantive,23,40,Q5e Government and economy: support declining industries to protect jobs,Q5e Government and economy: support declining industries to protect jobs
+v11,8,Can't choose,Can't choose,cant_choose,cant_choose,40,13,Q5e Government and economy: support declining industries to protect jobs,Q5e Government and economy: support declining industries to protect jobs
+v11,9,No answer,No answer,no_answer,no_answer,50,9,Q5e Government and economy: support declining industries to protect jobs,Q5e Government and economy: support declining industries to protect jobs
+v12,1,Strongly in favour of,Strongly in favour of,substantive,substantive,95,104,Q5f Goverment and economy: reducing working week for more jobs,Q5f Goverment and economy: reducing working week for more jobs
+v12,2,In favour of,In favour of,substantive,substantive,282,324,Q5f Goverment and economy: reducing working week for more jobs,Q5f Goverment and economy: reducing working week for more jobs
+v12,3,Neither in favour of nor against,Neither in favour of nor against,substantive,substantive,530,417,Q5f Goverment and economy: reducing working week for more jobs,Q5f Goverment and economy: reducing working week for more jobs
+v12,4,Against,Against,substantive,substantive,430,403,Q5f Goverment and economy: reducing working week for more jobs,Q5f Goverment and economy: reducing working week for more jobs
+v12,5,Strongly against,Strongly against,substantive,substantive,130,117,Q5f Goverment and economy: reducing working week for more jobs,Q5f Goverment and economy: reducing working week for more jobs
+v12,8,Can't choose,Can't choose,cant_choose,cant_choose,49,17,Q5f Goverment and economy: reducing working week for more jobs,Q5f Goverment and economy: reducing working week for more jobs
+v12,9,No answer,No answer,no_answer,no_answer,47,8,Q5f Goverment and economy: reducing working week for more jobs,Q5f Goverment and economy: reducing working week for more jobs
+v13,1,Spend much more,Spend much more,substantive,substantive,118,146,Q6a Government should spend money: environment,Q6a Government should spend money: environment
+v13,2,Spend more,Spend more,substantive,substantive,490,508,Q6a Government should spend money: environment,Q6a Government should spend money: environment
+v13,3,Spend the same as now,Spend the same as now,substantive,substantive,737,510,Q6a Government should spend money: environment,Q6a Government should spend money: environment
+v13,4,Spend less,Spend less,substantive,substantive,103,172,Q6a Government should spend money: environment,Q6a Government should spend money: environment
+v13,5,Spend much less,Spend much less,substantive,substantive,13,32,Q6a Government should spend money: environment,Q6a Government should spend money: environment
+v13,8,Can't choose,Can't choose,cant_choose,cant_choose,39,13,Q6a Government should spend money: environment,Q6a Government should spend money: environment
+v13,9,No answer,No answer,no_answer,no_answer,63,9,Q6a Government should spend money: environment,Q6a Government should spend money: environment
+v14,1,Spend much more,Spend much more,substantive,substantive,486,240,Q6b Government should spend money: health,Q6b Government should spend money: health
+v14,2,Spend more,Spend more,substantive,substantive,816,681,Q6b Government should spend money: health,Q6b Government should spend money: health
+v14,3,Spend the same as now,Spend the same as now,substantive,substantive,201,309,Q6b Government should spend money: health,Q6b Government should spend money: health
+v14,4,Spend less,Spend less,substantive,substantive,9,112,Q6b Government should spend money: health,Q6b Government should spend money: health
+v14,5,Spend much less,Spend much less,substantive,substantive,0,26,Q6b Government should spend money: health,Q6b Government should spend money: health
+v14,8,Can't choose,Can't choose,cant_choose,cant_choose,14,13,Q6b Government should spend money: health,Q6b Government should spend money: health
+v14,9,No answer,No answer,no_answer,no_answer,37,9,Q6b Government should spend money: health,Q6b Government should spend money: health
+v15,1,Spend much more,Spend much more,substantive,substantive,218,150,Q6c Government should spend money: police and law enforcement,Q6c Government should spend money: police and law enforcement
+v15,2,Spend more,Spend more,substantive,substantive,692,545,Q6c Government should spend money: police and law enforcement,Q6c Government should spend money: police and law enforcement
+v15,3,Spend the same as now,Spend the same as now,substantive,substantive,552,537,Q6c Government should spend money: police and law enforcement,Q6c Government should spend money: police and law enforcement
+v15,4,Spend less,Spend less,substantive,substantive,32,117,Q6c Government should spend money: police and law enforcement,Q6c Government should spend money: police and law enforcement
+v15,5,Spend much less,Spend much less,substantive,substantive,7,21,Q6c Government should spend money: police and law enforcement,Q6c Government should spend money: police and law enforcement
+v15,8,Can't choose,Can't choose,cant_choose,cant_choose,19,9,Q6c Government should spend money: police and law enforcement,Q6c Government should spend money: police and law enforcement
+v15,9,No answer,No answer,no_answer,no_answer,43,11,Q6c Government should spend money: police and law enforcement,Q6c Government should spend money: police and law enforcement
+v16,1,Spend much more,Spend much more,substantive,substantive,329,427,Q6d Government should spend money: education,Q6d Government should spend money: education
+v16,2,Spend more,Spend more,substantive,substantive,748,650,Q6d Government should spend money: education,Q6d Government should spend money: education
+v16,3,Spend the same as now,Spend the same as now,substantive,substantive,402,243,Q6d Government should spend money: education,Q6d Government should spend money: education
+v16,4,Spend less,Spend less,substantive,substantive,22,39,Q6d Government should spend money: education,Q6d Government should spend money: education
+v16,5,Spend much less,Spend much less,substantive,substantive,3,14,Q6d Government should spend money: education,Q6d Government should spend money: education
+v16,8,Can't choose,Can't choose,cant_choose,cant_choose,16,7,Q6d Government should spend money: education,Q6d Government should spend money: education
+v16,9,No answer,No answer,no_answer,no_answer,43,10,Q6d Government should spend money: education,Q6d Government should spend money: education
+v17,0,NAV (IS),NAV (IS),not_applicable,not_applicable,0,0,Q6e Government should spend money: military and defence,Q6e Government should spend money: military and defence
+v17,1,Spend much more,Spend much more,substantive,substantive,199,184,Q6e Government should spend money: military and defence,Q6e Government should spend money: military and defence
+v17,2,Spend more,Spend more,substantive,substantive,440,421,Q6e Government should spend money: military and defence,Q6e Government should spend money: military and defence
+v17,3,Spend the same as now,Spend the same as now,substantive,substantive,566,479,Q6e Government should spend money: military and defence,Q6e Government should spend money: military and defence
+v17,4,Spend less,Spend less,substantive,substantive,206,196,Q6e Government should spend money: military and defence,Q6e Government should spend money: military and defence
+v17,5,Spend much less,Spend much less,substantive,substantive,86,87,Q6e Government should spend money: military and defence,Q6e Government should spend money: military and defence
+v17,8,Can't choose,Can't choose,cant_choose,cant_choose,19,12,Q6e Government should spend money: military and defence,Q6e Government should spend money: military and defence
+v17,9,No answer,No answer,no_answer,no_answer,47,11,Q6e Government should spend money: military and defence,Q6e Government should spend money: military and defence
+v18,1,Spend much more,Spend much more,substantive,substantive,252,239,Q6f Government should spend money: old age pensions,Q6f Government should spend money: old age pensions
+v18,2,Spend more,Spend more,substantive,substantive,635,603,Q6f Government should spend money: old age pensions,Q6f Government should spend money: old age pensions
+v18,3,Spend the same as now,Spend the same as now,substantive,substantive,560,440,Q6f Government should spend money: old age pensions,Q6f Government should spend money: old age pensions
+v18,4,Spend less,Spend less,substantive,substantive,46,65,Q6f Government should spend money: old age pensions,Q6f Government should spend money: old age pensions
+v18,5,Spend much less,Spend much less,substantive,substantive,10,16,Q6f Government should spend money: old age pensions,Q6f Government should spend money: old age pensions
+v18,8,Can't choose,Can't choose,cant_choose,cant_choose,17,14,Q6f Government should spend money: old age pensions,Q6f Government should spend money: old age pensions
+v18,9,No answer,No answer,no_answer,no_answer,43,13,Q6f Government should spend money: old age pensions,Q6f Government should spend money: old age pensions
+v19,0,NAV (PH),NAV (PH),not_applicable,not_applicable,0,0,Q6g Government should spend money: unemployment benefits,Q6g Government should spend money: unemployment benefits
+v19,1,Spend much more,Spend much more,substantive,substantive,46,97,Q6g Government should spend money: unemployment benefits,Q6g Government should spend money: unemployment benefits
+v19,2,Spend more,Spend more,substantive,substantive,213,325,Q6g Government should spend money: unemployment benefits,Q6g Government should spend money: unemployment benefits
+v19,3,Spend the same as now,Spend the same as now,substantive,substantive,646,639,Q6g Government should spend money: unemployment benefits,Q6g Government should spend money: unemployment benefits
+v19,4,Spend less,Spend less,substantive,substantive,432,257,Q6g Government should spend money: unemployment benefits,Q6g Government should spend money: unemployment benefits
+v19,5,Spend much less,Spend much less,substantive,substantive,142,41,Q6g Government should spend money: unemployment benefits,Q6g Government should spend money: unemployment benefits
+v19,8,Can't choose,Can't choose,cant_choose,cant_choose,38,20,Q6g Government should spend money: unemployment benefits,Q6g Government should spend money: unemployment benefits
+v19,9,No answer,No answer,no_answer,no_answer,46,11,Q6g Government should spend money: unemployment benefits,Q6g Government should spend money: unemployment benefits
+v20,1,Spend much more,Spend much more,substantive,substantive,30,39,Q6h Government should spend money: culture and arts,Q6h Government should spend money: culture and arts
+v20,2,Spend more,Spend more,substantive,substantive,159,254,Q6h Government should spend money: culture and arts,Q6h Government should spend money: culture and arts
+v20,3,Spend the same as now,Spend the same as now,substantive,substantive,588,653,Q6h Government should spend money: culture and arts,Q6h Government should spend money: culture and arts
+v20,4,Spend less,Spend less,substantive,substantive,455,328,Q6h Government should spend money: culture and arts,Q6h Government should spend money: culture and arts
+v20,5,Spend much less,Spend much less,substantive,substantive,236,84,Q6h Government should spend money: culture and arts,Q6h Government should spend money: culture and arts
+v20,8,Can't choose,Can't choose,cant_choose,cant_choose,50,21,Q6h Government should spend money: culture and arts,Q6h Government should spend money: culture and arts
+v20,9,No answer,No answer,no_answer,no_answer,45,11,Q6h Government should spend money: culture and arts,Q6h Government should spend money: culture and arts
+v21,1,Definitely should be,Definitely should be,substantive,substantive,200,162,Q7a Government responsibility: provide job for everyone,Q7a Government responsibility: provide job for everyone
+v21,2,Probably should be,Probably should be,substantive,substantive,531,333,Q7a Government responsibility: provide job for everyone,Q7a Government responsibility: provide job for everyone
+v21,3,Probably should not be,Probably should not be,substantive,substantive,468,479,Q7a Government responsibility: provide job for everyone,Q7a Government responsibility: provide job for everyone
+v21,4,Definitely should not be,Definitely should not be,substantive,substantive,253,390,Q7a Government responsibility: provide job for everyone,Q7a Government responsibility: provide job for everyone
+v21,8,Can't choose,Can't choose,cant_choose,cant_choose,74,17,Q7a Government responsibility: provide job for everyone,Q7a Government responsibility: provide job for everyone
+v21,9,No answer,No answer,no_answer,no_answer,37,9,Q7a Government responsibility: provide job for everyone,Q7a Government responsibility: provide job for everyone
+v22,1,Definitely should be,Definitely should be,substantive,substantive,441,440,Q7b Government responsibility: control prices,Q7b Government responsibility: control prices
+v22,2,Probably should be,Probably should be,substantive,substantive,822,544,Q7b Government responsibility: control prices,Q7b Government responsibility: control prices
+v22,3,Probably should not be,Probably should not be,substantive,substantive,190,247,Q7b Government responsibility: control prices,Q7b Government responsibility: control prices
+v22,4,Definitely should not be,Definitely should not be,substantive,substantive,55,125,Q7b Government responsibility: control prices,Q7b Government responsibility: control prices
+v22,8,Can't choose,Can't choose,cant_choose,cant_choose,20,24,Q7b Government responsibility: control prices,Q7b Government responsibility: control prices
+v22,9,No answer,No answer,no_answer,no_answer,35,10,Q7b Government responsibility: control prices,Q7b Government responsibility: control prices
+v23,1,Definitely should be,Definitely should be,substantive,substantive,1055,679,Q7c Government responsibility: provide health care for sick,Q7c Government responsibility: provide health care for sick
+v23,2,Probably should be,Probably should be,substantive,substantive,448,493,Q7c Government responsibility: provide health care for sick,Q7c Government responsibility: provide health care for sick
+v23,3,Probably should not be,Probably should not be,substantive,substantive,18,146,Q7c Government responsibility: provide health care for sick,Q7c Government responsibility: provide health care for sick
+v23,4,Definitely should not be,Definitely should not be,substantive,substantive,8,49,Q7c Government responsibility: provide health care for sick,Q7c Government responsibility: provide health care for sick
+v23,8,Can't choose,Can't choose,cant_choose,cant_choose,7,13,Q7c Government responsibility: provide health care for sick,Q7c Government responsibility: provide health care for sick
+v23,9,No answer,No answer,no_answer,no_answer,27,10,Q7c Government responsibility: provide health care for sick,Q7c Government responsibility: provide health care for sick
+v24,1,Definitely should be,Definitely should be,substantive,substantive,829,672,Q7d Government responsibility: provide living standard for the old,Q7d Government responsibility: provide living standard for the old
+v24,2,Probably should be,Probably should be,substantive,substantive,617,535,Q7d Government responsibility: provide living standard for the old,Q7d Government responsibility: provide living standard for the old
+v24,3,Probably should not be,Probably should not be,substantive,substantive,58,128,Q7d Government responsibility: provide living standard for the old,Q7d Government responsibility: provide living standard for the old
+v24,4,Definitely should not be,Definitely should not be,substantive,substantive,11,32,Q7d Government responsibility: provide living standard for the old,Q7d Government responsibility: provide living standard for the old
+v24,8,Can't choose,Can't choose,cant_choose,cant_choose,15,12,Q7d Government responsibility: provide living standard for the old,Q7d Government responsibility: provide living standard for the old
+v24,9,No answer,No answer,no_answer,no_answer,33,11,Q7d Government responsibility: provide living standard for the old,Q7d Government responsibility: provide living standard for the old
+v25,1,Definitely should be,Definitely should be,substantive,substantive,478,371,Q7e Government responsibility: help industry grow,Q7e Government responsibility: help industry grow
+v25,2,Probably should be,Probably should be,substantive,substantive,822,611,Q7e Government responsibility: help industry grow,Q7e Government responsibility: help industry grow
+v25,3,Probably should not be,Probably should not be,substantive,substantive,175,283,Q7e Government responsibility: help industry grow,Q7e Government responsibility: help industry grow
+v25,4,Definitely should not be,Definitely should not be,substantive,substantive,11,81,Q7e Government responsibility: help industry grow,Q7e Government responsibility: help industry grow
+v25,8,Can't choose,Can't choose,cant_choose,cant_choose,45,32,Q7e Government responsibility: help industry grow,Q7e Government responsibility: help industry grow
+v25,9,No answer,No answer,no_answer,no_answer,32,12,Q7e Government responsibility: help industry grow,Q7e Government responsibility: help industry grow
+v26,0,NAV (GE),NAV (GE),not_applicable,not_applicable,0,0,Q7f Government responsibility: provide living standard for unemployed,Q7f Government responsibility: provide living standard for unemployed
+v26,1,Definitely should be,Definitely should be,substantive,substantive,209,217,Q7f Government responsibility: provide living standard for unemployed,Q7f Government responsibility: provide living standard for unemployed
+v26,2,Probably should be,Probably should be,substantive,substantive,663,541,Q7f Government responsibility: provide living standard for unemployed,Q7f Government responsibility: provide living standard for unemployed
+v26,3,Probably should not be,Probably should not be,substantive,substantive,424,442,Q7f Government responsibility: provide living standard for unemployed,Q7f Government responsibility: provide living standard for unemployed
+v26,4,Definitely should not be,Definitely should not be,substantive,substantive,152,139,Q7f Government responsibility: provide living standard for unemployed,Q7f Government responsibility: provide living standard for unemployed
+v26,8,Can't choose,Can't choose,cant_choose,cant_choose,81,37,Q7f Government responsibility: provide living standard for unemployed,Q7f Government responsibility: provide living standard for unemployed
+v26,9,No answer,No answer,no_answer,no_answer,34,14,Q7f Government responsibility: provide living standard for unemployed,Q7f Government responsibility: provide living standard for unemployed
+v27,1,Definitely should be,Definitely should be,substantive,substantive,485,366,Q7g Government responsibility: reduce income differences rich/ poor,Q7g Government responsibility: reduce income differences rich/ poor
+v27,2,Probably should be,Probably should be,substantive,substantive,546,382,Q7g Government responsibility: reduce income differences rich/ poor,Q7g Government responsibility: reduce income differences rich/ poor
+v27,3,Probably should not be,Probably should not be,substantive,substantive,293,338,Q7g Government responsibility: reduce income differences rich/ poor,Q7g Government responsibility: reduce income differences rich/ poor
+v27,4,Definitely should not be,Definitely should not be,substantive,substantive,131,252,Q7g Government responsibility: reduce income differences rich/ poor,Q7g Government responsibility: reduce income differences rich/ poor
+v27,8,Can't choose,Can't choose,cant_choose,cant_choose,69,38,Q7g Government responsibility: reduce income differences rich/ poor,Q7g Government responsibility: reduce income differences rich/ poor
+v27,9,No answer,No answer,no_answer,no_answer,39,14,Q7g Government responsibility: reduce income differences rich/ poor,Q7g Government responsibility: reduce income differences rich/ poor
+v28,1,Definitely should be,Definitely should be,substantive,substantive,508,624,Q7h Government responsibility: financial help to students,Q7h Government responsibility: financial help to students
+v28,2,Probably should be,Probably should be,substantive,substantive,771,583,Q7h Government responsibility: financial help to students,Q7h Government responsibility: financial help to students
+v28,3,Probably should not be,Probably should not be,substantive,substantive,170,114,Q7h Government responsibility: financial help to students,Q7h Government responsibility: financial help to students
+v28,4,Definitely should not be,Definitely should not be,substantive,substantive,34,42,Q7h Government responsibility: financial help to students,Q7h Government responsibility: financial help to students
+v28,8,Can't choose,Can't choose,cant_choose,cant_choose,45,15,Q7h Government responsibility: financial help to students,Q7h Government responsibility: financial help to students
+v28,9,No answer,No answer,no_answer,no_answer,35,12,Q7h Government responsibility: financial help to students,Q7h Government responsibility: financial help to students
+v29,1,Definitely should be,Definitely should be,substantive,substantive,451,375,Q7i Government responsibility: provide decent housing,Q7i Government responsibility: provide decent housing
+v29,2,Probably should be,Probably should be,substantive,substantive,789,654,Q7i Government responsibility: provide decent housing,Q7i Government responsibility: provide decent housing
+v29,3,Probably should not be,Probably should not be,substantive,substantive,217,251,Q7i Government responsibility: provide decent housing,Q7i Government responsibility: provide decent housing
+v29,4,Definitely should not be,Definitely should not be,substantive,substantive,42,66,Q7i Government responsibility: provide decent housing,Q7i Government responsibility: provide decent housing
+v29,8,Can't choose,Can't choose,cant_choose,cant_choose,39,31,Q7i Government responsibility: provide decent housing,Q7i Government responsibility: provide decent housing
+v29,9,No answer,No answer,no_answer,no_answer,25,13,Q7i Government responsibility: provide decent housing,Q7i Government responsibility: provide decent housing
+v30,1,Definitely should be,Definitely should be,substantive,substantive,584,688,Q7j Government responsibility: laws to protect environment,Q7j Government responsibility: laws to protect environment
+v30,2,Probably should be,Probably should be,substantive,substantive,728,535,Q7j Government responsibility: laws to protect environment,Q7j Government responsibility: laws to protect environment
+v30,3,Probably should not be,Probably should not be,substantive,substantive,154,98,Q7j Government responsibility: laws to protect environment,Q7j Government responsibility: laws to protect environment
+v30,4,Definitely should not be,Definitely should not be,substantive,substantive,22,32,Q7j Government responsibility: laws to protect environment,Q7j Government responsibility: laws to protect environment
+v30,8,Can't choose,Can't choose,cant_choose,cant_choose,45,23,Q7j Government responsibility: laws to protect environment,Q7j Government responsibility: laws to protect environment
+v30,9,No answer,No answer,no_answer,no_answer,30,14,Q7j Government responsibility: laws to protect environment,Q7j Government responsibility: laws to protect environment
+v31,1,Definitely should be,Definitely should be,substantive,substantive,796,697,Q7k Government responsibility: promote equality between men/ women,Q7k Government responsibility: promote equality between men/ women
+v31,2,Probably should be,Probably should be,substantive,substantive,551,445,Q7k Government responsibility: promote equality between men/ women,Q7k Government responsibility: promote equality between men/ women
+v31,3,Probably should not be,Probably should not be,substantive,substantive,116,138,Q7k Government responsibility: promote equality between men/ women,Q7k Government responsibility: promote equality between men/ women
+v31,4,Definitely should not be,Definitely should not be,substantive,substantive,28,67,Q7k Government responsibility: promote equality between men/ women,Q7k Government responsibility: promote equality between men/ women
+v31,8,Can't choose,Can't choose,cant_choose,cant_choose,48,27,Q7k Government responsibility: promote equality between men/ women,Q7k Government responsibility: promote equality between men/ women
+v31,9,No answer,No answer,no_answer,no_answer,24,16,Q7k Government responsibility: promote equality between men/ women,Q7k Government responsibility: promote equality between men/ women
+v32,1,Government,Government,substantive,substantive,1374,759,Q8a Who should provide: health care,Q8a Who should provide: health care
+v32,2,Private companies/for-profit organisations,Private companies/for-profit organisations,substantive,substantive,20,294,Q8a Who should provide: health care,Q8a Who should provide: health care
+v32,3,Non-profit organisations/charities/cooperatives,Non-profit organisations/charities/cooperatives,substantive,substantive,45,162,Q8a Who should provide: health care,Q8a Who should provide: health care
+v32,4,Religious organisations,Religious organisations,substantive,substantive,0,14,Q8a Who should provide: health care,Q8a Who should provide: health care
+v32,5,"Family, relatives or friends","Family, relatives or friends",substantive,substantive,24,96,Q8a Who should provide: health care,Q8a Who should provide: health care
+v32,8,Can't choose,Can't choose,cant_choose,cant_choose,56,47,Q8a Who should provide: health care,Q8a Who should provide: health care
+v32,9,No answer,No answer,no_answer,no_answer,44,18,Q8a Who should provide: health care,Q8a Who should provide: health care
+v33,1,Government,Government,substantive,substantive,1124,685,Q8b Who should provide: care for older people,Q8b Who should provide: care for older people
+v33,2,Private companies/for-profit organisations,Private companies/for-profit organisations,substantive,substantive,32,147,Q8b Who should provide: care for older people,Q8b Who should provide: care for older people
+v33,3,Non-profit organisations/charities/cooperatives,Non-profit organisations/charities/cooperatives,substantive,substantive,149,150,Q8b Who should provide: care for older people,Q8b Who should provide: care for older people
+v33,4,Religious organisations,Religious organisations,substantive,substantive,1,7,Q8b Who should provide: care for older people,Q8b Who should provide: care for older people
+v33,5,"Family, relatives or friends","Family, relatives or friends",substantive,substantive,143,359,Q8b Who should provide: care for older people,Q8b Who should provide: care for older people
+v33,8,Can't choose,Can't choose,cant_choose,cant_choose,79,24,Q8b Who should provide: care for older people,Q8b Who should provide: care for older people
+v33,9,No answer,No answer,no_answer,no_answer,35,18,Q8b Who should provide: care for older people,Q8b Who should provide: care for older people
+v34,1,Government,Government,substantive,substantive,1439,1071,Q8c Who should provide: school education,Q8c Who should provide: school education
+v34,2,Private companies/for-profit organisations,Private companies/for-profit organisations,substantive,substantive,9,76,Q8c Who should provide: school education,Q8c Who should provide: school education
+v34,3,Non-profit organisations/charities/cooperatives,Non-profit organisations/charities/cooperatives,substantive,substantive,24,63,Q8c Who should provide: school education,Q8c Who should provide: school education
+v34,4,Religious organisations,Religious organisations,substantive,substantive,2,8,Q8c Who should provide: school education,Q8c Who should provide: school education
+v34,5,"Family, relatives or friends","Family, relatives or friends",substantive,substantive,21,131,Q8c Who should provide: school education,Q8c Who should provide: school education
+v34,8,Can't choose,Can't choose,cant_choose,cant_choose,25,25,Q8c Who should provide: school education,Q8c Who should provide: school education
+v34,9,No answer,No answer,no_answer,no_answer,43,16,Q8c Who should provide: school education,Q8c Who should provide: school education
+v35,1,The media,The media,substantive,substantive,333,252,Q9a Influence on government actions: most influence,Q9a Influence on government actions: most influence
+v35,2,Trade unions,Trade unions,substantive,substantive,60,37,Q9a Influence on government actions: most influence,Q9a Influence on government actions: most influence
+v35,3,"Business, banks and industry","Business, banks and industry",substantive,substantive,589,485,Q9a Influence on government actions: most influence,Q9a Influence on government actions: most influence
+v35,4,Religious organisations/ authorities,Religious organisations/ authorities,substantive,substantive,9,13,Q9a Influence on government actions: most influence,Q9a Influence on government actions: most influence
+v35,5,The military/ army,The military/ army,substantive,substantive,19,26,Q9a Influence on government actions: most influence,Q9a Influence on government actions: most influence
+v35,6,Organised crime,Organised crime,substantive,substantive,6,16,Q9a Influence on government actions: most influence,Q9a Influence on government actions: most influence
+v35,7,People who vote for the party/ the parties in government,People who vote for the party/ the parties in government,substantive,substantive,184,197,Q9a Influence on government actions: most influence,Q9a Influence on government actions: most influence
+v35,8,Citizens in general,Citizens in general,substantive,substantive,93,102,Q9a Influence on government actions: most influence,Q9a Influence on government actions: most influence
+v35,9,Civic and voluntary organisations,Civic and voluntary organisations,substantive,substantive,4,2,Q9a Influence on government actions: most influence,Q9a Influence on government actions: most influence
+v35,10,"International organisations (e.g. United Nations, International Monetary Fund)","International organisations (e.g. United Nations, International Monetary Fund)",substantive,substantive,99,55,Q9a Influence on government actions: most influence,Q9a Influence on government actions: most influence
+v35,98,Can't choose,Can't choose,cant_choose,cant_choose,66,190,Q9a Influence on government actions: most influence,Q9a Influence on government actions: most influence
+v35,99,No answer,No answer,no_answer,no_answer,101,15,Q9a Influence on government actions: most influence,Q9a Influence on government actions: most influence
+v36,1,The media,The media,substantive,substantive,304,186,Q9b Influence on government actions: second most influence,Q9b Influence on government actions: second most influence
+v36,2,Trade unions,Trade unions,substantive,substantive,97,111,Q9b Influence on government actions: second most influence,Q9b Influence on government actions: second most influence
+v36,3,"Business, banks and industry","Business, banks and industry",substantive,substantive,279,212,Q9b Influence on government actions: second most influence,Q9b Influence on government actions: second most influence
+v36,4,Religious organisations/ authorities,Religious organisations/ authorities,substantive,substantive,14,35,Q9b Influence on government actions: second most influence,Q9b Influence on government actions: second most influence
+v36,5,The military/ army,The military/ army,substantive,substantive,24,95,Q9b Influence on government actions: second most influence,Q9b Influence on government actions: second most influence
+v36,6,Organised crime,Organised crime,substantive,substantive,16,20,Q9b Influence on government actions: second most influence,Q9b Influence on government actions: second most influence
+v36,7,People who vote for the party/ the parties in government,People who vote for the party/ the parties in government,substantive,substantive,225,224,Q9b Influence on government actions: second most influence,Q9b Influence on government actions: second most influence
+v36,8,Citizens in general,Citizens in general,substantive,substantive,135,145,Q9b Influence on government actions: second most influence,Q9b Influence on government actions: second most influence
+v36,9,Civic and voluntary organisations,Civic and voluntary organisations,substantive,substantive,17,13,Q9b Influence on government actions: second most influence,Q9b Influence on government actions: second most influence
+v36,10,"International organisations (e.g. United Nations, International Monetary Fund)","International organisations (e.g. United Nations, International Monetary Fund)",substantive,substantive,217,140,Q9b Influence on government actions: second most influence,Q9b Influence on government actions: second most influence
+v36,98,Can't choose,Can't choose,cant_choose,cant_choose,108,193,Q9b Influence on government actions: second most influence,Q9b Influence on government actions: second most influence
+v36,99,"No answer, no second most influence","No answer, no second most influence",no_answer,no_answer,127,16,Q9b Influence on government actions: second most influence,Q9b Influence on government actions: second most influence
+v37,1,"Policies in [COUNTRY] depend more on what is happening in the world economy, rather than who is in government","Policies in [COUNTRY] depend more on what is happening in the world economy, rather than who is in government",substantive,substantive,501,438,Q10 Affecting policies in [COUNTRY],Q10 Affecting policies in [COUNTRY]
+v37,2,"Policies in [COUNTRY] depend more on who is in government, rather than what is happening in the world economy","Policies in [COUNTRY] depend more on who is in government, rather than what is happening in the world economy",substantive,substantive,784,902,Q10 Affecting policies in [COUNTRY],Q10 Affecting policies in [COUNTRY]
+v37,8,Can't choose,Can't choose,cant_choose,cant_choose,250,34,Q10 Affecting policies in [COUNTRY],Q10 Affecting policies in [COUNTRY]
+v37,9,No answer,No answer,no_answer,no_answer,28,16,Q10 Affecting policies in [COUNTRY],Q10 Affecting policies in [COUNTRY]
+v38,1,Definitely should have right,Definitely should have right,substantive,substantive,584,345,Q11a Government right: video surveillance,Q11a Government right: video surveillance
+v38,2,Probably should have right,Probably should have right,substantive,substantive,668,534,Q11a Government right: video surveillance,Q11a Government right: video surveillance
+v38,3,Probably should not have right,Probably should not have right,substantive,substantive,143,264,Q11a Government right: video surveillance,Q11a Government right: video surveillance
+v38,4,Definitely should not have right,Definitely should not have right,substantive,substantive,85,215,Q11a Government right: video surveillance,Q11a Government right: video surveillance
+v38,8,Can't choose,Can't choose,cant_choose,cant_choose,56,19,Q11a Government right: video surveillance,Q11a Government right: video surveillance
+v38,9,No answer,No answer,no_answer,no_answer,27,13,Q11a Government right: video surveillance,Q11a Government right: video surveillance
+v39,1,Definitely should have right,Definitely should have right,substantive,substantive,259,125,Q11b Government right: e-mails/ Internet monitoring,Q11b Government right: e-mails/ Internet monitoring
+v39,2,Probably should have right,Probably should have right,substantive,substantive,549,315,Q11b Government right: e-mails/ Internet monitoring,Q11b Government right: e-mails/ Internet monitoring
+v39,3,Probably should not have right,Probably should not have right,substantive,substantive,376,410,Q11b Government right: e-mails/ Internet monitoring,Q11b Government right: e-mails/ Internet monitoring
+v39,4,Definitely should not have right,Definitely should not have right,substantive,substantive,270,511,Q11b Government right: e-mails/ Internet monitoring,Q11b Government right: e-mails/ Internet monitoring
+v39,8,Can't choose,Can't choose,cant_choose,cant_choose,63,16,Q11b Government right: e-mails/ Internet monitoring,Q11b Government right: e-mails/ Internet monitoring
+v39,9,No answer,No answer,no_answer,no_answer,46,13,Q11b Government right: e-mails/ Internet monitoring,Q11b Government right: e-mails/ Internet monitoring
+v40,0,"All government information should be publicly available, even if this meant a risk to public security, 0","All government information should be publicly available, even if this meant a risk to public security, 0",substantive,substantive,43,39,Q12 Government information: publicly available versus limited,Q12 Government information: publicly available versus limited
+v40,1,01,01,substantive,substantive,24,31,Q12 Government information: publicly available versus limited,Q12 Government information: publicly available versus limited
+v40,2,02,02,substantive,substantive,51,51,Q12 Government information: publicly available versus limited,Q12 Government information: publicly available versus limited
+v40,3,03,03,substantive,substantive,71,102,Q12 Government information: publicly available versus limited,Q12 Government information: publicly available versus limited
+v40,4,04,04,substantive,substantive,73,66,Q12 Government information: publicly available versus limited,Q12 Government information: publicly available versus limited
+v40,5,05,05,substantive,substantive,240,311,Q12 Government information: publicly available versus limited,Q12 Government information: publicly available versus limited
+v40,6,06,06,substantive,substantive,93,139,Q12 Government information: publicly available versus limited,Q12 Government information: publicly available versus limited
+v40,7,07,07,substantive,substantive,175,175,Q12 Government information: publicly available versus limited,Q12 Government information: publicly available versus limited
+v40,8,08,08,substantive,substantive,254,186,Q12 Government information: publicly available versus limited,Q12 Government information: publicly available versus limited
+v40,9,09,09,substantive,substantive,92,58,Q12 Government information: publicly available versus limited,Q12 Government information: publicly available versus limited
+v40,10,"Public security should be given priority, even if this meant limiting access to government information, 10","Public security should be given priority, even if this meant limiting access to government information, 10",substantive,substantive,284,200,Q12 Government information: publicly available versus limited,Q12 Government information: publicly available versus limited
+v40,98,Can't choose,Can't choose,cant_choose,cant_choose,135,19,Q12 Government information: publicly available versus limited,Q12 Government information: publicly available versus limited
+v40,99,No answer,No answer,no_answer,no_answer,28,13,Q12 Government information: publicly available versus limited,Q12 Government information: publicly available versus limited
+v41,0,NAP (HU: Question differs from ISSP standard),NAP (HU: Question differs from ISSP standard),not_applicable,not_applicable,0,0,Q13a Government collect information: about anyone in country,Q13a Government collect information: about anyone in country
+v41,1,Definitely should have right,Definitely should have right,substantive,substantive,376,257,Q13a Government collect information: about anyone in country,Q13a Government collect information: about anyone in country
+v41,2,Probably should have right,Probably should have right,substantive,substantive,592,417,Q13a Government collect information: about anyone in country,Q13a Government collect information: about anyone in country
+v41,3,Probably should not have right,Probably should not have right,substantive,substantive,306,339,Q13a Government collect information: about anyone in country,Q13a Government collect information: about anyone in country
+v41,4,Definitely should not have right,Definitely should not have right,substantive,substantive,188,349,Q13a Government collect information: about anyone in country,Q13a Government collect information: about anyone in country
+v41,8,Can't choose,Can't choose,cant_choose,cant_choose,74,15,Q13a Government collect information: about anyone in country,Q13a Government collect information: about anyone in country
+v41,9,No answer,No answer,no_answer,no_answer,27,13,Q13a Government collect information: about anyone in country,Q13a Government collect information: about anyone in country
+v42,0,NAP (HU: Question differs from ISSP standard),NAP (HU: Question differs from ISSP standard),not_applicable,not_applicable,0,0,Q13b Government collect information: about anyone abroad,Q13b Government collect information: about anyone abroad
+v42,1,Definitely should have right,Definitely should have right,substantive,substantive,288,224,Q13b Government collect information: about anyone abroad,Q13b Government collect information: about anyone abroad
+v42,2,Probably should have right,Probably should have right,substantive,substantive,506,372,Q13b Government collect information: about anyone abroad,Q13b Government collect information: about anyone abroad
+v42,3,Probably should not have right,Probably should not have right,substantive,substantive,412,449,Q13b Government collect information: about anyone abroad,Q13b Government collect information: about anyone abroad
+v42,4,Definitely should not have right,Definitely should not have right,substantive,substantive,211,304,Q13b Government collect information: about anyone abroad,Q13b Government collect information: about anyone abroad
+v42,8,Can't choose,Can't choose,cant_choose,cant_choose,94,28,Q13b Government collect information: about anyone abroad,Q13b Government collect information: about anyone abroad
+v42,9,No answer,No answer,no_answer,no_answer,52,13,Q13b Government collect information: about anyone abroad,Q13b Government collect information: about anyone abroad
+v43,1,Definitely should have right,Definitely should have right,substantive,substantive,427,205,Q14a Terror suspect: Government should have the right to detain people,Q14a Terror suspect: Government should have the right to detain people
+v43,2,Probably should have right,Probably should have right,substantive,substantive,441,290,Q14a Terror suspect: Government should have the right to detain people,Q14a Terror suspect: Government should have the right to detain people
+v43,3,Probably should not have right,Probably should not have right,substantive,substantive,365,391,Q14a Terror suspect: Government should have the right to detain people,Q14a Terror suspect: Government should have the right to detain people
+v43,4,Definitely should not have right,Definitely should not have right,substantive,substantive,246,468,Q14a Terror suspect: Government should have the right to detain people,Q14a Terror suspect: Government should have the right to detain people
+v43,8,Can't choose,Can't choose,cant_choose,cant_choose,57,23,Q14a Terror suspect: Government should have the right to detain people,Q14a Terror suspect: Government should have the right to detain people
+v43,9,No answer,No answer,no_answer,no_answer,27,13,Q14a Terror suspect: Government should have the right to detain people,Q14a Terror suspect: Government should have the right to detain people
+v44,1,Definitely should have right,Definitely should have right,substantive,substantive,556,309,Q14b Terror suspect: Government should have the right to tap telephone,Q14b Terror suspect: Government should have the right to tap telephone
+v44,2,Probably should have right,Probably should have right,substantive,substantive,658,389,Q14b Terror suspect: Government should have the right to tap telephone,Q14b Terror suspect: Government should have the right to tap telephone
+v44,3,Probably should not have right,Probably should not have right,substantive,substantive,164,285,Q14b Terror suspect: Government should have the right to tap telephone,Q14b Terror suspect: Government should have the right to tap telephone
+v44,4,Definitely should not have right,Definitely should not have right,substantive,substantive,80,377,Q14b Terror suspect: Government should have the right to tap telephone,Q14b Terror suspect: Government should have the right to tap telephone
+v44,8,Can't choose,Can't choose,cant_choose,cant_choose,58,17,Q14b Terror suspect: Government should have the right to tap telephone,Q14b Terror suspect: Government should have the right to tap telephone
+v44,9,No answer,No answer,no_answer,no_answer,47,13,Q14b Terror suspect: Government should have the right to tap telephone,Q14b Terror suspect: Government should have the right to tap telephone
+v45,1,Definitely should have right,Definitely should have right,substantive,substantive,508,196,Q14c Terror suspect: Government should have the right to stop/ search people randomly,Q14c Terror suspect: Government should have the right to stop/ search people randomly
+v45,2,Probably should have right,Probably should have right,substantive,substantive,619,258,Q14c Terror suspect: Government should have the right to stop/ search people randomly,Q14c Terror suspect: Government should have the right to stop/ search people randomly
+v45,3,Probably should not have right,Probably should not have right,substantive,substantive,230,370,Q14c Terror suspect: Government should have the right to stop/ search people randomly,Q14c Terror suspect: Government should have the right to stop/ search people randomly
+v45,4,Definitely should not have right,Definitely should not have right,substantive,substantive,111,538,Q14c Terror suspect: Government should have the right to stop/ search people randomly,Q14c Terror suspect: Government should have the right to stop/ search people randomly
+v45,8,Can't choose,Can't choose,cant_choose,cant_choose,54,15,Q14c Terror suspect: Government should have the right to stop/ search people randomly,Q14c Terror suspect: Government should have the right to stop/ search people randomly
+v45,9,No answer,No answer,no_answer,no_answer,41,13,Q14c Terror suspect: Government should have the right to stop/ search people randomly,Q14c Terror suspect: Government should have the right to stop/ search people randomly
+v46,0,NAP (NZ: Answer categories differ from ISSP standard),NAP (NZ: Answer categories differ from ISSP standard),not_applicable,not_applicable,0,0,Q15 How much interested in politics,Q15 How much interested in politics
+v46,1,Very interested,Very interested,substantive,substantive,255,249,Q15 How much interested in politics,Q15 How much interested in politics
+v46,2,Fairly interested,Fairly interested,substantive,substantive,474,313,Q15 How much interested in politics,Q15 How much interested in politics
+v46,3,Somewhat interested,Somewhat interested,substantive,substantive,387,397,Q15 How much interested in politics,Q15 How much interested in politics
+v46,4,Not very interested,Not very interested,substantive,substantive,276,257,Q15 How much interested in politics,Q15 How much interested in politics
+v46,5,Not at all interested,Not at all interested,substantive,substantive,126,161,Q15 How much interested in politics,Q15 How much interested in politics
+v46,8,Can't choose,Can't choose,cant_choose,cant_choose,18,1,Q15 How much interested in politics,Q15 How much interested in politics
+v46,9,No answer,No answer,no_answer,no_answer,27,12,Q15 How much interested in politics,Q15 How much interested in politics
+v47,1,Strongly agree,Strongly agree,substantive,substantive,261,250,Q16a People like me have no say about what government does,Q16a People like me have no say about what government does
+v47,2,Agree,Agree,substantive,substantive,556,413,Q16a People like me have no say about what government does,Q16a People like me have no say about what government does
+v47,3,Neither agree nor disagree,Neither agree nor disagree,substantive,substantive,330,265,Q16a People like me have no say about what government does,Q16a People like me have no say about what government does
+v47,4,Disagree,Disagree,substantive,substantive,313,355,Q16a People like me have no say about what government does,Q16a People like me have no say about what government does
+v47,5,Strongly disagree,Strongly disagree,substantive,substantive,35,86,Q16a People like me have no say about what government does,Q16a People like me have no say about what government does
+v47,8,Can't choose,Can't choose,cant_choose,cant_choose,32,7,Q16a People like me have no say about what government does,Q16a People like me have no say about what government does
+v47,9,No answer,No answer,no_answer,no_answer,36,14,Q16a People like me have no say about what government does,Q16a People like me have no say about what government does
+v48,1,Strongly agree,Strongly agree,substantive,substantive,142,182,Q16b Good understanding of political issues,Q16b Good understanding of political issues
+v48,2,Agree,Agree,substantive,substantive,790,667,Q16b Good understanding of political issues,Q16b Good understanding of political issues
+v48,3,Neither agree nor disagree,Neither agree nor disagree,substantive,substantive,361,310,Q16b Good understanding of political issues,Q16b Good understanding of political issues
+v48,4,Disagree,Disagree,substantive,substantive,157,176,Q16b Good understanding of political issues,Q16b Good understanding of political issues
+v48,5,Strongly disagree,Strongly disagree,substantive,substantive,29,34,Q16b Good understanding of political issues,Q16b Good understanding of political issues
+v48,8,Can't choose,Can't choose,cant_choose,cant_choose,44,7,Q16b Good understanding of political issues,Q16b Good understanding of political issues
+v48,9,No answer,No answer,no_answer,no_answer,40,14,Q16b Good understanding of political issues,Q16b Good understanding of political issues
+v49,1,Strongly agree,Strongly agree,substantive,substantive,64,36,Q16c MPs try to keep promises,Q16c MPs try to keep promises
+v49,2,Agree,Agree,substantive,substantive,354,247,Q16c MPs try to keep promises,Q16c MPs try to keep promises
+v49,3,Neither agree nor disagree,Neither agree nor disagree,substantive,substantive,450,303,Q16c MPs try to keep promises,Q16c MPs try to keep promises
+v49,4,Disagree,Disagree,substantive,substantive,463,540,Q16c MPs try to keep promises,Q16c MPs try to keep promises
+v49,5,Strongly disagree,Strongly disagree,substantive,substantive,153,240,Q16c MPs try to keep promises,Q16c MPs try to keep promises
+v49,8,Can't choose,Can't choose,cant_choose,cant_choose,41,12,Q16c MPs try to keep promises,Q16c MPs try to keep promises
+v49,9,No answer,No answer,no_answer,no_answer,38,12,Q16c MPs try to keep promises,Q16c MPs try to keep promises
+v50,1,Strongly agree,Strongly agree,substantive,substantive,40,22,Q16d Most civil servants can be trusted,Q16d Most civil servants can be trusted
+v50,2,Agree,Agree,substantive,substantive,438,270,Q16d Most civil servants can be trusted,Q16d Most civil servants can be trusted
+v50,3,Neither agree nor disagree,Neither agree nor disagree,substantive,substantive,550,394,Q16d Most civil servants can be trusted,Q16d Most civil servants can be trusted
+v50,4,Disagree,Disagree,substantive,substantive,328,512,Q16d Most civil servants can be trusted,Q16d Most civil servants can be trusted
+v50,5,Strongly disagree,Strongly disagree,substantive,substantive,109,168,Q16d Most civil servants can be trusted,Q16d Most civil servants can be trusted
+v50,8,Can't choose,Can't choose,cant_choose,cant_choose,57,12,Q16d Most civil servants can be trusted,Q16d Most civil servants can be trusted
+v50,9,No answer,No answer,no_answer,no_answer,41,12,Q16d Most civil servants can be trusted,Q16d Most civil servants can be trusted
+v51,1,Much too high,Much too high,substantive,substantive,79,104,Q17a Taxes for high incomes,Q17a Taxes for high incomes
+v51,2,Too high,Too high,substantive,substantive,235,210,Q17a Taxes for high incomes,Q17a Taxes for high incomes
+v51,3,About right,About right,substantive,substantive,595,326,Q17a Taxes for high incomes,Q17a Taxes for high incomes
+v51,4,Too low,Too low,substantive,substantive,432,482,Q17a Taxes for high incomes,Q17a Taxes for high incomes
+v51,5,Much too low,Much too low,substantive,substantive,97,212,Q17a Taxes for high incomes,Q17a Taxes for high incomes
+v51,8,Can't choose,Can't choose,cant_choose,cant_choose,95,40,Q17a Taxes for high incomes,Q17a Taxes for high incomes
+v51,9,No answer,No answer,no_answer,no_answer,30,16,Q17a Taxes for high incomes,Q17a Taxes for high incomes
+v52,1,Much too high,Much too high,substantive,substantive,83,150,Q17b Taxes for middle incomes,Q17b Taxes for middle incomes
+v52,2,Too high,Too high,substantive,substantive,383,580,Q17b Taxes for middle incomes,Q17b Taxes for middle incomes
+v52,3,About right,About right,substantive,substantive,874,557,Q17b Taxes for middle incomes,Q17b Taxes for middle incomes
+v52,4,Too low,Too low,substantive,substantive,97,60,Q17b Taxes for middle incomes,Q17b Taxes for middle incomes
+v52,5,Much too low,Much too low,substantive,substantive,5,6,Q17b Taxes for middle incomes,Q17b Taxes for middle incomes
+v52,8,Can't choose,Can't choose,cant_choose,cant_choose,94,22,Q17b Taxes for middle incomes,Q17b Taxes for middle incomes
+v52,9,No answer,No answer,no_answer,no_answer,27,15,Q17b Taxes for middle incomes,Q17b Taxes for middle incomes
+v53,1,Much too high,Much too high,substantive,substantive,237,313,Q17c Taxes for low incomes,Q17c Taxes for low incomes
+v53,2,Too high,Too high,substantive,substantive,585,501,Q17c Taxes for low incomes,Q17c Taxes for low incomes
+v53,3,About right,About right,substantive,substantive,583,424,Q17c Taxes for low incomes,Q17c Taxes for low incomes
+v53,4,Too low,Too low,substantive,substantive,34,81,Q17c Taxes for low incomes,Q17c Taxes for low incomes
+v53,5,Much too low,Much too low,substantive,substantive,4,30,Q17c Taxes for low incomes,Q17c Taxes for low incomes
+v53,8,Can't choose,Can't choose,cant_choose,cant_choose,90,27,Q17c Taxes for low incomes,Q17c Taxes for low incomes
+v53,9,No answer,No answer,no_answer,no_answer,30,14,Q17c Taxes for low incomes,Q17c Taxes for low incomes
+v54,1,Almost always,Almost always,substantive,substantive,474,733,Q18a Tax authorities: make people pay taxes,Q18a Tax authorities: make people pay taxes
+v54,2,Often,Often,substantive,substantive,592,299,Q18a Tax authorities: make people pay taxes,Q18a Tax authorities: make people pay taxes
+v54,3,Sometimes,Sometimes,substantive,substantive,385,261,Q18a Tax authorities: make people pay taxes,Q18a Tax authorities: make people pay taxes
+v54,4,Almost never,Almost never,substantive,substantive,28,56,Q18a Tax authorities: make people pay taxes,Q18a Tax authorities: make people pay taxes
+v54,8,Can't choose,Can't choose,cant_choose,cant_choose,57,27,Q18a Tax authorities: make people pay taxes,Q18a Tax authorities: make people pay taxes
+v54,9,No answer,No answer,no_answer,no_answer,27,14,Q18a Tax authorities: make people pay taxes,Q18a Tax authorities: make people pay taxes
+v55,1,Almost always,Almost always,substantive,substantive,308,385,Q18b Tax authorities: treat everyone in accordance with law,Q18b Tax authorities: treat everyone in accordance with law
+v55,2,Often,Often,substantive,substantive,405,268,Q18b Tax authorities: treat everyone in accordance with law,Q18b Tax authorities: treat everyone in accordance with law
+v55,3,Sometimes,Sometimes,substantive,substantive,526,464,Q18b Tax authorities: treat everyone in accordance with law,Q18b Tax authorities: treat everyone in accordance with law
+v55,4,Almost never,Almost never,substantive,substantive,186,212,Q18b Tax authorities: treat everyone in accordance with law,Q18b Tax authorities: treat everyone in accordance with law
+v55,8,Can't choose,Can't choose,cant_choose,cant_choose,104,47,Q18b Tax authorities: treat everyone in accordance with law,Q18b Tax authorities: treat everyone in accordance with law
+v55,9,No answer,No answer,no_answer,no_answer,34,14,Q18b Tax authorities: treat everyone in accordance with law,Q18b Tax authorities: treat everyone in accordance with law
+v56,1,Almost always,Almost always,substantive,substantive,210,290,Q19a Major private companies: comply with laws,Q19a Major private companies: comply with laws
+v56,2,Often,Often,substantive,substantive,494,392,Q19a Major private companies: comply with laws,Q19a Major private companies: comply with laws
+v56,3,Sometimes,Sometimes,substantive,substantive,659,513,Q19a Major private companies: comply with laws,Q19a Major private companies: comply with laws
+v56,4,Almost never,Almost never,substantive,substantive,105,149,Q19a Major private companies: comply with laws,Q19a Major private companies: comply with laws
+v56,8,Can't choose,Can't choose,cant_choose,cant_choose,65,32,Q19a Major private companies: comply with laws,Q19a Major private companies: comply with laws
+v56,9,No answer,No answer,no_answer,no_answer,30,14,Q19a Major private companies: comply with laws,Q19a Major private companies: comply with laws
+v57,1,Almost always,Almost always,substantive,substantive,226,372,Q19b Major private companies: try to avoid paying taxes,Q19b Major private companies: try to avoid paying taxes
+v57,2,Often,Often,substantive,substantive,527,339,Q19b Major private companies: try to avoid paying taxes,Q19b Major private companies: try to avoid paying taxes
+v57,3,Sometimes,Sometimes,substantive,substantive,622,466,Q19b Major private companies: try to avoid paying taxes,Q19b Major private companies: try to avoid paying taxes
+v57,4,Almost never,Almost never,substantive,substantive,84,153,Q19b Major private companies: try to avoid paying taxes,Q19b Major private companies: try to avoid paying taxes
+v57,8,Can't choose,Can't choose,cant_choose,cant_choose,73,45,Q19b Major private companies: try to avoid paying taxes,Q19b Major private companies: try to avoid paying taxes
+v57,9,No answer,No answer,no_answer,no_answer,31,15,Q19b Major private companies: try to avoid paying taxes,Q19b Major private companies: try to avoid paying taxes
+v58,1,Almost none,Almost none,substantive,substantive,89,24,Q20 How many politicians involved in corruption,Q20 How many politicians involved in corruption
+v58,2,A few,A few,substantive,substantive,500,270,Q20 How many politicians involved in corruption,Q20 How many politicians involved in corruption
+v58,3,Some,Some,substantive,substantive,494,482,Q20 How many politicians involved in corruption,Q20 How many politicians involved in corruption
+v58,4,Quite a lot,Quite a lot,substantive,substantive,300,418,Q20 How many politicians involved in corruption,Q20 How many politicians involved in corruption
+v58,5,Almost all,Almost all,substantive,substantive,73,156,Q20 How many politicians involved in corruption,Q20 How many politicians involved in corruption
+v58,8,Can't choose,Can't choose,cant_choose,cant_choose,87,25,Q20 How many politicians involved in corruption,Q20 How many politicians involved in corruption
+v58,9,No answer,No answer,no_answer,no_answer,20,15,Q20 How many politicians involved in corruption,Q20 How many politicians involved in corruption
+v59,1,Almost none,Almost none,substantive,substantive,76,29,Q21 How many public officials involved in corruption,Q21 How many public officials involved in corruption
+v59,2,A few,A few,substantive,substantive,481,318,Q21 How many public officials involved in corruption,Q21 How many public officials involved in corruption
+v59,3,Some,Some,substantive,substantive,584,529,Q21 How many public officials involved in corruption,Q21 How many public officials involved in corruption
+v59,4,Quite a lot,Quite a lot,substantive,substantive,254,336,Q21 How many public officials involved in corruption,Q21 How many public officials involved in corruption
+v59,5,Almost all,Almost all,substantive,substantive,48,128,Q21 How many public officials involved in corruption,Q21 How many public officials involved in corruption
+v59,8,Can't choose,Can't choose,cant_choose,cant_choose,100,36,Q21 How many public officials involved in corruption,Q21 How many public officials involved in corruption
+v59,9,No answer,No answer,no_answer,no_answer,20,14,Q21 How many public officials involved in corruption,Q21 How many public officials involved in corruption
+v60,1,Never,Never,substantive,substantive,1343,1174,Q22 Last 5 years: How often public officials wanted a bribe,Q22 Last 5 years: How often public officials wanted a bribe
+v60,2,Seldom,Seldom,substantive,substantive,75,105,Q22 Last 5 years: How often public officials wanted a bribe,Q22 Last 5 years: How often public officials wanted a bribe
+v60,3,Occasionally,Occasionally,substantive,substantive,31,65,Q22 Last 5 years: How often public officials wanted a bribe,Q22 Last 5 years: How often public officials wanted a bribe
+v60,4,Quite often,Quite often,substantive,substantive,7,17,Q22 Last 5 years: How often public officials wanted a bribe,Q22 Last 5 years: How often public officials wanted a bribe
+v60,5,Very often,Very often,substantive,substantive,3,12,Q22 Last 5 years: How often public officials wanted a bribe,Q22 Last 5 years: How often public officials wanted a bribe
+v60,8,Can't choose,Can't choose,cant_choose,cant_choose,89,4,Q22 Last 5 years: How often public officials wanted a bribe,Q22 Last 5 years: How often public officials wanted a bribe
+v60,9,No answer,No answer,no_answer,no_answer,15,13,Q22 Last 5 years: How often public officials wanted a bribe,Q22 Last 5 years: How often public officials wanted a bribe
+v61,0,"NAV (BE,CL,DE,ES,HU,IL,NO,SI,SK,TW,US,ZA)","NAV (BE,CL,DE,ES,HU,IL,NO,SI,SK,TW,US,ZA)",not_applicable,not_applicable,0,1390,Q23a Government successful: providing health care for sick,Q23a Government successful: providing health care for sick
+v61,1,Very successful,Very successful,substantive,substantive,112,0,Q23a Government successful: providing health care for sick,Q23a Government successful: providing health care for sick
+v61,2,Quite successful,Quite successful,substantive,substantive,792,0,Q23a Government successful: providing health care for sick,Q23a Government successful: providing health care for sick
+v61,3,Neither successful nor unsuccessful,Neither successful nor unsuccessful,substantive,substantive,322,0,Q23a Government successful: providing health care for sick,Q23a Government successful: providing health care for sick
+v61,4,Quite unsuccessful,Quite unsuccessful,substantive,substantive,233,0,Q23a Government successful: providing health care for sick,Q23a Government successful: providing health care for sick
+v61,5,Very unsuccessful,Very unsuccessful,substantive,substantive,63,0,Q23a Government successful: providing health care for sick,Q23a Government successful: providing health care for sick
+v61,8,Can't choose,Can't choose,cant_choose,cant_choose,20,0,Q23a Government successful: providing health care for sick,Q23a Government successful: providing health care for sick
+v61,9,No answer,No answer,no_answer,no_answer,21,0,Q23a Government successful: providing health care for sick,Q23a Government successful: providing health care for sick
+v62,0,"NAV (BE,CL,DE,ES,HU,IL,NO,SI,SK,US,ZA)","NAV (BE,CL,DE,ES,HU,IL,NO,SI,SK,US,ZA)",not_applicable,not_applicable,0,1390,Q23b Government successful: providing living standard for old,Q23b Government successful: providing living standard for old
+v62,1,Very successful,Very successful,substantive,substantive,44,0,Q23b Government successful: providing living standard for old,Q23b Government successful: providing living standard for old
+v62,2,Quite successful,Quite successful,substantive,substantive,564,0,Q23b Government successful: providing living standard for old,Q23b Government successful: providing living standard for old
+v62,3,Neither successful nor unsuccessful,Neither successful nor unsuccessful,substantive,substantive,447,0,Q23b Government successful: providing living standard for old,Q23b Government successful: providing living standard for old
+v62,4,Quite unsuccessful,Quite unsuccessful,substantive,substantive,353,0,Q23b Government successful: providing living standard for old,Q23b Government successful: providing living standard for old
+v62,5,Very unsuccessful,Very unsuccessful,substantive,substantive,103,0,Q23b Government successful: providing living standard for old,Q23b Government successful: providing living standard for old
+v62,8,Can't choose,Can't choose,cant_choose,cant_choose,24,0,Q23b Government successful: providing living standard for old,Q23b Government successful: providing living standard for old
+v62,9,No answer,No answer,no_answer,no_answer,28,0,Q23b Government successful: providing living standard for old,Q23b Government successful: providing living standard for old
+v63,0,"NAV (BE,CL,DE,ES,HU,IL,NO,SI,SK,US,ZA)","NAV (BE,CL,DE,ES,HU,IL,NO,SI,SK,US,ZA)",not_applicable,not_applicable,0,1390,Q23c Government successful: dealing with threats to security,Q23c Government successful: dealing with threats to security
+v63,1,Very successful,Very successful,substantive,substantive,274,0,Q23c Government successful: dealing with threats to security,Q23c Government successful: dealing with threats to security
+v63,2,Quite successful,Quite successful,substantive,substantive,864,0,Q23c Government successful: dealing with threats to security,Q23c Government successful: dealing with threats to security
+v63,3,Neither successful nor unsuccessful,Neither successful nor unsuccessful,substantive,substantive,213,0,Q23c Government successful: dealing with threats to security,Q23c Government successful: dealing with threats to security
+v63,4,Quite unsuccessful,Quite unsuccessful,substantive,substantive,100,0,Q23c Government successful: dealing with threats to security,Q23c Government successful: dealing with threats to security
+v63,5,Very unsuccessful,Very unsuccessful,substantive,substantive,41,0,Q23c Government successful: dealing with threats to security,Q23c Government successful: dealing with threats to security
+v63,8,Can't choose,Can't choose,cant_choose,cant_choose,43,0,Q23c Government successful: dealing with threats to security,Q23c Government successful: dealing with threats to security
+v63,9,No answer,No answer,no_answer,no_answer,28,0,Q23c Government successful: dealing with threats to security,Q23c Government successful: dealing with threats to security

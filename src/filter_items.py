@@ -95,6 +95,13 @@ BATTERY_MOVES = {  # fix 4: repeats of another source's item join that item's ba
     ("evs_wvs", "H011"): "issp2016_Q13",
 }
 BATTERY_MERGES = {"evs_wvs_Q12": "evs_wvs_Q27"}  # fix 5: one stem and scale in the US WVS
+# Model stems rewritten by hand. issp2018 v4: with v3 in the pilot pool, "And what about ..."
+# referred back to a question the model never sees (decisions.md, 8 Dec, "issp2018 v4 stem
+# made standalone"; a wording deviation).
+STEM_OVERRIDES = {
+    ("issp2018", "v4"): "Do you think it is wrong or not wrong if two adults of the same sex "
+                        "have sexual relations? Is it …",
+}
 
 # Nominal lists of three or more options: no order to keep, so every ordering is allowed
 # (handbook Step 2.1). Two-option items count as ordered: both rules give the same two orders.
@@ -345,6 +352,8 @@ def items_v1(df: pd.DataFrame) -> pd.DataFrame:
     renum = opts.map(lambda x: x[1])
     g["model_stem"] = [renumber_stem(s) if r else s for s, r in zip(g["model_stem"], renum)]
     g["model_item"] = g["model_item"].map(model_item)
+    keys = _key(g)
+    g["model_stem"] = [STEM_OVERRIDES.get(k, s) for k, s in zip(keys, g["model_stem"])]
     order = {m: i for i, m in enumerate(MODULES)}
     g["_m"] = g["module"].map(order)
     g = g.sort_values(["_m"], kind="stable").drop(columns="_m")
