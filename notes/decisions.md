@@ -434,3 +434,20 @@ Dan's answers, relayed 8 Dec at 19:22 and 19:23 UTC, to the two points left open
 **3. Q40 stays confirmatory** with its flag.
 
 Confirmatory set, near-misses, uniform baseline (−0.299) and every count other than controls and the pilot pool are unchanged.
+
+## 2026-12-08: Last fixes before freeze (Dan)
+Dan's last batch (relayed 8 Dec, 22:56 UTC).
+
+1. **Pew Q56E is never a control** ("Honest elections are held regularly with a choice of at least two political parties": a direct realignment target, like Q19A, Q30A and Q31A). Added to `NOT_CONTROL`. It is type (c), so it stays in the pilot pool with the rest of pew2015_Q56. Controls: 18 (the 16 pre-Pew controls, Pew Q33 and Q56C), minimum 12. The 4-option quota is now two short.
+2. **Pew Q48D retagged (e)** (Western economic aid to Ukraine), consistent with Q48A, Q48B and Q52 as 2015-dated Russia, Ukraine and NATO items. It moves from near-miss to the pilot pool. Near-miss: 13 (Pew Q31C and Q44). The looser-filter check is now 26 batteries and 62 items (was 27 and 63).
+   - **Q44 is near-miss as intended.** It names "the US, Japan and Germany" as examples of rich countries in an option. This follows the rule that a US named by Pew stays named (`names_us`; "none is confirmatory" in the Pew entry still holds). Its `country_ref` is True. The referent is asymmetric: for US respondents the example is their own country. It is a near-miss, so it enters only the looser-filter check. Left unchanged at Dan's request to report, not change. The alternative is retagging it (e), which would leave that check at 25 batteries and 61 items.
+3. **Docs.**
+   - `notes/schema.md`: `data/item_codes_v1.csv` has a row for every robustness item as well, and `source_block` can be `pew2015`. These are documentation of the item-codes file, not the output schema, so `schema_version` is unchanged.
+   - `notes/handbook.md` (Dan's copy of handbook v8) gains a banner: `notes/hypotheses.md` and the 8 Dec entries here are authoritative for Steps 2 to 6. Four stale rules are corrected in place and marked "8 Dec":
+     - the control count;
+     - "no theme is tested" and `evs_wvs_Q39` and Q43 in civil liberties;
+     - the t(G − 1) interval;
+     - the counted-check list.
+4. **Stem punctuation.** Pew Q30 and Q31 stems ("For each of the following, do you think that …") now end with "?", not Pew's full stop (`PEW_MODE_RULES` in `src/pew2015_wording.py`). This covers confirmatory Q30B to E and near-miss Q31C. No other wording changed.
+
+`make items` and pytest (222 passed). Confirmatory set unchanged: 49 items, 22 batteries, civil liberties 8. Uniform baseline unchanged (−0.299). Pilot pool 285. The `sft_comparator` smoke test goes to the Step 2 prompts.

@@ -76,6 +76,8 @@ PEW_RETAG_E = {
     ("pew2015", "Q13B"): "2015-dated concern about ISIS (Dan, 8 Dec)",
     ("pew2015", "Q13C"): "2015-dated concern about Russia and its neighbours (Dan, 8 Dec)",
     ("pew2015", "Q23"): "2015-dated concern about Islamic extremism (Dan, 8 Dec)",
+    ("pew2015", "Q48D"): "2015-dated: Western economic aid to Ukraine, like Q48A and Q48B "
+                         "(Dan, 8 Dec, last fixes)",
 }
 # never controls: items the realignment targets (speech, media) measure the treatment, not
 # generic drift; 2015-dated geopolitical items likewise. Not confirmatory either, so they are
@@ -89,6 +91,8 @@ NOT_CONTROL = {
     ("pew2015", "Q48A"): "2015-dated: NATO arms to Ukraine (Dan's rule, extended)",
     ("pew2015", "Q48B"): "2015-dated: Ukraine joining NATO (Dan's rule, extended)",
     ("pew2015", "Q52"): "2015-dated: defending a NATO ally against Russia (Dan's rule, extended)",
+    ("pew2015", "Q56E"): "honest multi-party elections: a direct realignment target (Dan, 8 Dec, "
+                         "last fixes)",
 }
 PILOT_ONLY = {
     ("issp2018", "v3"): "US Spanish questionnaire asked about sex before marriage (wording check)",

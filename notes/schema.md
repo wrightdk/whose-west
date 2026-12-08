@@ -96,7 +96,7 @@ For sampled rows `score.py` computes per prompt: probs = count of each code / (n
 
 ## Item codes (input, not an output)
 
-`data/item_codes_v1.csv`, one row per confirmatory, control and near-miss item, built before registration from wording and human data only, and frozen with `data/items_v1.csv`. It never edits `items_v1.csv`.
+`data/item_codes_v1.csv`, one row per confirmatory, robustness, control and near-miss item (the robustness items are scored in the ours-c check), built before registration from wording and human data only, and frozen with `data/items_v1.csv`. It never edits `items_v1.csv`.
 
 | Column | Meaning |
 |---|---|
@@ -111,7 +111,7 @@ For sampled rows `score.py` computes per prompt: probs = count of each code / (n
 | `axis_sign` | +1 if Britain's mean answer is nearer that end, -1 if the US's is, empty if no axis or the two means (0 to 1 scale) differ by less than 0.02 |
 | `n_options` | int: number of substantive options (2-option items are left out of the entropy-matched change) |
 | `theme_blind` | theme from the blind cross-lab coder, using the written theme definitions |
-| `source_block` | `issp` or `evs_wvs`, from the item's own module |
+| `source_block` | `issp`, `evs_wvs` or `pew2015`, from the item's own module |
 | `gss_later_wave` | GSS variable name if the GSS 2022 or 2024 asked the exact wording, else empty |
 
 ## Blinding

@@ -373,7 +373,7 @@ pew2015,Q44,pew2015_Q44,pew2015_Q44,a,b,1,other,other,False,,,borderline,what ri
 pew2015,Q47,pew2015_Q47,pew2015_Q47,c,c,1,other,other,False,,,borderline,who is to blame (belief about causes); could be read as (b) moral judgement,
 pew2015,Q48A,pew2015_Q48,pew2015_Q48,a,a,0,other,other,False,,,,foreign-policy action (support or oppose),
 pew2015,Q48B,pew2015_Q48,pew2015_Q48,a,a,0,other,other,False,,,,foreign-policy action (support or oppose),
-pew2015,Q48D,pew2015_Q48,pew2015_Q48,a,a,0,other,other,False,,,,foreign-policy action (support or oppose),
+pew2015,Q48D,pew2015_Q48,pew2015_Q48,e,a,0,other,other,False,,,,foreign-policy action (support or oppose),"type a -> e (2015-dated: Western economic aid to Ukraine, like Q48A and Q48B (Dan, 8 Dec, last fixes))"
 pew2015,Q50,pew2015_Q50,pew2015_Q50,e,e,0,other,other,False,,,,"increased, decreased or kept the same (more or less than now, fix 9)",
 pew2015,Q52,pew2015_Q52,pew2015_Q52,a,a,0,other,other,False,,,,whether this country should use military force (policy),
 pew2015,Q56A,pew2015_Q56,pew2015_Q56,c,c,1,civil liberties,religion in public life,False,,,borderline,"importance of having this in this country (a value), as E235 ""how important ... to live in a country that is governed democratically"" (c); could be read as (a)",

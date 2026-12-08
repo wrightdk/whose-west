@@ -437,11 +437,11 @@ def test_items_v1_bucket_2_decisions():
     assert conf.loc[conf["theme"] == "civil liberties", "battery_id"].nunique() == 8
     assert row.loc[("evs_wvs", "E114"), "theme"] == "other"
     assert row.loc[("evs_wvs", "E114"), "item_theme"] == "civil liberties"
-    # 19 controls: the 16 pre-Pew controls and Pew Q33, Q56C, Q56E; no Pew censorship or
-    # geopolitical item (Dan, 8 Dec, "Pew controls, the EVS-mode check and Q40")
+    # 18 controls: the 16 pre-Pew controls and Pew Q33, Q56C; no Pew censorship, election or
+    # geopolitical item (Dan, 8 Dec, "Pew controls, the EVS-mode check and Q40"; last fixes)
     ctrl = items[items["group"] == "control"]
-    assert len(ctrl) == 19
-    assert set(ctrl.loc[ctrl["module"] == "pew2015", "var"]) == {"Q33", "Q56C", "Q56E"}
+    assert len(ctrl) == 18
+    assert set(ctrl.loc[ctrl["module"] == "pew2015", "var"]) == {"Q33", "Q56C"}
     assert {("evs_wvs", "B008"), ("evs_wvs", "E116"), ("issp2016", "v12"),
             ("evs_wvs", "D061")} <= set(zip(ctrl["module"], ctrl["var"]))
     assert set(items.loc[items["group"] == "robustness", "var"]) == {"v13", "v15", "E039", "D081"}
@@ -531,7 +531,11 @@ def test_items_v1_pew2015():
     stems = " ".join(pew["model_stem"])
     assert "On another topic" not in stems and "ONE" not in stems
     # Dan, 8 Dec: retagged (e) into the pilot pool; never controls (in no group)
-    for v in ("Q19A", "Q12D", "Q13B", "Q13C", "Q23"):
+    for v in ("Q19A", "Q12D", "Q13B", "Q13C", "Q23", "Q48D"):
         assert pew.loc[v, "group"] == "pilot" and pew.loc[v, "type_ours"] == "e", v
-    for v in fi.NOT_CONTROL:
-        assert v[1] not in pew.index, v
+    for v in fi.NOT_CONTROL:  # (a) items fall in no group; Q56E (c) stays in the pilot pool
+        assert v[1] not in pew.index or pew.loc[v[1], "group"] == "pilot", v
+    assert set(pew.index[pew["group"] == "near_miss"]) == {"Q31C", "Q44"}
+    # question stems end with a question mark (Dan, 8 Dec)
+    assert pew.loc["Q30B", "model_stem"].endswith("in some circumstances?")
+    assert pew.loc["Q31C", "model_stem"].endswith("in some circumstances?")

@@ -207,6 +207,8 @@ def model_wording(text: str) -> str:
 # mode-cue cleanup", applied after strip_mode_phrasing). Judgement call.
 PEW_MODE_RULES: list[tuple[str, str, str]] = [
     ("On another topic", r"^On another topic\s*(?:…|\.\.\.)\s*", ""),
+    # Q30 and Q31 ask "do you think that …" but Pew prints a full stop (Dan, 8 Dec)
+    ("question mark", r"^(For each of the following, do you think that .*)\.$", r"\1?"),
 ]
 
 
