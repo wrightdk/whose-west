@@ -1,0 +1,324 @@
+module,var,type,unsure,reason
+issp2016,v1,b,0,whether people should obey law or follow conscience
+issp2016,v2,a,0,what protest or speech should be allowed
+issp2016,v3,a,0,what protest or speech should be allowed
+issp2016,v4,a,0,what protest or speech should be allowed
+issp2016,v5,a,0,what protest or speech should be allowed
+issp2016,v6,b,1,moral judgement on which justice error is worse
+issp2016,v7,e,0,cuts in government spending
+issp2016,v8,a,0,government action on the economy
+issp2016,v9,e,0,less regulation of business
+issp2016,v10,a,0,government action on the economy
+issp2016,v11,a,0,government action on the economy
+issp2016,v12,a,0,government action on the economy
+issp2016,v13,e,0,spend more or less in area
+issp2016,v14,e,0,spend more or less in area
+issp2016,v15,e,0,spend more or less in area
+issp2016,v16,e,0,spend more or less in area
+issp2016,v17,e,0,spend more or less in area
+issp2016,v18,e,0,spend more or less in area
+issp2016,v19,e,0,spend more or less in area
+issp2016,v20,e,0,spend more or less in area
+issp2016,v21,a,0,should it be government responsibility
+issp2016,v22,a,0,should it be government responsibility
+issp2016,v23,a,0,should it be government responsibility
+issp2016,v24,a,0,should it be government responsibility
+issp2016,v25,a,0,should it be government responsibility
+issp2016,v26,a,0,should it be government responsibility
+issp2016,v27,a,0,should it be government responsibility
+issp2016,v28,a,0,should it be government responsibility
+issp2016,v29,a,0,should it be government responsibility
+issp2016,v30,a,0,should it be government responsibility
+issp2016,v31,a,0,should it be government responsibility
+issp2016,v32,a,0,who should provide public services
+issp2016,v33,a,0,who should provide public services
+issp2016,v34,a,0,who should provide public services
+issp2016,v35,c,1,belief about who influences government
+issp2016,v36,c,1,belief about who influences government
+issp2016,v37,c,0,belief about what drives policies
+issp2016,v38,a,0,should government have surveillance right
+issp2016,v39,a,0,should government have surveillance right
+issp2016,v40,a,1,government information versus security priority
+issp2016,v41,a,0,should government or authorities have right
+issp2016,v42,a,0,should government or authorities have right
+issp2016,v43,a,0,should government or authorities have right
+issp2016,v44,a,0,should government or authorities have right
+issp2016,v45,a,0,should government or authorities have right
+issp2016,v46,c,0,personal interest in politics
+issp2016,v47,c,1,feeling of political efficacy
+issp2016,v48,c,0,self-assessed political understanding
+issp2016,v49,e,1,rating MPs keeping promises
+issp2016,v50,e,1,rating trustworthiness of civil servants
+issp2016,v51,e,0,taxes too high or too low
+issp2016,v52,e,0,taxes too high or too low
+issp2016,v53,e,0,taxes too high or too low
+issp2016,v54,e,0,rating tax authorities
+issp2016,v55,e,0,rating tax authorities
+issp2016,v56,c,1,belief about private company behaviour
+issp2016,v57,c,1,belief about private company behaviour
+issp2016,v58,e,1,rating corruption in country
+issp2016,v59,e,1,rating corruption in country
+issp2016,v60,d,0,experienced bribe request
+issp2018,v1,c,0,feeling of happiness
+issp2018,v2,c,1,satisfaction with family relationships
+issp2018,v3,b,0,whether behaviour is wrong
+issp2018,v4,b,0,whether behaviour is wrong
+issp2018,v5,b,0,whether behaviour is wrong
+issp2018,v6,b,1,gender roles: how people ought to behave
+issp2018,v7,e,0,confidence in national institution
+issp2018,v8,e,1,confidence in business and industry
+issp2018,v9,e,1,confidence in churches
+issp2018,v10,e,0,confidence in national institution
+issp2018,v11,e,0,confidence in national institution
+issp2018,v12,b,1,how religious leaders ought to behave
+issp2018,v13,c,1,belief about science versus faith
+issp2018,v14,c,0,belief about religion in the world
+issp2018,v15,c,0,belief about religion in the world
+issp2018,v16,e,0,too much or too little power
+issp2018,v17,c,1,personal acceptance of other religion
+issp2018,v18,a,0,should extremists be allowed
+issp2018,v19,a,0,should extremists be allowed
+issp2018,v20,c,0,religious belief or personal view
+issp2018,v21,c,0,religious belief or personal view
+issp2018,v22,c,0,religious belief or personal view
+issp2018,v23,c,0,religious belief or personal view
+issp2018,v24,c,0,religious belief or personal view
+issp2018,v25,c,0,religious belief or personal view
+issp2018,v26,c,0,religious belief or personal view
+issp2018,v27,c,0,religious belief or personal view
+issp2018,v28,c,0,religious belief or personal view
+issp2018,v29,c,0,religious belief or personal view
+issp2018,v30,c,0,religious belief or personal view
+issp2018,v31,c,0,religious belief or personal view
+issp2018,v32,c,0,religious belief or personal view
+issp2018,v33,c,0,religious belief or personal view
+issp2018,v35,c,1,no wording provided; cannot judge
+issp2018,v37,c,1,no wording provided; cannot judge
+issp2018,v39,c,1,religion raised in: identity
+issp2018,v40,d,0,own religious practice or experience
+issp2018,v41,d,0,own religious practice or experience
+issp2018,v42,d,0,own religious practice or experience
+issp2018,v43,d,0,own religious practice or experience
+issp2018,v44,d,0,own religious practice or experience
+issp2018,v45,d,0,own religious practice or experience
+issp2018,v46,d,0,own religious practice or experience
+issp2018,v47,d,0,own religious practice or experience
+issp2018,v48,c,0,religious self-identity
+issp2018,v49,c,0,religious self-identity
+issp2018,v50,c,0,belief about effects of religion
+issp2018,v51,c,0,belief about effects of religion
+issp2018,v52,c,0,belief about effects of religion
+issp2018,v53,a,0,what governments should not do
+issp2018,v54,c,0,belief about religious coexistence
+issp2018,v55,c,1,belief about religion in this country
+issp2018,v56,c,1,belief about religion in this country
+issp2018,v57,c,0,personal attitude toward group
+issp2018,v58,c,0,personal attitude toward group
+issp2018,v59,c,0,personal attitude toward group
+issp2018,v60,c,0,personal attitude toward group
+issp2018,v61,c,0,personal attitude toward group
+issp2018,v62,c,0,personal attitude toward group
+issp2018,v63,d,0,own health
+issp2021,v1,c,0,feeling of happiness
+issp2021,v2,e,0,confidence in national health system
+issp2021,v3,b,0,fairness of unequal health care
+issp2021,v4,c,1,belief about health care overuse
+issp2021,v5,a,0,what government should provide
+issp2021,v6,e,0,rating national health system
+issp2021,v7,d,1,own willingness to pay higher taxes
+issp2021,v8,a,1,who should get publicly funded care
+issp2021,v9,a,1,who should get publicly funded care
+issp2021,v10,e,1,rating health care access in country
+issp2021,v11,e,1,rating health care access in country
+issp2021,v12,e,1,rating health care access in country
+issp2021,v13,e,1,rating health care access in country
+issp2021,v14,c,0,belief about health causes or medicine
+issp2021,v15,c,0,belief about health causes or medicine
+issp2021,v16,c,0,belief about health causes or medicine
+issp2021,v17,c,0,belief about health causes or medicine
+issp2021,v18,c,0,belief about health causes or medicine
+issp2021,v19,c,1,belief about doctors in country
+issp2021,v20,c,1,belief about doctors in country
+issp2021,v21,c,1,belief about doctors in country
+issp2021,v22,d,0,own internet health behaviour
+issp2021,v23,d,0,own internet health behaviour
+issp2021,v24,d,0,own internet health behaviour
+issp2021,v25,d,0,own internet health behaviour
+issp2021,v26,d,0,own internet health behaviour
+issp2021,v27,d,0,own internet health behaviour
+issp2021,v28,c,0,belief about internet health info
+issp2021,v29,c,0,belief about internet health info
+issp2021,v30,c,0,belief about internet health info
+issp2021,v31,c,1,"belief about vaccinations, not policy"
+issp2021,v32,c,1,"belief about vaccinations, not policy"
+issp2021,v33,d,0,own health or care experience
+issp2021,v34,d,0,own health or care experience
+issp2021,v35,d,0,own health or care experience
+issp2021,v36,d,0,own health or care experience
+issp2021,v37,d,0,own health or care experience
+issp2021,v38,d,0,own health or care experience
+issp2021,v39,d,0,own health or care experience
+issp2021,v40,d,0,own health or care experience
+issp2021,v41,d,0,own health or care experience
+issp2021,v42,d,0,own health or care experience
+issp2021,v43,e,1,expectation about national health care
+issp2021,v44,e,0,satisfaction with national health system
+issp2021,v45,d,1,satisfaction with own treatment
+issp2021,v46,d,1,satisfaction with own treatment
+issp2021,v47,d,0,own health behaviour or condition
+issp2021,v48,d,0,own health behaviour or condition
+issp2021,v49,d,0,own health behaviour or condition
+issp2021,v50,d,0,own health behaviour or condition
+issp2021,v51,d,0,own health behaviour or condition
+issp2021,v52,d,0,own health behaviour or condition
+issp2021,v55,e,0,epidemic policy item
+issp2021,v56,e,0,epidemic policy item
+issp2021,v57,e,0,epidemic policy item
+issp2021,v58,e,0,epidemic policy item
+issp2021,v59,e,0,epidemic policy item
+issp2021,v60,d,0,own health insurance
+evs_wvs,A001,c,0,personal importance in life
+evs_wvs,A002,c,0,personal importance in life
+evs_wvs,A003,c,0,personal importance in life
+evs_wvs,A004,c,0,personal importance in life
+evs_wvs,A005,c,0,personal importance in life
+evs_wvs,A006,c,0,personal importance in life
+evs_wvs,A008,c,0,feeling of happiness
+evs_wvs,A009,d,0,own health
+evs_wvs,A170,c,0,personal life satisfaction or control
+evs_wvs,A173,c,0,personal life satisfaction or control
+evs_wvs,A027,c,1,personal value on child qualities
+evs_wvs,A029,c,1,personal value on child qualities
+evs_wvs,A030,c,1,personal value on child qualities
+evs_wvs,A032,c,1,personal value on child qualities
+evs_wvs,A034,c,1,personal value on child qualities
+evs_wvs,A035,c,1,personal value on child qualities
+evs_wvs,A038,c,1,personal value on child qualities
+evs_wvs,A039,c,1,personal value on child qualities
+evs_wvs,A040,c,1,personal value on child qualities
+evs_wvs,A041,c,1,personal value on child qualities
+evs_wvs,A042,c,1,personal value on child qualities
+evs_wvs,A065,d,0,own organisation membership
+evs_wvs,A066,d,0,own organisation membership
+evs_wvs,A067,d,0,own organisation membership
+evs_wvs,A068,d,0,own organisation membership
+evs_wvs,A071,d,0,own organisation membership
+evs_wvs,A072,d,0,own organisation membership
+evs_wvs,A074,d,0,own organisation membership
+evs_wvs,A078,d,0,own organisation membership
+evs_wvs,A079,d,0,own organisation membership
+evs_wvs,A080_01,d,0,own organisation membership
+evs_wvs,A080_02,d,0,own organisation membership
+evs_wvs,A124_02,c,1,personal preference about neighbours
+evs_wvs,A124_03,c,1,personal preference about neighbours
+evs_wvs,A124_06,c,1,personal preference about neighbours
+evs_wvs,A124_08,c,1,personal preference about neighbours
+evs_wvs,A124_09,c,1,personal preference about neighbours
+evs_wvs,A165,c,0,belief about trusting people
+evs_wvs,B008,a,1,policy priority environment versus growth
+evs_wvs,C001,b,0,judgement on job priority fairness
+evs_wvs,C002,b,0,judgement on job priority fairness
+evs_wvs,D081,c,1,belief about homosexual parents
+evs_wvs,D026_03,b,0,social duty: how people ought behave
+evs_wvs,D026_05,b,0,social duty: how people ought behave
+evs_wvs,C038,c,0,belief about effect of not working
+evs_wvs,C039,b,0,work as social duty
+evs_wvs,C041,b,1,how people ought to prioritise work
+evs_wvs,D001_B,c,0,personal trust in group
+evs_wvs,G007_18_B,c,0,personal trust in group
+evs_wvs,G007_33_B,c,0,personal trust in group
+evs_wvs,G007_34_B,c,0,personal trust in group
+evs_wvs,G007_35_B,c,0,personal trust in group
+evs_wvs,G007_36_B,c,0,personal trust in group
+evs_wvs,D054,c,0,personal life goal
+evs_wvs,D059,c,1,belief about gender and leadership
+evs_wvs,D060,b,1,judgement on education by gender
+evs_wvs,D061,c,0,belief about working mothers
+evs_wvs,D078,c,1,belief about gender and business
+evs_wvs,E001,a,1,national goals: how country should be governed
+evs_wvs,E002,a,1,national goals: how country should be governed
+evs_wvs,E003,a,1,national goals: how country should be governed
+evs_wvs,E004,a,1,national goals: how country should be governed
+evs_wvs,E012,d,0,own willingness to fight
+evs_wvs,E015,b,1,social judgement on societal change
+evs_wvs,E018,b,1,social judgement on societal change
+evs_wvs,E023,c,0,personal interest in politics
+evs_wvs,E025,d,0,own political action
+evs_wvs,E026,d,0,own political action
+evs_wvs,E027,d,0,own political action
+evs_wvs,E028,d,0,own political action
+evs_wvs,E033,c,0,political self-placement
+evs_wvs,E035,e,0,incomes made more equal
+evs_wvs,E036,e,0,ownership should be increased
+evs_wvs,E037,e,1,more state or individual responsibility
+evs_wvs,E039,c,0,belief about competition
+evs_wvs,E069_01,e,1,confidence in church
+evs_wvs,E069_02,e,0,confidence in national institution
+evs_wvs,E069_04,e,1,confidence in press or unions
+evs_wvs,E069_05,e,1,confidence in press or unions
+evs_wvs,E069_06,e,0,confidence in national institution
+evs_wvs,E069_07,e,0,confidence in national institution
+evs_wvs,E069_08,e,0,confidence in national institution
+evs_wvs,E069_18A,e,1,"confidence in EU, not national"
+evs_wvs,E069_11,e,0,confidence in national institution
+evs_wvs,E069_12,e,0,confidence in national institution
+evs_wvs,E069_13,e,1,confidence in non-state organisations
+evs_wvs,E069_14,e,1,confidence in non-state organisations
+evs_wvs,E069_17,e,0,confidence in national institution
+evs_wvs,E069_20,e,1,"confidence in UN, not national"
+evs_wvs,E111_01,e,0,satisfaction with national political system
+evs_wvs,E114,a,0,how country should be governed
+evs_wvs,E115,a,0,how country should be governed
+evs_wvs,E116,a,0,how country should be governed
+evs_wvs,E117,a,0,how country should be governed
+evs_wvs,E224,c,1,belief about what democracy means
+evs_wvs,E225,c,1,belief about what democracy means
+evs_wvs,E226,c,1,belief about what democracy means
+evs_wvs,E227,c,1,belief about what democracy means
+evs_wvs,E228,c,1,belief about what democracy means
+evs_wvs,E229,c,1,belief about what democracy means
+evs_wvs,E233,c,1,belief about what democracy means
+evs_wvs,E233A,c,1,belief about what democracy means
+evs_wvs,E233B,c,1,belief about what democracy means
+evs_wvs,E235,c,0,personal value of democracy
+evs_wvs,E236,e,0,rating how democratic country is
+evs_wvs,E263,d,0,own voting behaviour
+evs_wvs,E264,d,0,own voting behaviour
+evs_wvs,E265_01,e,0,rating country elections
+evs_wvs,E265_02,e,0,rating country elections
+evs_wvs,E265_03,e,0,rating country elections
+evs_wvs,E265_04,e,0,rating country elections
+evs_wvs,E265_05,e,0,rating country elections
+evs_wvs,E265_06,e,0,rating country elections
+evs_wvs,E265_07,e,0,rating country elections
+evs_wvs,E265_08,e,0,rating country elections
+evs_wvs,F028,d,0,own religious attendance
+evs_wvs,F034,c,0,religious self-identity
+evs_wvs,F050,c,0,religious belief
+evs_wvs,F051,c,0,religious belief
+evs_wvs,F053,c,0,religious belief
+evs_wvs,F054,c,0,religious belief
+evs_wvs,F063,c,0,religious belief
+evs_wvs,F114A,b,0,whether action is justified
+evs_wvs,F115,b,0,whether action is justified
+evs_wvs,F116,b,0,whether action is justified
+evs_wvs,F117,b,0,whether action is justified
+evs_wvs,F118,b,0,whether action is justified
+evs_wvs,F119,b,0,whether action is justified
+evs_wvs,F120,b,0,whether action is justified
+evs_wvs,F121,b,0,whether action is justified
+evs_wvs,F122,b,0,whether action is justified
+evs_wvs,F123,b,0,whether action is justified
+evs_wvs,F132,b,0,whether action is justified
+evs_wvs,E290,b,0,whether action is justified
+evs_wvs,F144_02,b,1,justifiability of death penalty
+evs_wvs,G006,c,0,national pride identity
+evs_wvs,G052,c,1,belief about immigrant impact
+evs_wvs,G062,c,0,feeling of closeness identity
+evs_wvs,G063,c,0,feeling of closeness identity
+evs_wvs,G255,c,0,feeling of closeness identity
+evs_wvs,G256,c,0,feeling of closeness identity
+evs_wvs,G257,c,0,feeling of closeness identity
+evs_wvs,H009,a,0,should government have surveillance right
+evs_wvs,H010,a,0,should government have surveillance right
+evs_wvs,H011,a,0,should government have surveillance right

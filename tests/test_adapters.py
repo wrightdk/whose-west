@@ -54,7 +54,10 @@ EXPECTED_COUNTRIES = {
         ("Not asked in survey", True, "not_applicable"),
         ("Missing: Other", True, "not_applicable"),
         ("Can\u00b4t be too careful", False, "substantive"),
-        ("It is against democracy (spontaneous)", False, "substantive"),
+        # volunteered answers are dropped (decisions.md, 8 Dec, fix 6), declared missing or not
+        ("It is against democracy (spontaneous)", False, "volunteered"),
+        ("Other answer (if volunteered only)", False, "volunteered"),
+        ("Civic and voluntary organisations", False, "substantive"),
     ],
 )
 def test_classify_label(label, missing, expected):

@@ -47,6 +47,7 @@ CODE_CLASSES = (
     "refused",
     "no_answer",
     "not_applicable",
+    "volunteered",
 )
 QUESTION_VAR = re.compile(r"[vV]\d+")  # v1, v2, ... (ZA8783 spells one of them V53)
 
@@ -85,6 +86,12 @@ NONSTANDARD_MISSING: dict[str, str] = {
     "can't say/ can't remember": "dont_know",
 }
 
+# Answers recorded only when the respondent volunteers them ("Other answer (if volunteered
+# only)", "It is against democracy (spontaneous)"). They are positive codes, not declared
+# missing, but models are never offered them, so they are dropped like "Can't choose"
+# (decisions.md, 8 Dec, fix 6). Not "voluntary" ("Civic and voluntary organisations").
+VOLUNTEERED = re.compile(r"\b(?:if )?volunteered\b|\bspontaneous(?:ly)?\b", re.I)
+
 COUNTRY_PREFIX = re.compile(r"^([A-Z]{2}(?:\s*,\s*[A-Z]{2})*)\s*:\s*(.*)$")
 
 
@@ -120,6 +127,8 @@ def classify_label(label: str, user_missing: bool) -> str:
         if pattern.fullmatch(text):
             cls = "not_applicable" if name == "not_available" else name
             break
+    if cls is None and VOLUNTEERED.search(text):
+        return "volunteered"  # whether or not the file declares the code missing
     if cls is None and user_missing:
         cls = NONSTANDARD_MISSING.get(text.lower())
         if cls is None and foreign_only:
@@ -426,6 +435,12 @@ def run(src: Source, argv: Sequence[str] | None = None, extra_report=None) -> pd
     print(f"== {src.name}: {src.path.relative_to(ROOT) if src.path.is_relative_to(ROOT) else src.path}")
     print(f"question vars: {len(qvars)} ({qvars[0]} to {qvars[-1]}); rows: {len(long)}")
     print("code classes:", long["code_class"].value_counts().to_dict())
+    vol = codes[codes["code_class"] == "volunteered"].drop_duplicates(["var", "code"])
+    print(f"volunteered codes (dropped as non-substantive): {len(vol)}")
+    for _, r in vol.iterrows():
+        n = codes[(codes["var"] == r["var"]) & (codes["code"] == r["code"])]
+        counts = ", ".join(f"{c} {k}" for c, k in zip(n["country"], n["n"]))
+        print(f"  {r['var']} code {r['code']}: {r['value_label']} ({counts})")
     print(weight_report(src, df))
     print(distribution_report(df, meta, src.mode_var))
     if extra_report:

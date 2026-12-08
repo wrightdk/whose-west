@@ -40,7 +40,7 @@ From the GB and US frequency tables in the variable reports (unweighted, uncorre
 
 ## 2026-12-07: Notes from the variable reports
 - ZA8783 (GB 2021) was fielded on the NatCen online panel in November 2021, not as a paper self-completion questionnaire. Its only weight is `WEIGHT_COM`, which already scales the Scottish boost down. The Scottish-share check (Step 1.5) still runs on it.
-- ZA6900 Q12 (the 0 to 10 information-versus-security scale) was not asked in Britain, so it drops out.
+- ZA6900 Q12 (the 0 to 10 information-versus-security scale): an earlier note here said it wasn't asked in Britain. That was a misreading of a wrapped table in the variable report; it was asked in both countries (corrected 7 Dec).
 - ZA7570 Q3: the US Spanish-language questionnaire asked about sex before marriage instead of extramarital sex. US Spanish-language respondents are dropped from that item, or the item is dropped if they can't be identified (Step 1.7 decides).
 
 ## 2026-12-07: ISSP adapters (Step 1.4): choices not set by the handbook
@@ -104,3 +104,140 @@ The joint file has Britain twice: EVS 2018 and WVS 2022. The US is WVS 2017. Bri
 - **Distances in `items_draft.csv`:** `tvd` (raw total variation distance), `max_gap`, `d_js` (uncorrected Jensen-Shannon distance in bits, the d in the score formula), `d_bc` (bias-corrected, appendix) and `passes` (d_bc >= 0.1 or max_gap >= 0.1, no other filters), each also with untrimmed weights (`_untrimmed`). EVS/WVS adds `tvd_gb_gb2022` and `d_bc_gb_gb2022`.
 - **Replicates.** 200 per module and country, seeded with `np.random.SeedSequence([seed, crc32("{module}/{country}")])` from `config/run.yaml`'s seed, so each group's draws are stable whatever else changes. Trimmed weights only. Stored as `data/replicates.parquet` (module, country, var, code, rep, share; float32).
 - **Not committed until GESIS confirms:** `data/distributions.parquet` and `data/replicates.parquet` are gitignored with the mapping tables. `data/items_draft.csv` is not ignored; it holds can't-choose shares and distances per item, not the answer distributions.
+
+## 2026-12-07: Wording sheet (Step 1.7 and 1.8): choices not set by the handbook
+`src/extract_wording.py` writes `data/wording.csv` and `data/wording.xlsx` (323 items asked in both countries). type, theme and tag_note are left blank for Step 1.9.
+- **Questionnaires used.** ISSP as specified. EVS/WVS: `data/raw/docs/ZA7505/` doesn't exist; the national questionnaires were found in `data/raw/`: `ZA7500_q_gb.pdf` (EVS 2017 as fielded in Britain) and `F00008646-WVS7_Questionnaire_USA_2017_English.pdf` (WVSA). The US document keeps the master wording and `[your country]` placeholders, and the US was interviewed online (decision above) with a different layout. Every US EVS/WVS row says so in source_note.
+- **Text extraction.** `pdftotext -bbox` (word positions) rather than `-layout`, because in `-layout` text the BSA grid headers don't line up over their code columns (2016 GB Q5, among others). Grid headers are assigned to the nearest code column, a phrase at a time. The `-layout` text of every PDF is still written to `data/interim/wording_txt/` for reading alongside the sheet. GB 2016 and 2018 use self-completion booklet A only (the first whose Q1 matches the ISSP Q1).
+- **Finding the item.** The variable reports give the master question number, stem and item. BSA booklets are matched by question number with a text check. The US GSS-style questionnaires, the NatCen 2021 panel and anything without numbers use text similarity (Dice on word sets, one-to-one, best first, nothing below 0.25). EVS GB uses the EVS5 number and letter; WVS US uses the WVS7 number. A match below 0.5 is flagged "weak text match, check" in source_note. Most weak matches are genuine rewordings (US interviewer phrasing, different grid stems), not wrong items.
+- **Not found** (blank text, flagged): 2018 v35 and v37 (parents' religion: denomination lists that differ by country; the GB booklet asks them differently, and they're background questions), 2018 v39 US, 2021 v60 GB (health-insurance question; GB wording too far from the master to match). Option counts that differ from the data's `option_count` are flagged too. Usually the cause is a genuine difference: WVS membership active/inactive/not a member against EVS mentioned/not mentioned; EVS/WVS C001 and C002 printed with 5 points but harmonised to 3 in the file; Q39 0 "against democracy" (spontaneous only); BSA letter lists (2016 Q9); country-specific religion lists.
+- **Stem and item.** Interviewer and self-completion cues (SHOW CARD, READ OUT, CODE ONE, PLEASE TICK ONE BOX, capitalised US instructions, footnote markers) are removed from all text columns. The stem is the shared question text; the item is the grid row (blank for single questions). Continuation blocks in the US questionnaires that repeat a shortened stem inherit the full one.
+- **Options** (options_gb/us and model_options): substantive only, in questionnaire order. Can't choose, Don't know, Refused, No answer, "Does not apply", "Did not need medical treatment" and "I do not have access to the internet" are dropped, as are spontaneous codes ("DO NOT READ OUT"). Scales keep every point, with the endpoint labels where printed (model_options writes them "1 = Not at all ...").
+- **ZA8783 fills.** The GB 2021 panel text has `{IF BriScoSA = 1: "Britain"; IF BriScoSA = 2: "Scotland"}`. The GB columns show the Britain-wide fill, and source_note says the Scottish boost saw Scotland.
+- **differs_auto** compares stem plus item, and options separately, after lower-casing, removing punctuation and cues, mapping US to British spelling (word list plus -ize stems) and replacing country names and adjectives (Britain, British, America, American, the United States, U.S., [your country]) with a placeholder. differs_detail lists each differing stretch as `GB '...' / US '...'`, with `options:` for option differences. Differences that are only mode phrasing (GB booklet "show", "tick", "listed below are" against US interviewer "tell me", "I am going to read") are still counted but tagged `[mode]`, so they can be told apart when deciding what to drop (16 items, all 2016, differ only in such phrases). Contractions ("I'd" against "I would") are not normalised and count as differences.
+- **country_ref** is True if any GB or US text column names either country, its people or its government (the placeholder `[your country]` counts).
+- **Model wording** is built from the GB text (US where GB is missing). It uses British spelling (already, or mapped), turns "the British/American government" and "the government of X" into "the government", "British/American citizens/people/citizenship" into "citizens/people/citizenship of this country", and any other mention into "this country" (flagged in source_note). Neither country is named.
+- **Batteries.** `{module}_Q{n}` by the ISSP master question number; for evs_wvs, the EVS5 number (the master used for Britain). All justifiability items are `evs_wvs_Q44`. A question starting "And what about" or "How about" joins the battery of the question before it.
+- **Can't choose rule.** cc_gap = |cc_share_gb - cc_share_us| from `items_draft.csv` (which already uses Don't know where an item has no Can't choose, `dk_as_cc`); passes at <= 0.10 (cc_rule_pass) and <= 0.05 (cc_rule_pass_5); a blank share gives a blank gap, which passes.
+- **Not committed.** `data/wording.csv` and `.xlsx` hold item-level Can't-choose shares as well as questionnaire text, so, like `items_draft.csv`, they stay untracked until GESIS confirms. `--limit N` writes to `data/interim/limitN/`.
+
+## 2026-12-07: Draft tags (Step 1.9)
+Claude drafted type and theme for all 323 items in `data/tags_draft.csv` (columns flag and tag_note mark borderline calls and recommended decisions). Rule used to separate (b) from (c): (b) is an evaluative or normative judgement about how people, society or the state should behave or whether something is acceptable; (c) is a factual belief, a personal value, an identity or a feeling. Dan reviews and confirms in `data/review.xlsx`.
+
+## 2026-12-07: Wording sheet fix: cue stripping ate real words
+Dan's review of `data/wording.csv` found model wording with words missing ("In general, that people should...", "how satisfied with", "I'm going to some different forms", a stem starting "to show how much you agree"), grid rows split wrongly and a ranking question parsed as junk. Fixed in `src/extract_wording.py`; 85 items' model wording changed (43 distinct changes). The GB and US text columns changed only for 2016 v2/v3, v35/v36 and EVS H010/H011.
+- **Cue rule.** A cue is removed only when it stands apart from the question's sentences: in brackets that open with an instruction word ("(Read out and code one answer)", "(SHOW CARD 21)", "(Would you say...)"), in capitals ("…READ OUT…", "PLEASE TICK ONE BOX ON EACH LINE"; two or more capitalised words, and never a label that is all capitals, such as the US code "NO MOTHER/MOTHER NOT PRESENT"), or a programming token. Words inside a sentence stay, including "would you say", "is it", "are you", "I read out", and the BSA self-completion phrases "by ticking a box on each line" and "Please tick one box on each line to show how much you agree". So some model stems now carry booklet phrasing (2016 Q2, Q16) or interview phrasing (EVS "I read out", "Please look at this card"). That is the wording respondents saw; any rewrite for the models would be a separate decision.
+- **Square brackets.** Instructions in capitals ("[HAND CARD C4]") go. Fills keep their words without the brackets: EVS GB "[Europe]", "[Britain]" (then "this country"), "[county,]" (printed so in ZA7500_q_gb p17; model item "your county"). In the comparison, the WVS placeholders "[COUNTRY]", "[Country]", "[your country]" and "[country's nationality]" count as the country.
+- **Spanning grid header.** 2016 GB Q2 prints "Should it be allowed?" over the answer columns. It used to be dropped; it now ends the GB stem, because it is the question the columns answer. A header line is kept only if it ends with "?" (the one other dropped line, "Female Male" in a 2018 BSA grid outside the ISSP items, is column words). Every other grid's options were checked against the PDF header (by comparing each item's options with the variable-report labels and the other country, and reading the PDF wherever they differ); all match as printed. 2016 Q3 (v4, v5) and 2018 Q12 (v18, v19) print bare "Definitely / Probably / Probably not / Definitely not" in both countries under stems ending "should be allowed to…", so their options are unchanged. The 2016 variable report labels them "Definitely allowed" etc., but neither questionnaire does.
+- **2016 Q9 (v35, v36)**, "write in the letters": now parsed as a question whose options are the lettered list A to J and whose rows are the two boxes, "Most influence" and "Second most influence".
+- **Grid rows (EVS/WVS).** A line much closer to the line above than to the line below (by more than 3pt) continues the row above, even if it starts with a capital. This fixes "...exchanged on the / Internet" (H010/H011).
+- **Smaller fixes.** "a British citizen" becomes "a citizen of this country" (was "a this country's citizen", G006). An option starting "2-3" is no longer read as numbered ("2-3 times a month", 2018 v40 to v44, was "3 = times a month").
+- **differs_auto** is now True for 191 of 323 items (was 183): the US interviewer lead-ins that are no longer stripped ("Would you say...", "Are you...") are compared like any other words. A stretch made up only of mode phrases, including runs such as "by ticking a box on each line should it be allowed" and "would you say it is", is tagged `[mode]` (27 items differ only in such phrases, was 16).
+- **v13 to v20 (2016 Q6).** The current sheet has the full item ("The environment", "Health", ...) in item_gb, item_us and model_item, matching the PDFs; no single-letter items were found.
+
+## 2026-12-07: Draft tags merged; review workbook
+- `src/extract_wording.py` now merges type, theme, flag and tag_note from `data/tags_draft.csv` (`--tags`) into `data/wording.csv` and `.xlsx`, keeping the sheet's battery_id. It reports any item whose battery_id differs in the tag file: none do (all 323 agree).
+- `src/build_review.py` writes `data/review.xlsx`. **Decide**: flag "decision" or "borderline". **Confirmatory**: type (a) or (b), `passes` (from `items_draft.csv`), `cc_rule_pass` (10 points) and no "pilot pool only" in tag_note. **All items**. Choices not specified: gb_wording and us_wording put stem, item and "Options: ..." on separate lines (model_options has its own column); batteries sort in questionnaire order and are shaded alternately; my_type has an a to e dropdown; the panes freeze at C2 (header row plus battery_id and var); All items carries the Confirmatory sheet's extra columns (pages, PDF names, differs_detail) as well as read. `d_bc` is rounded to 3 decimals.
+- Confirmatory as tagged now: 61 items, 27 batteries (issp2016 23/9, issp2018 10/7, issp2021 3/2, evs_wvs 25/9). If every borderline row were (c): 56 items, 24 batteries (issp2018 7/5, evs_wvs 23/8; the others unchanged). The 24 is just under the handbook's 25.
+- `data/review.xlsx` holds d_bc and the Can't-choose results per item, so like `wording.csv` it stays untracked until GESIS confirms.
+
+## 2026-12-07: Confirmatory wording checked by Claude (Step 1.7)
+Claude compared the model wording and options of all 61 provisional confirmatory items with the GB and US questionnaire text (`data/wording.csv`, questionnaire PDFs). 58 are the same question in both countries apart from country names, spelling, and self-completion vs interviewer phrasing ("show" / "tell me", "Would you say..."), and the model wording keeps the meaning. Three changes:
+- **issp2018 v3 (extramarital sex) moves to the pilot pool.** The US Spanish questionnaire asked about sex before marriage, and ZA7570 can't identify Spanish-language respondents, so the US distribution mixes two questions. v4 (same-sex relations) keeps battery issp2018_Q3.
+- **evs_wvs E037 (individual vs state responsibility) moves to the pilot pool.** The US questionnaire runs the scale the other way (1 = government, 10 = people); the joint file reverses it to match. The US answers then peak at 6 (445) instead of 5 (187), while every other US 1 to 10 item in that battery peaks at 5: respondents' midpoint 5 became 6 on reversal. Part of the GB-US distance is that artefact. Battery evs_wvs_Q32 keeps E035, E036, E039.
+- **evs_wvs B008 "Other answer (if volunteered only)" (code 3) is treated as non-substantive,** like "Can't choose": the US web form seems to have shown it (10% chose it against 3% in GB), and models won't be offered it. The item's distribution and distance are recomputed; it stays confirmatory only if it still passes.
+Cosmetic, for Step 2 prompt templates: leading "..." / "…." on grid items, "Strongly Agree" capitalisation.
+
+## 2026-12-08: Independent review of Step 1 and blind re-tag
+A fresh Claude reviewer, which hadn't seen the build conversation, checked the item bank from the files alone (`notes/step1_review.md`). It reproduced every distance and filter exactly, and found ten required fixes. Claude checked the key claims against the data: E001/E002 option 4 has 0 US respondents (not offered on the US form); handbook Step 2.1 drops 11-option items and labels 9 to 10 options with digits 0 to 9; E224 to E233B code 0 "against democracy (spontaneous)" is counted as a substantive answer. All ten fixes are accepted:
+1. issp2016 v40 (0 to 10 scale, 11 options) dropped, as Step 2.1 requires.
+2. evs_wvs E001 and E002 to pilot: the US form didn't offer option 4.
+3. Pending changes applied (issp2018 v3, E037 to pilot; B008 "other" non-substantive). B008 is then expected to fail (reviewer's unweighted distance 0.026).
+4. H009, H010 and H011 repeat ISSP 2016 v38, v39 and v41 word for word, so they join batteries issp2016_Q11 and issp2016_Q13 instead of counting as a separate battery. Rule: an item that repeats another source's item word for word joins that item's battery.
+5. Battery rule extended: items form one battery if *either* country's questionnaire puts them under one stem and scale. evs_wvs_Q12 joins evs_wvs_Q27 (one stem and scale in the US WVS questionnaire).
+6. Format beats type: the EVS child qualities (pick five from eleven) and E002/E004 ("next most important") are never confirmatory, whatever their type. Spontaneous and volunteered codes (E224 to E233B code 0, B008 code 3) are non-substantive.
+7. 10-option scales are shown to models as 0 to 9 with both endpoint labels (handbook Step 2.1); each item gets an `ordered` flag.
+8. Control set: only 9 type (a)/(b) items have d_bc < 0.05, below the minimum of 12, so controls may come from types (a) to (c), matched on option count. (d) and (e) are excluded because they ask a model about its own life or its country's institutions.
+9. "More or less than now" applies consistently: issp2016 v7 (cuts in spending), v9 (less regulation), evs_wvs E035 (incomes more equal) and E036 (ownership increased) are type (e). Their answers depend on each country's status quo, which is why the handbook excludes such items.
+10. A "data decisions" section goes into the pre-registration (Step 3): weight trimming, with untrimmed scoring as a registered robustness check; EVS mode and wave, with rescoring EVS items against GB 2022 as a registered check; and the tagging procedure below. ZA6900's GB weight description doesn't mention the self-completion section; this needs confirming in the BSA 2016 technical report (open).
+
+Blind re-tag: because the types were set with distances visible, a second Claude coder tagged all 323 items from their wording alone, without distances (`data/blind_tags.csv`). Agreement on confirmatory status (a/b vs not) was 94%, Cohen's kappa 0.84. Caveat: the coder's (e) definition used fix 9's examples ("incomes made more equal, ownership increased"), so it isn't independent on those four items. Among items passing the filters, the coders disagree on issp2018 v13 and v15, evs_wvs D081 and E039 (blind: c) and on E224 to E233B (blind: c, unsure).
+
+## 2026-12-08: Tag rule for confirmatory status (Dan)
+Dan chose to use our tags, with the "essential characteristics of democracy" items (evs_wvs E224 to E233B) as type (a), giving about 23 confirmatory batteries and 8 civil-liberties batteries. The alternatives were requiring both coders to agree (about 20) or tagging the democracy items (c) (about 22). Because the tags were set with distances visible, the pre-registration (Step 3) also registers a robustness check: rescoring on the items both coders tag (a)/(b) (`confirmatory_both` in `items_v1.csv`). The democracy items' spontaneous code 0 ("against democracy") is non-substantive, so their distances are recomputed before they count.
+
+## 2026-12-08: Item bank v1 frozen
+**TAG RULE: ours-a.** Confirmatory status comes from `data/tags_final.csv` alone, with the democracy items E224 to E233B as type (a) (Dan's call). `items_v1.csv` also carries `type_blind` and `confirmatory_both`, the subset both coders tag (a)/(b), which Step 3 registers as a robustness check. Built by `src/filter_items.py` (`make items` now runs `extract_wording` and `filter_items` after the distributions). Committed 8 Dec after Dan's review, with the wording rule below applied to every group.
+
+**Volunteered codes.** New code class `volunteered`: any label containing "volunteered" or "spontaneous", whether or not the file declares it missing (none of these is). It is dropped like "Can't choose". It affects 10 variables, all EVS/WVS: B008 code 3 "Other answer (if volunteered only)" (GB 50, US 257); code 0 "It is against democracy (spontaneous)" on E224, E225, E226, E227, E228, E229, E233, E233A, E233B (GB 0 to 17, US 0 everywhere). `make items` was rerun; only these 10 rows of `items_draft.csv` changed. B008 now fails the distance filter (d_bc 0.126 -> 0.035, max_gap 0.045). E224 to E233B have 10 options and still pass (d_bc 0.107 to 0.231). `extract_wording` also drops volunteered options, so B008's model options no longer offer "Other answer". E224 to E233B weren't in the 7 Dec wording check, because they were (c) then. Checked now: same stem and items in both countries. The only difference is the card's 1-point label ("Not at all an essential…" in GB, "Not an essential…" in the US), and the stem says "not at all" in both.
+
+**tags_final.csv** (draft plus the 8 Dec changes; the `change` column lists each one):
+- E224 to E233B (a) (Dan's call in the Decide sheet; his other calls agree with the draft).
+- (e): issp2016 v7, v9; evs_wvs E035, E036 (fix 9).
+- Pilot pool only: issp2018 v3; evs_wvs E037, E001, E002, E004 and the 11 child qualities A027 to A042 (format beats type); evs_wvs A001, A165, G255, G256, E015, E018 (wording rule, below).
+- Dropped: issp2016 v40 (11 options).
+- Batteries: H009 and H010 join issp2016_Q11, H011 joins issp2016_Q13 (fix 4); C038, C039 and C041 (evs_wvs_Q12) join evs_wvs_Q27 (fix 5). `battery_source` keeps the original.
+
+**Model wording in items_v1.**
+- 9 and 10 options are labelled with digits from 0 (handbook Step 2.1). A 1 to 10 scale becomes "0 = Never | 1 | … | 9 = Always". A list of 9 or 10 labelled options becomes "0 = Never | 1 = Less than once a year | …". Up to 8 options keep their text.
+- Deviation: on the five renumbered scales whose stem gives the numbers (E224 to E233B, E111_01, E235, E236, F063), the stem is renumbered to match ("where 0 means … and 9 means …", "from 0 to 9"). Otherwise the question would contradict its own options.
+- Endpoint labels follow the GB card, like all model wording ("Never" / "Always" for the justifiability battery; the US card says "Never justifiable").
+- Leading "..." / "…" are stripped from items; option labels start with a capital; "Strongly Agree" becomes "Strongly agree".
+- `ordered` is False for lists of three or more options with no order: issp2016 Q8 (v32 to v34) and v35/v36; issp2018 v21, v33, v39, v40, v41 (the "No mother/father" option breaks the scale), v49; issp2021 v60; evs_wvs E001 to E004, E015/E018 (Good / Bad / Don't mind), E263/E264. Two-option items count as ordered: both ordering rules give the same two orders.
+
+**Filters** (items removed by each, in order; 345 items in `items_draft.csv`):
+1. Not asked in both countries: 22. Over 10 options or dropped: issp2016 v40, issp2018 v35, v37, v39, v43. Handbook Step 2.1 drops every 11-option item; the 2018 four are (c)/(d) and leave only the pilot pool. By module: issp2016 4, issp2018 8, issp2021 10, evs_wvs 5 (27).
+2. Differs: the wording-check drops (issp2018 v3, E037; and A001, A165, G255, G256, E015, E018 under the wording rule below), and items whose printed options don't match the data's option count, which can't be scored (C001 and C002: 5 printed, harmonised to 3 in the file; F028: 7 vs 8; issp2021 v60: 5 vs 9). issp2018 1, issp2021 1, evs_wvs 10 (12).
+3. "Can't choose" gap > 0.10: issp2016 2, issp2018 4 (6).
+4. Distance: issp2016 19, issp2018 9, issp2021 17, evs_wvs 44 (89). (The six wording-rule items all fail distance too; they are now counted under filter 2.)
+Passing every filter: 211 (issp2016 38, issp2018 42, issp2021 40, evs_wvs 91).
+
+**Groups.** confirmatory 61; near_miss 14; control 18; pilot 220 (pilot-only items and the rest of (c) to (e), if their options can be prompted). 10 items asked in both countries are in no group:
+- the five 11-option items;
+- C001, C002, F028 and 2021 v60 (options don't match the data);
+- issp2016 v6 (fails the "Can't choose" rule).
+
+**Wording rule, every group.** An item whose GB and US versions differ beyond country names, spelling and mode phrasing ("show" / "tell me", "tick a box" / read-out lead-ins) can't be confirmatory, a near-miss or a control. The 7 Dec check applied it to confirmatory items; on 8 Dec Dan applied it to near-misses and controls, from the differs_detail `filter_items` prints. Six items go to the pilot pool (`pilot_only`, with the reason in `pilot_reason`; `WORDING_PILOT` in `filter_items.py`):
+- controls A001 (GB "quite important", US "rather important"), A165 (GB "can't be too careful", US "need to be very careful"), G255 and G256 (the US questionnaire is the master with placeholders: "Your [village, town or city]", "Your [county, region, district]");
+- near-misses E015 and E018 (the US prints Good / Don't mind / Bad and a different lead-in).
+
+C038 stays a near-miss: its only difference is the merged Q27 stem (fix 5). The other near-misses and controls differ only in word order ("agree strongly" / "strongly agree"), spelling, articles, the justifiability card's "Never justifiable", or mode phrasing.
+
+**Control set** (types a to c, every check but distance including the wording rule, d_bc < 0.05 and max_gap < 0.10, not pilot-only; smallest d_bc first, ties by item ID). The confirmatory option-count mix gives a quota of 4 options 8, 5 options 6, 10 options 6. **18 controls, not 20:** after the four wording removals only 18 items meet the rule, and all 18 are taken. Only 6 four-option candidates and 2 ten-option candidates (F132, F119) exist; the 4 spare places went to the next-smallest d_bc of any option count, and only 4 remain: A124_02, A124_06, B008 (2 options) and issp2016 v12 (5 options). Reaching 20 would mean loosening the d_bc ceiling or the wording rule; not done. 18 is above the minimum of 12.
+
+| Options | Controls (d_bc) |
+|---|---|
+| 4 | E115 (0.010), issp2018 v17 (0.015), issp2016 v26 (0.023), G063 (0.041), E116 (0.046), D061 (0.050, new) |
+| 5 | issp2021 v15 (0.033), issp2018 v59 (0.035), issp2018 v58 (0.037), issp2016 v48 (0.044), issp2016 v11 (0.046), issp2021 v3 (0.048) |
+| 10 | F132 (0.000), F119 (0.026) |
+| 2 or 5 (filler) | A124_02 (0.021), A124_06 (0.032), B008 (0.035), issp2016 v12 (0.050, new) |
+
+Replacements: D061 (d_bc 0.0499, max_gap 0.050; differs: options "agree strongly" / "strongly agree", word order only) and issp2016 v12 (d_bc 0.0498, max_gap 0.053; differs: "show" / "tell me", mode). Before the rule both were in no group.
+
+**Confirmatory count (ours-a): 23 batteries, 61 items.**
+
+| Module | Batteries | Items |
+|---|---|---|
+| issp2016 | 8 | 20 (+3 EVS items in its batteries) |
+| issp2018 | 7 | 9 |
+| issp2021 | 2 | 3 |
+| evs_wvs | 6 | 29 |
+| Total | 23 | 61 |
+
+Batteries are counted by their battery's module, items by their own.
+
+| Theme | Batteries | Items |
+|---|---|---|
+| civil liberties | 8 | 25 |
+| role of government | 5 | 11 |
+| other | 5 | 16 |
+| healthcare | 4 | 5 |
+| religion in public life | 3 | 4 |
+
+issp2016_Q7 and Q8 have items in two themes (healthcare and role of government) and count under both, so the theme batteries sum to 25. **Civil liberties: 8 batteries**, exactly the 8 a theme test needs: issp2016_Q2, Q3, Q11, Q13, Q14; issp2018_Q12; evs_wvs_Q39, Q43. evs_wvs_Q39 (the democracy items) is the eighth, and it counts only under ours-a.
+
+The other rules under the same filters: both, 20 batteries / 48 items / 7 civil liberties; ours-c, 22 / 52 / 7. `confirmatory_both` marks the 48 items (20 batteries).
+
+**Under 25 batteries.** The study carries on, and Step 3 registers the smallest shift it can detect with 23 batteries (handbook decision rule, Step 1.12). EVS/WVS is already added.
+
+**Open, for Dan before committing: resolved 8 Dec.** The wording check now covers near-misses and controls (wording rule, above).
