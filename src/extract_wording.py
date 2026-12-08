@@ -6,9 +6,12 @@ For every item in data/items_draft.csv asked in both countries, finds the questi
 national questionnaires (pdftotext), using the variable reports (ZA*_cdb.pdf) only to know
 which question to look for: the master question number, stem and item. Writes
 data/wording.csv and data/wording.xlsx with the GB and US stem, item and substantive
-options, the page in each PDF, an automatic comparison (differs_auto, differs_detail), a
-country-reference flag, the wording the models will see (British spelling, no country
-names, substantive options only), the "Can't choose" gap and the 10- and 5-point rules.
+options, the page in each PDF, an automatic comparison (differs_auto, differs_detail), two
+country-reference flags (country_ref: the model wording leaves a country reference for the
+model to resolve, such as "this country" or "Parliament"; country_ref_source: a GB or US
+questionnaire names the country or has a WVS placeholder), the wording the models will see
+(British spelling, no country names, substantive options only), the "Can't choose" gap and
+the 10- and 5-point rules.
 type, theme, flag and tag_note come from data/tags_draft.csv (Step 1.9) if it exists
 (--tags); src.build_review turns the sheet into data/review.xlsx for checking.
 
@@ -1394,8 +1397,32 @@ MODE_RUN = re.compile(rf"{MODE_PHRASES}(?: {MODE_PHRASES})*")
 
 
 def mentions_country(*texts: str) -> bool:
-    return any(COUNTRY_RE.search(resolve_fills(t)) or re.search(r"\[COUNTRY\]|\bCOUNTRY\b", t)
+    """Any text names either country or its people, or has a WVS placeholder ('[COUNTRY]',
+    '[your country]', "[country's nationality]"). Used on the source questionnaires
+    (country_ref_source)."""
+    return any(COUNTRY_RE.search(resolve_fills(t)) or PLACEHOLDER_RE.search(t)
+               or re.search(r"\[COUNTRY\]|\bCOUNTRY\b", t)
                for t in texts)
+
+
+# A reference the model has to resolve to a country by itself (decisions.md 8 Dec,
+# "country_ref describes the model wording"). "The government" and "the state" are not
+# counted: Step 6's check is about the country, and they appear in most items.
+UNRESOLVED_COUNTRY_RE = re.compile(
+    r"\b(?:this|your|our|the) country\b|\bthe nation\b|\bparliament\b|"
+    r"\bmembers of parliament\b|\bcongress\b|\bprime minister\b|\bthe president\b",
+    re.I,
+)
+MPS_RE = re.compile(r"\bMPs?\b")  # capitals only: 'MPs', not 'mp3'
+
+
+def model_country_ref(*texts: str) -> bool:
+    """country_ref: the model wording (stem, item, options) leaves a country reference
+    unresolved: 'this/your/our/the country', 'the nation', a national institution
+    (Parliament, MPs, ...), or (never expected, model wording names no country) a country
+    name or placeholder."""
+    return any(UNRESOLVED_COUNTRY_RE.search(t) or MPS_RE.search(t) for t in texts) \
+        or mentions_country(*texts)
 
 
 def battery_id(module: str, m: Master, prev: dict[int, str]) -> str:
@@ -1412,6 +1439,7 @@ COLUMNS = [
     "module", "var", "question_no", "battery_id",
     "stem_gb", "item_gb", "options_gb", "stem_us", "item_us", "options_us",
     "page_gb", "page_us", "source_note", "differs_auto", "differs_detail", "country_ref",
+    "country_ref_source",
     "model_stem", "model_item", "model_options",
     "cc_gap", "cc_rule_pass", "cc_rule_pass_5", "type", "theme", "flag", "tag_note",
 ]
@@ -1501,8 +1529,9 @@ def build_rows(items: list[dict]) -> list[dict]:
                 "stem_us": stem_us, "item_us": item_us, "options_us": " | ".join(opts_us),
                 "page_gb": page_gb, "page_us": page_us, "source_note": "; ".join(notes),
                 "differs_auto": bool(detail), "differs_detail": "; ".join(detail),
-                "country_ref": mentions_country(stem_gb, item_gb, stem_us, item_us,
-                                                *opts_gb, *opts_us),
+                "country_ref": model_country_ref(ms, mi, *mopts),
+                "country_ref_source": mentions_country(stem_gb, item_gb, stem_us, item_us,
+                                                       *opts_gb, *opts_us),
                 "model_stem": ms, "model_item": mi, "model_options": " | ".join(mopts),
                 "cc_gap": "" if gap is None else round(gap, 4),
                 "cc_rule_pass": cc_pass,

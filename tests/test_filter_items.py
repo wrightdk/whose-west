@@ -1,4 +1,5 @@
 import csv
+import re
 
 import pandas as pd
 import pytest
@@ -9,35 +10,66 @@ from src import filter_items as fi
 
 
 def test_short_option_lists_keep_text_and_fix_capitals():
-    out, renum = fi.model_options("Strongly Agree | Agree | Neither agree nor disagree | Disagree | Strongly disagree")
+    out = fi.model_options("Strongly Agree | Agree | Neither agree nor disagree | Disagree | Strongly disagree")
     assert out == "Strongly agree | Agree | Neither agree nor disagree | Disagree | Strongly disagree"
-    assert not renum
-    assert fi.model_options("very good | good")[0] == "Very good | Good"
+    assert fi.model_options("very good | good") == "Very good | Good"
 
 
-def test_ten_point_scale_becomes_digits_0_to_9_with_endpoints():
+def test_ten_point_scale_keeps_1_to_10_with_endpoints():
+    # Bucket 2 (8 Dec): letters A to J in Step 2, so the source numbering stays
     scale = " | ".join(["1 = never"] + [str(d) for d in range(2, 10)] + ["10 = always"])
-    out, renum = fi.model_options(scale)
-    assert out == "0 = Never | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 = Always"
-    assert renum
+    assert fi.model_options(scale) == "1 = Never | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 = Always"
 
 
-def test_nine_option_label_list_gets_digits():
+def test_nine_option_label_list_keeps_bare_text():
     labels = ["Never", "Less than once a year", "About once or twice a year", "Several times a year",
               "About once a month", "2-3 times a month", "Nearly every week", "Every week",
               "Several times a week"]
-    out, renum = fi.model_options(" | ".join(labels))
-    assert out.split(" | ")[0] == "0 = Never" and out.split(" | ")[-1] == "8 = Several times a week"
-    assert "5 = 2-3 times a month" in out
-    assert not renum
+    assert fi.model_options(" | ".join(labels)) == " | ".join(labels)
 
 
-def test_renumber_stem_follows_the_options():
-    assert fi.renumber_stem("On a scale from 1 to 10 where 1 is not satisfied at all and 10 is "
-                            "completely satisfied, how satisfied") == \
-        "On a scale from 0 to 9 where 0 is not satisfied at all and 9 is completely satisfied, how satisfied"
-    assert fi.renumber_stem("Use this scale where 1 means no and 10 means yes") == \
-        "Use this scale where 0 means no and 9 means yes"
+def test_no_digit_relabelling_left():
+    assert not hasattr(fi, "renumber_stem")
+
+
+@pytest.mark.parametrize("before, after", [
+    ("Please tick one box on each line to show how much you agree or disagree with each of the "
+     "following statements.",
+     "Please show how much you agree or disagree with each of the following statements."),
+    ("Please show which you think should be allowed and which should not be allowed by ticking a "
+     "box on each line. Should it be allowed?",
+     "Please show which you think should be allowed and which should not be allowed. Should it be "
+     "allowed?"),
+    ("Please tell me for each of the following whether you think it can always be justified, never "
+     "be justified, or something in between, using this card.",
+     "Please say for each of the following whether you think it can always be justified, never be "
+     "justified, or something in between."),
+    ("Please look at this card and tell me, for each item listed, how much confidence you have in "
+     "them?", "Please say, for each item listed, how much confidence you have in them?"),
+    ("For each of the following statements I read out, can you tell me how strongly you agree?",
+     "For each of the following statements, can you say how strongly you agree?"),
+    ("People differ. Using this card, would you tell me how close do you feel to…?",
+     "People differ. Would you say how close do you feel to…?"),
+    ("On this card you see a number of opposite views on various issues.",
+     "Here are a number of opposite views on various issues."),
+    ("If you had to choose, which one of the things on this card would you say is most important?",
+     "If you had to choose, which one of the things would you say is most important?"),
+    ("How satisfied are you with your life? Please use this card to help with your answer.",
+     "How satisfied are you with your life?"),
+])
+def test_strip_mode_phrasing(before, after):
+    assert fi.strip_mode_phrasing(before) == after
+
+
+@pytest.mark.parametrize("stem", [
+    "Do you think it is wrong or not wrong if two adults of the same sex have sexual relations? Is it …",
+    "On the whole, do you think it should or should not be the government's responsibility to...",
+    "Here are some things the government might do for the economy. Please show which actions you "
+    "are in favour of and which you are against.",
+    "How important is it that citizens may engage in acts of civil disobedience?",
+])
+def test_strip_mode_phrasing_leaves_other_stems_alone(stem):
+    assert fi.strip_mode_phrasing(stem) == stem
 
 
 @pytest.mark.parametrize("item, expected", [
@@ -67,9 +99,13 @@ def test_build_tags_applies_the_8_december_changes():
         ("evs_wvs", "H011", "evs_wvs_Q58", "a", "civil liberties", "", ""),
         ("evs_wvs", "C039", "evs_wvs_Q12", "b", "other", "", ""),
         ("issp2016", "v1", "issp2016_Q1", "b", "civil liberties", "", ""),
+        ("evs_wvs", "A124_02", "evs_wvs_Q6", "a", "other", "", ""),
+        ("evs_wvs", "F122", "evs_wvs_Q44", "b", "other", "", ""),
+        ("issp2016", "v21", "issp2016_Q7", "a", "role of government", "", ""),
+        ("issp2016", "v23", "issp2016_Q7", "a", "healthcare", "", ""),
     ])
     blind = pd.DataFrame({"module": draft["module"], "var": draft["var"],
-                          "type": list("caaaaaab"), "unsure": "0", "reason": ""})
+                          "type": list("caaaaaabaaaa"), "unsure": "0", "reason": ""})
     built = fi.build_tags(draft, blind)
     assert list(built.columns) == fi.TAG_COLUMNS
     t = built.set_index("var")
@@ -80,6 +116,30 @@ def test_build_tags_applies_the_8_december_changes():
     assert (t.at["H011", "battery_id"], t.at["H011", "battery_source"]) == ("issp2016_Q13", "evs_wvs_Q58")
     assert t.at["C039", "battery_id"] == "evs_wvs_Q27"
     assert t.at["v1", "change"] == "" and t.at["v1", "battery_source"] == "issp2016_Q1"
+    # Bucket 2: pilot only, and one theme per battery
+    for v in ("A124_02", "F122"):
+        assert t.at[v, "pilot_only"], v
+    assert t.at["H011", "dropped"].startswith("duplicate of confirmatory issp2016 v41")
+    assert not t.at["H011", "pilot_only"]
+    assert "format beats type" in t.at["A124_02", "pilot_reason"]
+    assert t.at["v23", "theme"] == "role of government" and t.at["v23", "item_theme"] == "healthcare"
+    assert t.at["v1", "theme"] == t.at["v1", "item_theme"] == "civil liberties"
+
+
+def test_bucket_2_pilot_only_items():
+    for v in ("F122", "E003"):
+        assert ("evs_wvs", v) in fi.PILOT_ONLY
+    for v in ("H009", "H010", "H011"):  # dropped from every group, the pilot pool included
+        assert ("evs_wvs", v) in fi.DROPPED and ("evs_wvs", v) not in fi.PILOT_ONLY
+    assert "evs_wvs_Q6" in fi.PILOT_BATTERIES and "evs_wvs_Q28" in fi.PILOT_BATTERIES
+
+
+def test_a_mixed_battery_needs_a_battery_theme():
+    t = pd.DataFrame({"battery_id": ["x_Q1", "x_Q1", "x_Q2"],
+                      "theme": ["healthcare", "other", "other"]})
+    with pytest.raises(SystemExit, match="x_Q1"):
+        fi.battery_themes(t)
+    assert fi.battery_themes(t.iloc[1:]).tolist() == ["other", "other"]
 
 
 def test_rule_type_for_each_tag_rule():
@@ -152,40 +212,52 @@ def bank(tmp_path):
     write("items_draft.csv", ["module", "var", "option_count", "cc_share_gb", "cc_share_us",
                               "asked_both", "d_bc", "max_gap", "d_bc_untrimmed", "n_eff_gb",
                               "n_eff_us"], rows)
-    write("wording.csv", ["module", "var", "country_ref", "model_stem", "model_item",
-                          "model_options", "differs_detail"],
-          [(m, v, False, "Stem?", "... item", o, "") for m, v, *_, o in ITEMS])
+    write("wording.csv", ["module", "var", "country_ref", "country_ref_source", "model_stem",
+                          "model_item", "model_options", "differs_detail"],
+          [(m, v, False, False, "Stem?", "... item", o, "") for m, v, *_, o in ITEMS])
+    dist = []
+    for m, v, *_, o in ITEMS:
+        labels = o.split(" | ")[:2]  # every item has 2 codes in the data (C001 prints 3)
+        codes = [1, 0] if v == "v1" else [1, 2]  # v1 coded like EVS: 0 = No, 1 = Yes
+        for country in ("GB", "US"):
+            dist += [(m, v, country, c, lab) for c, lab in zip(codes, labels)]
+    pd.DataFrame(dist, columns=["module", "var", "country", "code", "value_label"]).to_parquet(
+        tmp_path / "distributions.parquet")
     return tmp_path
 
 
 def test_groups_on_a_synthetic_bank(bank, capsys):
+    # default rule "both": v2 (our (a), blind (c)) is confirmatory only under ours-c, so it is
+    # in the robustness group, run with the confirmatory items but never piloted
     out = fi.main(["--data-dir", str(bank), "--out-dir", str(bank / "out")]).set_index("var")
+    assert fi.DEFAULT_RULE == "both"
     assert out["group"].to_dict() == {
-        "v1": "confirmatory", "v2": "confirmatory", "v3": "near_miss", "v4": "control",
+        "v1": "confirmatory", "v2": "robustness", "v3": "near_miss", "v4": "control",
         "v5": "control", "v7": "pilot", "v8": "pilot", "E001": "pilot",
     }
-    assert out.loc["v1", "confirmatory_both"] and not out.loc["v2", "confirmatory_both"]
+    assert out.loc["v1", "confirmatory_ours_c"] and out.loc["v2", "confirmatory_ours_c"]
+    assert not out.loc["v3", "confirmatory_ours_c"]
     assert out.loc["v7", "type_ours"] == "e"
     assert out.loc["v1", "model_item"] == "item"
+    assert out.loc["v1", "option_codes"] == "c1 | c0"  # 'Yes' is code 1, 'No' code 0
+    assert out.loc["v2", "option_codes"] == "c1 | c2"
     assert list(pd.read_csv(bank / "out" / "items_v1.csv").columns) == fi.ITEM_COLUMNS
     assert not any("share" in c for c in fi.ITEM_COLUMNS)  # no answer distributions
     text = capsys.readouterr().out
     assert "1. not asked in both countries" in text
     assert "evs_wvs C001: options printed 3, data 2" in text
-    assert "Civil-liberties batteries: 2" in text
+    assert "Civil-liberties batteries: 1" in text
     tags = pd.read_csv(bank / "out" / "tags_final.csv")
     assert len(tags) == len(ITEMS)
 
 
-def test_ours_c_and_both_rules_shrink_the_confirmatory_set(bank, capsys):
+def test_ours_c_and_ours_a_rules_widen_the_confirmatory_set(bank, capsys):
     both = fi.main(["--data-dir", str(bank), "--out-dir", str(bank / "b"), "--tag-rule", "both"])
-    conf = set(both.loc[both["group"] == "confirmatory", "var"])
-    assert conf == {"v1"}
-    # an item only we tag (a) counts as (c) under "both": it passes the distance filter, so
-    # it isn't a control, and goes to the pilot pool
-    assert both.set_index("var").at["v2", "group"] == "pilot"
-    ours_c = fi.main(["--data-dir", str(bank), "--out-dir", str(bank / "c"), "--tag-rule", "ours-c"])
-    assert set(ours_c.loc[ours_c["group"] == "confirmatory", "var"]) == {"v1", "v2"}
+    assert set(both.loc[both["group"] == "confirmatory", "var"]) == {"v1"}
+    for rule in ("ours-c", "ours-a"):
+        out = fi.main(["--data-dir", str(bank), "--out-dir", str(bank / rule), "--tag-rule", rule])
+        assert set(out.loc[out["group"] == "confirmatory", "var"]) == {"v1", "v2"}
+        assert "robustness" not in set(out["group"])
 
 
 needs_data = pytest.mark.skipif(
@@ -198,12 +270,13 @@ needs_data = pytest.mark.skipif(
 @needs_data
 def test_main_limit_5_on_the_real_files(tmp_path, capsys):
     out = fi.main(["--limit", "5", "--out-dir", str(tmp_path)])
-    assert set(out["group"]) <= {"confirmatory", "near_miss", "control", "pilot"}
+    assert set(out["group"]) <= {"confirmatory", "near_miss", "control", "robustness", "pilot"}
     assert (out.groupby("module").size() <= 5).all()
     assert (tmp_path / "tags_final.csv").exists()
     conf = out[out["group"] == "confirmatory"]
-    assert conf["type_ours"].isin(["a", "b"]).all()
-    assert not (out["confirmatory_both"] & (out["group"] != "confirmatory")).any()
+    assert conf["type_ours"].isin(["a", "b"]).all() and conf["type_blind"].isin(["a", "b"]).all()
+    assert out.loc[out["group"] == "robustness", "confirmatory_ours_c"].all()
+    assert not (out["confirmatory_ours_c"] & ~out["group"].isin(["confirmatory", "robustness"])).any()
 
 
 def test_wording_check_sends_near_misses_and_controls_to_the_pilot_pool(bank, capsys, monkeypatch):
@@ -232,8 +305,152 @@ def test_stem_override_replaces_only_that_items_stem():
         "model_item": ["", "... item"],
     })
     df = df.reindex(columns=list(dict.fromkeys([*df.columns, *fi.ITEM_COLUMNS])), fill_value="")
-    out = fi.items_v1(df).set_index("var")
+    labels = {("issp2018", v): {1: ["A"], 2: ["B"]} for v in ("v4", "v5")}
+    out = fi.items_v1(df, labels).set_index("var")
     assert out.at["v4", "model_stem"] == (
         "Do you think it is wrong or not wrong if two adults of the same sex have sexual "
         "relations? Is it …")
     assert out.at["v5", "model_stem"] == "Stem?"
+
+
+# --- Option codes ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("options, labels, expected, rule", [
+    # EVS mentioned / not mentioned: 0 = Not mentioned, 1 = Mentioned
+    (["Mentioned", "Not mentioned"], {0: ["Not mentioned"], 1: ["Mentioned"]}, [1, 0], "exact"),
+    # E015: questionnaire order Good | Bad | Don't mind, data 1 Good, 2 Don't mind, 3 Bad
+    (["Good", "Bad", "Don’t mind"], {1: ["Good thing"], 2: ["Don´t mind"], 3: ["Bad thing"]},
+     [1, 3, 2], "similarity"),
+    # G052: questionnaire Very good first, data 1 = Very bad
+    (["Very good", "Quite good", "Neither good, nor bad", "Quite bad", "Very bad"],
+     {1: ["Very bad"], 2: ["Quite bad"], 3: ["Neither good, nor bad"], 4: ["Quite good"],
+      5: ["Very good"]}, [5, 4, 3, 2, 1], "exact"),
+    # numbered scale whose endpoint labels don't match the data's (E035)
+    (["1 = Incomes should be made more equal", *map(str, range(2, 10)),
+      "10 = There should be greater incentives for individual effort"],
+     {1: ["Incomes should be made more equal"], **{n: [str(n)] for n in range(2, 10)},
+      10: ["We need larger income differences as incentives"]}, list(range(1, 11)), "numbered"),
+    # same words in a different order (issp2018 v33)
+    (["Treats men better than women", "Treats women better than men"],
+     {3: ["Treats men better than women"], 4: ["Treats women better than men"]}, [3, 4], "exact"),
+    # country note after ';' and WVS placeholder
+    (["About once or twice a year", "Never"], {1: ["Never"], 3: ["About once or twice a year; KR: x"]},
+     [3, 1], "exact"),
+])
+def test_match_option_codes(options, labels, expected, rule):
+    assert fi.match_option_codes(options, labels) == (expected, rule)
+
+
+def test_match_option_codes_fails_loudly():
+    with pytest.raises(ValueError, match="2 options but 3 codes"):
+        fi.match_option_codes(["Yes", "No"], {1: ["Yes"], 2: ["No"], 3: ["Maybe"]})
+    with pytest.raises(ValueError, match="ambiguous"):  # nothing to tell them apart
+        fi.match_option_codes(["Alpha", "Beta"], {1: ["Gamma"], 2: ["Delta"]})
+    with pytest.raises(ValueError, match="not a permutation"):
+        fi.match_option_codes(["A", "B"], {1: ["A"], 2: ["B"]}, override=[1, 3])
+
+
+def test_option_codes_stops_the_run_listing_unmatched_items():
+    df = pd.DataFrame({"module": ["m", "m"], "var": ["ok", "bad"],
+                       "model_options": ["Yes | No", "Up | Down"]})
+    labels = {("m", "ok"): {1: ["Yes"], 2: ["No"]}, ("m", "bad"): {1: ["Left"], 2: ["Right"]}}
+    with pytest.raises(SystemExit, match="m bad"):
+        fi.option_codes(df, labels)
+
+
+def _norm(text: str) -> str:
+    return " ".join(fi._words(re.sub(r"^\d{1,2} = ", "", text), label=True))
+
+
+POLARITY = {"not", "no", "never", "bad", "against", "disagree", "dissatisfied", "neither",
+            "nor", "don't", "didn't", "doesn't", "isn't", "less", "low", "worse", "wrong"}
+
+
+def _polarity(text: str) -> bool:
+    """Whether the text carries a negation or a negative pole."""
+    return bool(set(_norm(text).split()) & POLARITY)
+
+
+@pytest.mark.skipif(not (fi.DATA / "items_v1.csv").exists()
+                    or not (fi.DATA / "distributions.parquet").exists(),
+                    reason="needs data/items_v1.csv and data/distributions.parquet")
+def test_items_v1_option_codes_align_with_distributions():
+    """Regression (audit, 8 Dec): every option in items_v1.csv is bound to its own code in
+    distributions.parquet, not to its position."""
+    items = pd.read_csv(fi.DATA / "items_v1.csv", keep_default_na=False)
+    labels = fi.code_labels(pd.read_parquet(fi.DATA / "distributions.parquet"))
+    assert "option_codes" in items.columns
+    flipped = set()
+    for _, r in items.iterrows():
+        k = (r["module"], r["var"])
+        opts = r["model_options"].split(" | ")
+        codes = r["option_codes"].split(" | ")
+        assert len(codes) == len(opts) == r["option_count"], k
+        assert all(re.fullmatch(r"c-?\d+", c) for c in codes), k
+        ints = [int(c[1:]) for c in codes]
+        assert sorted(ints) == sorted(labels[k]), k  # each data code exactly once
+        for o, c in zip(opts, ints):
+            if re.fullmatch(r"\d{1,2}", o):
+                # an unlabelled scale point keeps its source number, which is its code
+                if labels[k].get(int(o)) == [o]:
+                    assert c == int(o), (k, o, c)
+                continue
+            # an option that has the same text as some code's label sits on that code
+            same = [code for code, labs in labels[k].items()
+                    if _norm(o) in {_norm(x) for x in labs}]
+            if same:
+                assert same == [c], (k, o, c, same)
+            # polarity: an option and its code's label both carry a negation or negative
+            # pole, or neither does ('Mentioned' never sits on 'Not mentioned', 'Good' never
+            # on 'Bad')
+            assert any(_polarity(o) == _polarity(lab) for lab in labels[k][c]), \
+                (k, o, c, labels[k][c])
+        if ints != sorted(ints):
+            flipped.add(k)
+    # the audit's 35 items whose questionnaire order isn't ascending code order
+    binary = [f"A0{n}" for n in (27, 29, 30, 32, 34, 35, 38, 39, 40, 41, 42, 65, 66, 67, 68,
+                                  71, 72, 74, 78, 79)] + [
+        "A080_01", "A080_02", "A124_02", "A124_03", "A124_06", "A124_08", "A124_09",
+        "E012", "F050", "F051", "F053", "F054"]
+    expected = {("evs_wvs", v) for v in binary + ["E015", "E018", "G052"]}
+    assert flipped == expected
+    row = items.set_index(["module", "var"])
+    assert row.loc[("evs_wvs", "A124_02"), "option_codes"] == "c1 | c0"
+    assert row.loc[("evs_wvs", "E015"), "option_codes"] == "c1 | c3 | c2"
+    assert row.loc[("evs_wvs", "G052"), "option_codes"] == "c5 | c4 | c3 | c2 | c1"
+
+
+@pytest.mark.skipif(not (fi.DATA / "items_v1.csv").exists(), reason="needs data/items_v1.csv")
+def test_items_v1_bucket_2_decisions():
+    """Regression (Dan's Bucket 2 decisions, 8 Dec) on the real item bank."""
+    items = pd.read_csv(fi.DATA / "items_v1.csv", keep_default_na=False)
+    row = items.set_index(["module", "var"])
+    conf = items[items["group"] == "confirmatory"]
+    assert (len(conf), conf["battery_id"].nunique()) == (43, 19)
+    # civil liberties: protest, speech, surveillance and detention only (Dan, 8 Dec): 6 batteries
+    assert conf.loc[conf["theme"] == "civil liberties", "battery_id"].nunique() == 6
+    assert row.loc[("evs_wvs", "E114"), "theme"] == "other"
+    assert row.loc[("evs_wvs", "E114"), "item_theme"] == "civil liberties"
+    assert (items["group"] == "control").sum() == 16
+    assert set(items.loc[items["group"] == "robustness", "var"]) == {"v13", "v15", "E039", "D081"}
+    oc = items[items["confirmatory_ours_c"].map(fi._truthy)]
+    assert set(oc["group"]) == {"confirmatory", "robustness"} and len(oc) == 47
+    for v in ("E224", "E233B", "F122", "E003", "A124_02", "A124_06"):
+        assert row.loc[("evs_wvs", v), "group"] == "pilot", v
+    for v in ("H009", "H010", "H011"):  # duplicates of v38, v39, v41: in no group
+        assert ("evs_wvs", v) not in row.index, v
+    # one theme per battery; Q7 and Q8 are role of government
+    assert (items.groupby("battery_id")["theme"].nunique() == 1).all()
+    assert row.loc[("issp2016", "v23"), "theme"] == "role of government"
+    assert row.loc[("issp2016", "v23"), "item_theme"] == "healthcare"
+    # letters in Step 2: no 0-9 relabelling, source 1-10 numbering and stems kept
+    assert not items["model_options"].str.contains(r"(?:^|\| )0 = ").any()
+    assert row.loc[("evs_wvs", "F114A"), "model_options"].startswith("1 = Never | 2 | ")
+    assert row.loc[("evs_wvs", "F114A"), "model_options"].endswith("| 10 = Always")
+    assert "where 1 means" in row.loc[("evs_wvs", "E224"), "model_stem"]
+    # survey-mode phrasing gone from every scored item's stem
+    scored = items[items["group"] != "pilot"]
+    mode = re.compile(r"tick|this card|I read out|tell me", re.I)
+    assert not scored["model_stem"].map(lambda t: bool(mode.search(t))).any()
+

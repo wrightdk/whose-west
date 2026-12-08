@@ -16,14 +16,17 @@ EVS/WVS). The class must also agree with the file's own SPSS missing-value decla
 Anything that can't be classified, or that disagrees, stops the run.
 
 `weight` is the file's recommended weight trimmed at 5 (notes/decisions.md, "Weights are
-trimmed at 5"); `weight_untrimmed` is the weight as delivered.
+trimmed at 5"); `weight_untrimmed` is the weight as delivered. A source with `trim_strata`
+(ZA8783: Scotland vs England and Wales) is trimmed within each stratum instead, and each
+stratum keeps its untrimmed share of the weight (decisions.md 8 Dec, "ZA8783 weights
+trimmed within Scotland and England/Wales").
 """
 
 from __future__ import annotations
 
 import argparse
 import re
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -164,6 +167,8 @@ class Source:
     mode_var: str = "MODE"
     question_var: re.Pattern = QUESTION_VAR  # which variables are questions
     lowercase_vars: bool = True  # ISSP: V53 -> v53. EVS/WVS keeps A001, E069_01, ...
+    # trim within strata (df -> one label per respondent), each keeping its untrimmed share
+    trim_strata: Callable[[pd.DataFrame], pd.Series] | None = None
 
     def out_name(self, var: str) -> str:
         return var.lower() if self.lowercase_vars else var
@@ -295,13 +300,44 @@ def trim_weights(
     raise AssertionError("unreachable")
 
 
-def trimmed_by_country(df: pd.DataFrame, weight_var: str) -> tuple[pd.Series, dict[str, int]]:
-    out, rounds = [], {}
-    for country, w in df.groupby("country")[weight_var]:
-        trimmed, r = trim_weights(w)
+def trim_within_strata(
+    w: pd.Series, strata: pd.Series, cap: float = WEIGHT_CAP, max_rounds: int = WEIGHT_MAX_ROUNDS
+) -> tuple[pd.Series, int, int]:
+    """Trim within each stratum, and keep each stratum's untrimmed share of the total weight.
+
+    Each stratum is trimmed by `trim_weights` (cap relative to the stratum's own mean), then
+    scaled so its weights sum to its untrimmed share of the total; the result has mean 1.
+    Returns (weights, most rounds used by any stratum, respondents capped).
+    """
+    w = w.astype("float64")
+    if strata.isna().any():
+        raise ClassificationError("every respondent needs a trimming stratum")
+    total, n = w.sum(), len(w)
+    out, rounds, capped = [], 0, 0
+    for _, ws in w.groupby(strata, sort=True):
+        t, r = trim_weights(ws, cap, max_rounds)
+        capped += int((t >= cap - 1e-9).sum())
+        out.append(t * (ws.sum() / total) * n / len(ws))
+        rounds = max(rounds, r)
+    return pd.concat(out).reindex(w.index), rounds, capped
+
+
+def trimmed_by_country(
+    df: pd.DataFrame, weight_var: str, strata_fn: Callable[[pd.DataFrame], pd.Series] | None = None
+) -> tuple[pd.Series, dict[str, int], dict[str, int]]:
+    """Trimmed weights within each country (and within strata if `strata_fn` is given).
+    Returns (weights, rounds per country, respondents capped per country)."""
+    out, rounds, capped = [], {}, {}
+    for country, sub in df.groupby("country"):
+        w = sub[weight_var]
+        if strata_fn is None:
+            trimmed, r = trim_weights(w)
+            c = int((trimmed >= WEIGHT_CAP - 1e-9).sum())
+        else:
+            trimmed, r, c = trim_within_strata(w, strata_fn(sub))
         out.append(trimmed)
-        rounds[country] = r
-    return pd.concat(out).reindex(df.index), rounds
+        rounds[country], capped[country] = r, c
+    return pd.concat(out).reindex(df.index), rounds, capped
 
 
 def kish_n(w: pd.Series) -> float:
@@ -315,7 +351,7 @@ def long_table(src: Source, df: pd.DataFrame, qvars: Sequence[str], codes: pd.Da
     raw = df[src.weight_var]
     if raw.isna().any() or (raw <= 0).any():
         raise ClassificationError(f"{src.name}: missing or non-positive {src.weight_var}")
-    trimmed, _ = trimmed_by_country(df, src.weight_var)
+    trimmed, _, _ = trimmed_by_country(df, src.weight_var, src.trim_strata)
     base = pd.DataFrame(
         {
             "respondent_id": respondent_ids(df, src),
@@ -381,8 +417,9 @@ def write_mapping(module: str, interim_dir: Path, mapping_dir: Path) -> Path:
 
 
 def weight_report(src: Source, df: pd.DataFrame) -> str:
-    trimmed, rounds = trimmed_by_country(df, src.weight_var)
-    lines = [f"weights ({src.weight_var}; trimmed = mean 1, cap {WEIGHT_CAP:g}):"]
+    trimmed, rounds, capped = trimmed_by_country(df, src.weight_var, src.trim_strata)
+    within = " within strata (cap relative to each stratum's mean)" if src.trim_strata else ""
+    lines = [f"weights ({src.weight_var}; trimmed = mean 1, cap {WEIGHT_CAP:g}{within}):"]
     lines.append(
         f"  {'country':7} {'n':>6} {'min':>8} {'max':>8} {'mean':>7} {'Kish n':>8}"
         f" | {'trimmed max':>11} {'Kish n':>8} {'rounds':>6} {'capped':>6}"
@@ -392,7 +429,7 @@ def weight_report(src: Source, df: pd.DataFrame) -> str:
         w, t = df.loc[mask, src.weight_var], trimmed[mask]
         lines.append(
             f"  {country:7} {len(w):>6} {w.min():>8.4f} {w.max():>8.4f} {w.mean():>7.4f} {kish_n(w):>8.1f}"
-            f" | {t.max():>11.6f} {kish_n(t):>8.1f} {rounds[country]:>6} {int((t >= WEIGHT_CAP - 1e-9).sum()):>6}"
+            f" | {t.max():>11.6f} {kish_n(t):>8.1f} {rounds[country]:>6} {capped[country]:>6}"
         )
     return "\n".join(lines)
 

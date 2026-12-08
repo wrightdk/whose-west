@@ -8,7 +8,10 @@ from src.adapters.common import (
     WEIGHT_CAP,
     ClassificationError,
     classify_label,
+    read_source,
+    respondent_ids,
     trim_weights,
+    trim_within_strata,
 )
 
 ADAPTERS = ["issp2016", "issp2018", "issp2021", "issp2021_gb", "evs_wvs"]
@@ -132,7 +135,17 @@ def test_trimmed_weights_mean_one_and_capped(limited_run):
     per_person = long.drop_duplicates("respondent_id")
     for country, w in per_person.groupby("country")["weight"]:
         assert w.mean() == pytest.approx(1.0)
-        assert w.max() <= WEIGHT_CAP + 1e-6
+        if src.trim_strata is None:
+            assert w.max() <= WEIGHT_CAP + 1e-6
+    if src.trim_strata is not None:
+        # capped relative to each stratum's own mean (ZA8783: Scotland, England and Wales)
+        df, _, _ = read_source(src, limit=1)
+        ids = long.drop_duplicates("respondent_id").set_index("respondent_id")["weight"]
+        w = ids.reindex(respondent_ids(df, src)).to_numpy()
+        strata = src.trim_strata(df).to_numpy()
+        for s in set(strata):
+            ws = w[strata == s]
+            assert (ws / ws.mean()).max() <= WEIGHT_CAP + 1e-6
 
 
 # --- Weight trimming ------------------------------------------------------------------------
@@ -166,3 +179,35 @@ def test_trim_stops_after_20_rounds():
 def test_trim_rejects_non_positive_weights():
     with pytest.raises(ClassificationError):
         trim_weights(pd.Series([1.0, 0.0, 2.0]))
+
+
+def test_trim_within_strata_keeps_each_strata_share_and_caps_within():
+    # stratum "a" is small and light, "b" has one heavy respondent: trimming the whole sample
+    # at once would cap only "b" and raise "a"'s share; within strata it can't
+    w = pd.Series([0.1] * 50 + [1.0] * 49 + [80.0])
+    strata = pd.Series(["a"] * 50 + ["b"] * 50)
+    trimmed, rounds, capped = trim_within_strata(w, strata)
+    assert trimmed.mean() == pytest.approx(1.0)
+    share = w[strata == "a"].sum() / w.sum()
+    assert trimmed[strata == "a"].sum() / trimmed.sum() == pytest.approx(share, abs=1e-12)
+    b = trimmed[strata == "b"]
+    assert (b / b.mean()).max() <= WEIGHT_CAP + 1e-6
+    assert capped == 1 and rounds > 1
+    global_trim, _ = trim_weights(w)
+    assert global_trim[strata == "a"].sum() / global_trim.sum() > share + 0.01
+
+
+def test_trim_within_strata_needs_a_stratum_for_everyone():
+    with pytest.raises(ClassificationError):
+        trim_within_strata(pd.Series([1.0, 2.0]), pd.Series(["a", None]))
+
+
+def test_issp2021_gb_scottish_share_kept_by_trimming():
+    from src.adapters import issp2021_gb as gb
+
+    if not gb.SOURCE.path.exists():
+        pytest.skip("ZA8783 not in data/raw (raw data is never committed)")
+    df, _, _ = read_source(gb.SOURCE, limit=1)
+    untrimmed, trimmed = gb.scottish_shares(df)
+    assert 0.08 <= trimmed <= 0.09
+    assert trimmed == pytest.approx(untrimmed, abs=1e-6)

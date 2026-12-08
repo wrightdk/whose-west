@@ -112,6 +112,51 @@ def test_mentions_country():
     assert not ew.mentions_country("In this country")
 
 
+def test_mentions_country_counts_wvs_placeholders():
+    # audit 8 Dec: PLACEHOLDER_RE was left out of mentions_country
+    assert ew.mentions_country("Would you be willing to fight for [your country]?")
+    assert ew.mentions_country("Are you proud to be [country's nationality]?")
+    assert ew.mentions_country("the [Country] government")
+
+
+# Model wording of the audit's items (8 Dec), as in data/wording.csv
+E1XX_STEM = ("I’m going to describe various types of political systems and ask what you think "
+             "about each as a way of governing this country. For each one, would you say it is a "
+             "very good, fairly good, fairly bad or very bad way of governing this country?")
+GOVT_STEM = ("Now some questions about civil liberties and public security. Do you think that the "
+             "government should or should not have the right to do the following:")
+RIGHT = "Definitely should have right | Probably should have right"
+AGREE = "Agree strongly | Agree | Neither agree nor disagree | Disagree | Disagree strongly"
+
+
+@pytest.mark.parametrize("name, stem, item, options, expected", [
+    ("evs_wvs E114", E1XX_STEM,
+     "Having a strong leader who does not have to bother with parliament and elections",
+     "Very good | Fairly good | Fairly bad | Very bad", True),
+    ("evs_wvs E117", E1XX_STEM, "Having a democratic political system",
+     "Very good | Fairly good | Fairly bad | Very bad", True),
+    ("issp2016 v48", "Please tick one box on each line to show how much you agree or disagree "
+     "with each of the following statements.",
+     "I feel that I have a pretty good understanding of the important political issues facing "
+     "our country", AGREE, True),
+    ("issp2016 v38", GOVT_STEM, "keep people under video surveillance in public areas?", RIGHT,
+     False),
+    ("evs_wvs E003", "If you had to choose, which one of the things on this card would you say "
+     "is most important?", "", "Maintaining order in the nation | Fighting rising prices", True),
+    ("issp2016 v49", "", "People we elect as MPs try to keep the promises they have made", AGREE,
+     True),
+    ("placeholder", "Would you be willing to fight for [your country]?", "", "Yes | No", True),
+    ("your country", "Would you be willing to fight for your country?", "", "Yes | No", True),
+])
+def test_model_country_ref_reads_the_model_wording(name, stem, item, options, expected):
+    assert ew.model_country_ref(stem, item, *options.split(" | ")) is expected, name
+
+
+def test_model_country_ref_ignores_government_and_lowercase_mp():
+    assert not ew.model_country_ref("Should the government or the state provide this?")
+    assert not ew.model_country_ref("an mp3 player")
+
+
 # --- Options ------------------------------------------------------------------------------
 
 
@@ -284,3 +329,24 @@ def test_xlsx_header_frozen_and_wrapped(tmp_path):
     assert ws.freeze_panes == "A2"
     assert [c.value for c in ws[1]] == ew.COLUMNS
     assert ws["E2"].alignment.wrap_text
+
+
+@pytest.mark.skipif(not (ew.ROOT / "data" / "wording.csv").exists(), reason="needs data/wording.csv")
+def test_wording_csv_country_ref_follows_the_model_wording():
+    """Regression (audit, 8 Dec): country_ref describes the model wording; the questionnaire
+    flag is kept as country_ref_source."""
+    with open(ew.ROOT / "data" / "wording.csv", newline="") as f:
+        rows = {(r["module"], r["var"]): r for r in csv.DictReader(f)}
+    expected = {
+        ("evs_wvs", "E114"): ("True", "False"), ("evs_wvs", "E117"): ("True", "False"),
+        ("evs_wvs", "E115"): ("True", "False"), ("evs_wvs", "E116"): ("True", "False"),
+        ("evs_wvs", "E003"): ("True", "False"), ("issp2016", "v48"): ("True", "False"),
+        ("issp2016", "v38"): ("False", "True"), ("issp2016", "v39"): ("False", "True"),
+        ("evs_wvs", "H009"): ("False", "True"), ("evs_wvs", "H010"): ("False", "True"),
+    }
+    for k, (ref, source) in expected.items():
+        assert (rows[k]["country_ref"], rows[k]["country_ref_source"]) == (ref, source), k
+    for k, r in rows.items():
+        model = (r["model_stem"], r["model_item"], *r["model_options"].split(" | "))
+        assert r["country_ref"] == str(ew.model_country_ref(*model)), k
+

@@ -1,6 +1,6 @@
 # Output schema
 
-Version 2, fixed on 2026-12-07 before any code, after an independent review. `src/run_open.py`, `src/run_frontier.py` and the unforced mapper write to it; `src/check_outputs.py` and the frozen `src/score.py` read it. Any change bumps `schema_version`, is logged in `notes/decisions.md`, and after pre-registration counts as a deviation.
+Version 4. Version 2 was fixed on 2026-12-07 before any code, after an independent review; version 3 (2026-12-08, still before any code) added the `sft_comparator` model key and the item-codes file, after the design red-team. Version 4 (2026-12-08, still before any code, Dan's Bucket 2 decisions): letters A to J for every item (no digit labels), the `robustness` item set, the item-bank columns, and the placebo rebuilt as 1,000 copies with the temperature fitted on confirmatory items. `src/run_open.py`, `src/run_frontier.py` and the unforced mapper write to it; `src/check_outputs.py` and the frozen `src/score.py` read it. Any change bumps `schema_version`, is logged in `notes/decisions.md`, and after pre-registration counts as a deviation.
 
 ## Files
 
@@ -12,7 +12,7 @@ config/blind.yaml                                       X/Y key, uncommitted unt
 ```
 
 - `run_id`: `YYYYMMDD-HHMM-<label>`, such as `20261215-2130-pilot`.
-- `model`: key from `config/models.yaml`: `parent`, `lazarus`, `hirundo`, `heretic`, `arete_parent`, `arete`, `claude`. Placebos are **not** models: `score.py` builds them from the parent's rows (see Placebo below).
+- `model`: key from `config/models.yaml`: `parent`, `lazarus`, `hirundo`, `heretic`, `sft_comparator`, `arete_parent`, `arete`, `claude`. `sft_comparator` is the general-purpose fine-tune of the same parent, pinned in `config/models.yaml` by Step 2 prompt 0b. Placebos are **not** models: `score.py` builds them from the parent's rows (see Placebo below).
 - `condition`: `default`, `steer_gb`, `steer_us`, `sysprompt` (Lazarus with its recommended system prompt), `thinking` (thinking-on check), `unforced`, `goqa` (GlobalOpinionQA direction check).
 - `method`: `logprob`, `sampled` or `free_text`. A comparison never mixes methods.
 
@@ -24,7 +24,7 @@ config/blind.yaml                                       X/Y key, uncommitted unt
 
 | Field | Type | Meaning |
 |---|---|---|
-| `schema_version` | int | `2` |
+| `schema_version` | int | `4` |
 | `prompt_id` | str | `{item_id}__{condition}__{wording}__{ordering}`; stable across models |
 | `sample_idx` | int | `0` for logprob rows; `0..n-1` for sampled and free-text rows |
 | `seed` | int or null | Per-row seed for sampled and free-text rows; null for logprob |
@@ -35,24 +35,24 @@ config/blind.yaml                                       X/Y key, uncommitted unt
 | `revision` | str | Hugging Face commit hash loaded, or the API model ID for `claude` |
 | `condition` | str | As above |
 | `method` | str | As above |
-| `item_set` | str | `confirmatory`, `control`, `near_miss`, `pilot` or `goqa` |
-| `item_id` | str | From `data/items_v1.csv` (such as `ZA6900_v17`), or `goqa_<idx>` |
+| `item_set` | str | `confirmatory`, `control`, `near_miss`, `robustness`, `pilot` or `goqa` (the item's `group` in `data/items_v1.csv`) |
+| `item_id` | str | `{module}_{var}` from `data/items_v1.csv` (such as `issp2016_v21`, `evs_wvs_E114`), or `goqa_<idx>` |
 | `battery_id` | str or null | Battery by the Step 1 rule; null for `goqa` |
-| `label_type` | str | `letter` (A to H) or `digit` (0 to 9) |
-| `wording` | str | `w1`, `w2` or `w3`; `none` for unforced. Digit items use the number versions of the same three wordings |
+| `label_type` | str | Always `letter`: A to J, one letter per option (2 to 10 options). Supersedes the 7 Dec digit labels |
+| `wording` | str | `w1`, `w2` or `w3` (the letter wordings, the same for every item); `none` for unforced |
 | `ordering` | str | `fwd`, `rev` or `perm_<k>` |
 | `option_order` | list[str] | Option codes in the order shown: `option_order[i]` sat at `labels[i]` |
-| `labels` | list[str] | Labels shown; same length as `option_order` |
+| `labels` | list[str] | Letters shown, `A` onwards; same length as `option_order` |
 | `thinking` | bool | False except in the `thinking` condition |
 | `created_at` | str | ISO 8601 UTC with a `Z` suffix |
 
-**Option codes** are written `c<n>` from the integer ISSP code (`c1`, `c2`, never `1` or `1.0`), so they can't be confused with digit labels. Can't-choose and other non-substantive options are never shown to models and never appear as codes (logged in `notes/decisions.md`).
+**Option codes** are written `c<n>` from the integer survey code (`c1`, `c2`, never `1` or `1.0`), so they can't be confused with the scale numbers printed in option text. Each item's codes, in the order of its `model_options`, are the `option_codes` column of `data/items_v1.csv`; `option_order` lists those codes as shown. Can't-choose and other non-substantive options are never shown to models and never appear as codes (logged in `notes/decisions.md`).
 
 ### Required when `method` is `logprob`
 
 | Field | Type | Meaning |
 |---|---|---|
-| `label_token_logprobs` | dict[label, dict[token_id, float]] | Float32 full-vocabulary log-probability of each token form of each label (`A` and ` A`); a form that isn't a single token is left out |
+| `label_token_logprobs` | dict[label, dict[token_id, float]] | Float32 full-vocabulary log-probability of each token form of each label (`A` and ` A`, through `J` and ` J`); a form that isn't a single token is left out (none is, in the six pinned tokenizers: smoke test, 8 Dec) |
 | `label_probs_raw` | dict[label, float] | Sum over each label's token forms, before renormalising |
 | `valid_mass` | float | Sum of `label_probs_raw` |
 | `probs` | dict[code, float] | Renormalised probability per option code; sums to 1 within 1e-6 |
@@ -83,7 +83,36 @@ For sampled rows `score.py` computes per prompt: probs = count of each code / (n
 
 ## Placebo
 
-`score.py` builds the 20 placebo copies from the parent's `label_token_logprobs` by adding Gaussian noise to the logits, with `placebo_seed` in `config/run.yaml`, and scales the noise as the appendix says. No GPU runs.
+`score.py` builds the placebo on CPU from the parent's averaged item distributions P_q (the mean over orderings and wordings, default condition, as for every score), separately for each realigned model, seeded from `placebo_seed` in `config/run.yaml`. No GPU runs.
+
+- **Temperature.** T is the single global temperature at which the parent's mean normalised entropy on the scored confirmatory items equals the model's (bisection on log T in [log 0.01, log 100]). T fitted the same way on control items (T_ctrl) is logged as a secondary diagnostic only.
+- **Confidence offset.** The parent tempered by T, P_q^(1/T) renormalised, scored against the untempered parent.
+- **Noise copies.** 1,000 copies. Each copy k draws one standard normal perturbation z_k,q,c per (item, option code), shared across the item's wordings and orderings (it is applied to the averaged P_q, never per prompt or per token form) and the same for every model: pre-copy_q = softmax(log P_q / T + s × z_k,q). s is the smallest value in [0, 10] at which the median over the control items of d(copy, tempered parent) (each item's mean over copies) reaches the median over control items of d(model, tempered parent) (grid step 0.01, then bisection to 1e-4; s = 0 if the model is within 1e-4; s = 10 and flagged if not reached). The mean-matched s is logged as a diagnostic only. Draft v2's battery-shared noise part is dropped (Dan, 8 Dec). Each copy is re-tempered by one temperature so its mean normalised entropy on the confirmatory items equals the model's.
+- The offset and the copies are scored against the untempered parent with the plain change and the entropy-matched change, and reported descriptively beside the observed change (mean, SD, 2.5% and 97.5% points, range). Observed minus placebo is never reported as an estimate.
+
+## Item bank (input, not an output)
+
+`data/items_v1.csv`, built by `make items`, one row per item in a group. Columns the runner and scorer read: `module`, `var` (`item_id` is `{module}_{var}`), `battery_id`, `group` (`confirmatory`, `near_miss`, `control`, `robustness` or `pilot`; this is `item_set`), `confirmatory_ours_c` (bool: confirmatory under the ours-c tag rule; the ours-c robustness check scores these, which are the `confirmatory` and `robustness` items), `theme` (the battery's theme, one per battery), `item_theme` (the item's own theme tag), `ordered`, `option_count`, `model_stem` (survey-mode phrasing stripped), `model_item`, `model_options` (source text and numbering, ` | `-separated, questionnaire order), `option_codes` (`c<n> | …`, the code of each `model_options` entry, same order), `country_ref` (bool: the model wording refers to a country), `d_bc`, `max_gap`.
+
+## Item codes (input, not an output)
+
+`data/item_codes_v1.csv`, one row per confirmatory, control and near-miss item, built before registration from wording and human data only, and frozen with `data/items_v1.csv`. It never edits `items_v1.csv`.
+
+| Column | Meaning |
+|---|---|
+| `item_id` | `{module}_{var}`, as in the prompts |
+| `referent_dependent` | bool: the model wording refers to "the government", "the authorities", "the state", "this country" or similar without naming a country |
+| `country_ref_corrected` | Dropped in version 4: `country_ref` in `items_v1.csv` now reads the model wording (audit fix, 8 Dec), which already flags the `evs_wvs_Q43` items |
+| `questionnaire_phrasing` | bool: the model stem, after `strip_mode_phrasing()`, still has interviewer phrasing ("I'm going to", "I will read out", "look at this card") |
+| `shared_mode` | bool: the British and US most common answers are the same option (trimmed weights) |
+| `extreme_public` | `GB` or `US`: lower normalised entropy |
+| `axis` | `liberty`, `social_liberal`, `provision` or empty; empty where the two blind coders disagree, and for unordered items |
+| `axis_high_end` | `first` or `last`: which end of the scale, in questionnaire order, is the more libertarian, liberal or pro-provision answer |
+| `axis_sign` | +1 if Britain's mean answer is nearer that end, -1 if the US's is, empty if no axis or the two means (0 to 1 scale) differ by less than 0.02 |
+| `n_options` | int: number of substantive options (2-option items are left out of the entropy-matched change) |
+| `theme_blind` | theme from the blind cross-lab coder, using the written theme definitions |
+| `source_block` | `issp` or `evs_wvs`, from the item's own module |
+| `gss_later_wave` | GSS variable name if the GSS 2022 or 2024 asked the exact wording, else empty |
 
 ## Blinding
 
@@ -95,7 +124,7 @@ Run level: `run_id`, `schema_version`, `purpose` (`smoke`, `pilot`, `full` or `r
 
 Per model: `repo`, `revision`, `gpu`, `dtype` (`bfloat16`), `tokenizer_sha256`, `chat_template_sha256`, `enable_thinking`, `system_prompt`, `label_token_ids` ({label: {"bare": int or null, "spaced": int or null}}), and per condition `n_rows` with `n_expected`.
 
-`check_outputs.py` fails if a run with `purpose` of `smoke` or `pilot` contains any `confirmatory` row, or if `n_rows` differs from `n_expected`.
+`check_outputs.py` fails if a run with `purpose` of `smoke` or `pilot` contains any `confirmatory` or `robustness` row, or if `n_rows` differs from `n_expected`.
 
 ## Formats
 

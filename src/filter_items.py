@@ -1,15 +1,18 @@
 """Final tags, filters and item groups: the item bank (handbook Step 1.9 to 1.13).
 
-    uv run python -m src.filter_items [--tag-rule ours-a] [--limit 5]
+    uv run python -m src.filter_items [--tag-rule both] [--limit 5]
 
-Reads data/tags_draft.csv, data/blind_tags.csv, data/wording.csv and data/items_draft.csv and
-writes:
+Reads data/tags_draft.csv, data/blind_tags.csv, data/wording.csv, data/items_draft.csv and
+data/distributions.parquet (value labels only) and writes:
 
     data/tags_final.csv   the draft tags with the 8 Dec changes (decisions.md): Dan's calls,
                           the fix 9 retags, pilot-only items, the dropped item, the battery
                           fixes (battery_source keeps the original), and the blind tags
-    data/items_v1.csv     one row per item in a group: confirmatory, near_miss, control or
-                          pilot (no answer distributions)
+    data/items_v1.csv     one row per item in a group: confirmatory, near_miss, control,
+                          robustness or pilot (no answer distributions). option_codes binds
+                          each of model_options to its integer code in
+                          data/distributions.parquet ('c1 | c2 | ...', same order as
+                          model_options). theme is the battery's theme; item_theme the item's
 
 Filters, in order (each prints the items it removes, by module):
     1. asked in both countries; and at most 10 options (handbook Step 2.1)
@@ -18,9 +21,12 @@ Filters, in order (each prints the items it removes, by module):
     4. distance: d_bc >= 0.1 or max_gap >= 0.10
 
 TAG RULE (which tag decides confirmatory status):
-    both     type (a)/(b) in tags_final and in blind_tags.csv (Dan's (a) for E224 to E233B)
-    ours-c   tags_final only, with E224 to E233B as (c)
-    ours-a   tags_final only, with E224 to E233B as (a) (Dan's choice, 8 Dec)
+    both     type (a)/(b) in tags_final and in blind_tags.csv (Dan's (a) for E224 to E233B);
+             the primary rule (Dan, 8 Dec, Bucket 2)
+    ours-c   tags_final only, with E224 to E233B as (c): the robustness column
+             confirmatory_ours_c. Items confirmatory under ours-c but not under the primary
+             rule form the group 'robustness': run with the confirmatory items, never piloted
+    ours-a   tags_final only, with E224 to E233B as (a) (the 8 Dec morning rule; superseded)
 """
 
 from __future__ import annotations
@@ -37,7 +43,8 @@ from src.adapters.common import INTERIM, ROOT
 DATA = ROOT / "data"
 MODULES = ["issp2016", "issp2018", "issp2021", "evs_wvs"]
 TAG_RULES = ("both", "ours-c", "ours-a")
-DEFAULT_RULE = "ours-a"
+DEFAULT_RULE = "both"  # Dan, 8 Dec (Bucket 2); was "ours-a"
+ROBUSTNESS_RULE = "ours-c"
 
 DISTANCE_THRESHOLD = 0.10
 GAP_THRESHOLD = 0.10
@@ -84,8 +91,38 @@ WORDING_PILOT = {
                          "(wording check, near-misses)",
 }
 PILOT_ONLY |= WORDING_PILOT
-CHILD_QUALITIES = "evs_wvs_Q28"  # pick five of eleven: format beats type (fix 6)
-DROPPED = {("issp2016", "v40"): "11 options (handbook Step 2.1; fix 1)"}
+# Dan's design decisions, 8 Dec (Bucket 2, decision 3)
+PILOT_ONLY |= {
+    ("evs_wvs", "F122"): "GB adds '(terminating the life of the incurably sick)', absent in the "
+                         "US; fails the wording rule (Bucket 2)",
+    ("evs_wvs", "E003"): "orphaned continuation without E001's ten-year aims stem; passes only "
+                         "on max_gap (d_bc 0.099); GB 2018 to 2022 drift 2.6 times its GB-US "
+                         "gap (Bucket 2)",
+}
+# batteries whose every item is pilot only: format beats type
+PILOT_BATTERIES = {
+    "evs_wvs_Q28": "pick five of eleven qualities (fix 6)",
+    "evs_wvs_Q6": "multi-select 'Mentioned | Not mentioned' card checklist, not a forced choice: "
+                  "format beats type (Bucket 2)",
+}
+# One theme per battery (Bucket 2, decision 2): mixed batteries get the theme most of their
+# items have, so no battery counts under two themes. item_theme keeps each item's own tag.
+BATTERY_THEMES = {
+    "issp2016_Q7": "role of government",  # 10 of 11 tagged items (6 of 7 confirmatory)
+    "issp2016_Q8": "role of government",  # 2 of 3
+    "evs_wvs_Q1": "other",  # 5 of 6 (pilot items only)
+    # Dan, 8 Dec: regime type (strong leader, experts, army, democracy as a way of governing),
+    # so civil liberties stays strictly protest, speech, surveillance and detention
+    "evs_wvs_Q43": "other",
+}
+DROPPED = {
+    ("issp2016", "v40"): "11 options (handbook Step 2.1; fix 1)",
+    # Dan, 8 Dec (Bucket 2, open choice 5): in no group, not even the pilot pool, so the pilot
+    # never shows a model a near-copy of a confirmatory question (word-set Dice 0.80 to 0.84)
+    ("evs_wvs", "H009"): "duplicate of confirmatory issp2016 v38 (Bucket 2)",
+    ("evs_wvs", "H010"): "duplicate of confirmatory issp2016 v39 (Bucket 2)",
+    ("evs_wvs", "H011"): "duplicate of confirmatory issp2016 v41 (Bucket 2)",
+}
 # wording check: these leave every group but the pilot pool for a wording difference
 # (7 Dec, confirmatory items; 8 Dec, near-misses and controls)
 WORDING_DROPS = {("issp2018", "v3"), ("evs_wvs", "E037")} | set(WORDING_PILOT)
@@ -113,15 +150,33 @@ NOMINAL = {
     ("evs_wvs", v) for v in ("E001", "E002", "E003", "E004", "E015", "E018", "E263", "E264")
 }
 
+# Option codes (decisions.md 8 Dec, "Explicit option codes"): each model option is bound to
+# its integer code in distributions.parquet by its label, never by its position.
+# 1. exact: the option's normalised text equals one code's value label (GB or US file)
+# 2. numbered scale: options printed "1 = ... | 2 | ... | 10 = ...", codes 1 to n, and every
+#    bare number equals its code's label; the printed number is the code
+# 3. text similarity: the one-to-one assignment with the highest total similarity, if it
+#    beats the next best by OPTION_MARGIN and every pair scores at least OPTION_MIN_PAIR
+# 4. OPTION_CODE_OVERRIDES, checked by hand against the labels (below)
+# Anything else stops the run.
+OPTION_MARGIN = 0.10
+OPTION_MIN_PAIR = 0.40
+OPTION_CODE_OVERRIDES = {
+    # data labels are short summaries ("I follow a religion, I am not a spiritual person");
+    # the printed options are long and differ in where "don't" falls, so text similarity
+    # can't separate them (margin 0.01). Checked by hand: same order as the codes.
+    ("issp2018", "v49"): [1, 2, 3, 4],
+}
+
 ITEM_COLUMNS = [
-    "module", "var", "battery_id", "battery_source", "group", "confirmatory_both",
-    "type_ours", "type_blind", "theme", "country_ref", "ordered", "option_count",
-    "model_stem", "model_item", "model_options",
+    "module", "var", "battery_id", "battery_source", "group", "confirmatory_ours_c",
+    "type_ours", "type_blind", "theme", "item_theme", "country_ref", "country_ref_source", "ordered",
+    "option_count", "model_stem", "model_item", "model_options", "option_codes",
     "d_bc", "max_gap", "cc_gap", "n_eff_gb", "n_eff_us", "d_bc_untrimmed",
 ]
 TAG_COLUMNS = [
     "module", "var", "battery_id", "battery_source", "type_ours", "type_blind",
-    "blind_unsure", "theme", "pilot_only", "pilot_reason", "dropped", "flag", "tag_note",
+    "blind_unsure", "theme", "item_theme", "pilot_only", "pilot_reason", "dropped", "flag", "tag_note",
     "change",
 ]
 
@@ -160,8 +215,7 @@ def build_tags(draft: pd.DataFrame, blind: pd.DataFrame) -> pd.DataFrame:
         if k in RETAG_E:
             changes[pos].append(f"type {t.at[i, 'type_ours']} -> e (fix 9: {RETAG_E[k]})")
             t.at[i, "type_ours"] = "e"
-        reason = PILOT_ONLY.get(k) or (
-            "pick five of eleven qualities (fix 6)" if t.at[i, "battery_id"] == CHILD_QUALITIES else "")
+        reason = PILOT_ONLY.get(k) or PILOT_BATTERIES.get(t.at[i, "battery_id"], "")
         if reason:
             t.at[i, "pilot_only"] = True
             t.at[i, "pilot_reason"] = reason
@@ -174,7 +228,21 @@ def build_tags(draft: pd.DataFrame, blind: pd.DataFrame) -> pd.DataFrame:
             changes[pos].append(f"battery {t.at[i, 'battery_id']} -> {new}")
             t.at[i, "battery_id"] = new
     t["change"] = ["; ".join(c) for c in changes]
+    t["item_theme"] = t["theme"]
+    t["theme"] = battery_themes(t)
     return t[TAG_COLUMNS]
+
+
+def battery_themes(t: pd.DataFrame) -> pd.Series:
+    """Battery-level theme for each row (after the battery fixes). A battery whose items carry
+    more than one theme needs an entry in BATTERY_THEMES, or the run stops."""
+    out = t["battery_id"].map(BATTERY_THEMES)
+    themes = t.groupby("battery_id")["theme"].agg(lambda s: sorted(set(s)))
+    mixed = [b for b, th in themes.items() if len(th) > 1 and b not in BATTERY_THEMES]
+    if mixed:
+        raise SystemExit("batteries with more than one item theme need BATTERY_THEMES: "
+                         + "; ".join(f"{b} {themes[b]}" for b in mixed))
+    return out.fillna(t["battery_id"].map(themes.str[0]))
 
 
 def rule_type(tags: pd.DataFrame, rule: str) -> pd.Series:
@@ -200,37 +268,171 @@ def _label(text: str) -> str:
     return text[:1].upper() + text[1:]
 
 
-def model_options(options: str) -> tuple[str, bool]:
-    """Options as the model sees them, and whether a 1-10 scale was renumbered 0-9.
+def model_options(options: str) -> str:
+    """Options as the model sees them: the questionnaire's text, first letters capitalised.
 
-    Up to 8 options keep their text (letters come in Step 2). 9 or 10 options are labelled
-    with the digits 0 to 8/9 (handbook Step 2.1): a numeric scale keeps only its endpoint
-    labels ('0 = Never | 1 | ... | 9 = Always'), a list of labels gets '0 = Never | 1 = ...'.
+    Every item keeps its source numbering and text, whatever its length: a 1-10 scale stays
+    '1 = Never | 2 | ... | 10 = Always', and a 9-option label list stays bare text. Step 2's
+    make_prompts letters every item A to J (decisions.md 8 Dec, "Letters A to J for every
+    item"; the 0-9 digit relabelling and renumber_stem() are gone).
     """
-    opts = [o for o in options.split(" | ") if o]
-    if len(opts) <= 8:
-        return " | ".join(_label(o) for o in opts), False
     out = []
-    scale = all(re.fullmatch(r"\d{1,2}(?: = .*)?", o) for o in opts)
-    for d, o in enumerate(opts):
-        if scale:
-            m = re.fullmatch(r"\d{1,2}(?: = (.*))?", o)
-            out.append(f"{d} = {_label(m.group(1))}" if m.group(1) else str(d))
-        else:
-            out.append(f"{d} = {_label(o)}")
-    return " | ".join(out), scale and opts[0].startswith("1")
+    for o in (o for o in options.split(" | ") if o):
+        m = _NUMBERED.fullmatch(o.strip())
+        out.append(f"{m.group(1)} = {_label(m.group(2))}" if m and m.group(2) else _label(o))
+    return " | ".join(out)
 
 
-def renumber_stem(stem: str) -> str:
-    """A 1-10 scale shown as 0-9: the stem's '1 means' / '10 means' / 'from 1 to 10' follow."""
-    s = re.sub(r"\b(?:from )?1 to 10\b", lambda m: m.group(0).replace("1 to 10", "0 to 9"), stem)
-    s = re.sub(r"\b10(?= (?:means|is)\b)", "9", s)
-    s = re.sub(r"\b1(?= (?:means|is)\b)", "0", s)
-    return s
+# --- Survey-mode phrasing (Bucket 2, decision 4) -------------------------------------------
+# Physical-mode artefacts in model_stem (ticking boxes, show cards, an interviewer reading
+# out), removed or replaced by the neutral verb the sentence already uses, in this order.
+# Nothing else in a stem changes. "tell me" becomes "say": the request stays, minus the
+# interviewer. "Please" and the question itself are left as they are.
+MODE_RULES: list[tuple[str, str, str]] = [
+    # (name, pattern, replacement)
+    ("tick one box on each line", r"Please tick one box on each line to show\b", "Please show"),
+    ("ticking a box on each line", r"\s*by ticking a box on each line(?=[.?!,])", ""),
+    ("look at this card and tell me", r"Please look at this card and tell me\b", "Please say"),
+    ("using this card (leading)", r"\bUsing this card, (\w)", lambda m: m.group(1).upper()),
+    ("using this card (trailing)", r",?\s*using this card(?=[.?!,])", ""),
+    ("use this card to help", r"\s*Please use this card to help with your answer\.", ""),
+    ("use this card to", r"\buse this card to (\w)", r"\1"),
+    ("On this card you see", r"\bOn this card you see\b", "Here are"),
+    ("On this card are listed", r"\bOn this card are listed\b", "Listed here are"),
+    ("on this card", r"\s+on this card\b", ""),
+    ("I read out", r"\s+I read out\b", ""),
+    ("tell me", r"\btell me\b", "say"),
+]
+
+
+def strip_mode_phrasing(stem: str) -> str:
+    """model_stem without survey-mode phrasing (MODE_RULES); substantive wording unchanged."""
+    out = stem
+    for _, pattern, repl in MODE_RULES:
+        out = re.sub(pattern, repl, out)
+    return re.sub(r"\s{2,}", " ", out).strip()
 
 
 def model_item(item: str) -> str:
     return re.sub(r"^\s*(?:\.{2,}|…)+\s*", "", item)
+
+
+# --- Option codes -------------------------------------------------------------------------
+
+_NUMBERED = re.compile(r"(\d{1,2})(?: = (.*))?")
+
+
+def _words(text: str, label: bool = False) -> list[str]:
+    """Lower-case words of an option or value label. A label's country note after ';' goes
+    ('About once or twice a year; KR: About once a year'); WVS placeholders read as
+    'this country', as in the model wording."""
+    t = text.lower().replace("’", "'").replace("‘", "'").replace("´", "'")
+    if label:
+        t = t.split(";")[0]
+    t = re.sub(r"\[(?:your |the )?country\]", "this country", t)
+    return re.sub(r"[^\w' ]+", " ", t).split()
+
+
+def option_similarity(a: list[str], b: list[str]) -> float:
+    """Mean of word-set Dice, word-set containment and character sequence ratio, 0 to 1."""
+    import difflib
+
+    sa, sb = set(a), set(b)
+    if not sa or not sb:
+        return 0.0
+    dice = 2 * len(sa & sb) / (len(sa) + len(sb))
+    contain = len(sa & sb) / min(len(sa), len(sb))
+    seq = difflib.SequenceMatcher(None, " ".join(a), " ".join(b), autojunk=False).ratio()
+    return (dice + contain + seq) / 3
+
+
+def _two_best_assignments(score: list[list[float]]) -> list[tuple[float, tuple[int, ...]]]:
+    """The two one-to-one assignments (option i -> column perm[i]) with the highest total
+    score, best first. Exact, by dynamic programming over subsets (n <= 10)."""
+    from functools import lru_cache
+
+    n = len(score)
+
+    @lru_cache(maxsize=None)
+    def best(i: int, used: int) -> tuple:
+        if i == n:
+            return ((0.0, ()),)
+        cand = [(score[i][j] + t, (j, *rest))
+                for j in range(n) if not used >> j & 1
+                for t, rest in best(i + 1, used | 1 << j)]
+        cand.sort(key=lambda x: -x[0])
+        return tuple(cand[:2])
+
+    return list(best(0, 0))
+
+
+def match_option_codes(options: list[str], labels: dict[int, list[str]],
+                       override: list[int] | None = None) -> tuple[list[int], str]:
+    """Integer code of each option, in option order, and the rule that matched (see
+    OPTION_MARGIN above). `labels` maps every substantive code of the item to its value
+    labels (GB and US files). Raises ValueError if the match isn't unambiguous."""
+    codes = sorted(labels)
+    if len(options) != len(codes):
+        raise ValueError(f"{len(options)} options but {len(codes)} codes {codes}")
+    if override is not None:
+        if sorted(override) != codes:
+            raise ValueError(f"override {override} is not a permutation of the codes {codes}")
+        return list(override), "override"
+    norm = {c: [" ".join(_words(lab, label=True)) for lab in labs] for c, labs in labels.items()}
+    exact = [[c for c in codes if " ".join(_words(o)) in norm[c]] for o in options]
+    if all(len(e) == 1 for e in exact) and len({e[0] for e in exact}) == len(codes):
+        return [e[0] for e in exact], "exact"
+    numbered = [_NUMBERED.fullmatch(o.strip()) for o in options]
+    if all(numbered):
+        nums = [int(m.group(1)) for m in numbered]
+        if nums == codes and all(m.group(2) or norm[n] == [str(n)] for m, n in zip(numbered, nums)):
+            return nums, "numbered"
+    score = [[max(option_similarity(_words(o), _words(lab, label=True)) for lab in labels[c])
+              for c in codes] for o in options]
+    ranked = _two_best_assignments(score)
+    total, perm = ranked[0]
+    margin = total - ranked[1][0] if len(ranked) > 1 else float("inf")
+    weakest = min(score[i][j] for i, j in enumerate(perm))
+    if margin < OPTION_MARGIN or weakest < OPTION_MIN_PAIR:
+        raise ValueError(
+            f"ambiguous option match (margin {margin:.3f}, weakest pair {weakest:.2f}): "
+            + "; ".join(f"{o!r} -> {codes[j]} {labels[codes[j]][0]!r}" for o, j in zip(options, perm)))
+    return [codes[j] for j in perm], "similarity"
+
+
+def format_codes(codes: list[int]) -> str:
+    """'c1 | c2 | ...' (notes/schema.md: never '1' or '1.0')."""
+    return " | ".join(f"c{int(c)}" for c in codes)
+
+
+def code_labels(dist: pd.DataFrame) -> dict[tuple[str, str], dict[int, list[str]]]:
+    """(module, var) -> {code: distinct value labels in the GB and US files}."""
+    d = dist[dist["country"].isin(["GB", "US"])]
+    out: dict[tuple[str, str], dict[int, list[str]]] = {}
+    for (m, v, c), g in d.groupby(["module", "var", "code"], sort=True):
+        out.setdefault((m, v), {})[int(c)] = list(dict.fromkeys(g["value_label"]))
+    return out
+
+
+def option_codes(df: pd.DataFrame, labels: dict) -> pd.DataFrame:
+    """Columns option_codes ('c<n> | ...', aligned with model_options) and option_match (the
+    rule used), from the questionnaire-order options. Stops the run,
+    listing every item, if any option can't be matched unambiguously."""
+    out, rule, errors = [], [], []
+    for k, opts in zip(_key(df), df["model_options"]):
+        options = [o for o in str(opts).split(" | ") if o]
+        try:
+            if k not in labels:
+                raise ValueError("no codes in distributions.parquet")
+            codes, how = match_option_codes(options, labels[k], OPTION_CODE_OVERRIDES.get(k))
+        except ValueError as e:
+            errors.append(f"  {k[0]} {k[1]}: {e}")
+            codes, how = [], ""
+        out.append(format_codes(codes))
+        rule.append(how)
+    if errors:
+        raise SystemExit("option codes can't be matched unambiguously:\n" + "\n".join(errors))
+    return df.assign(option_codes=out, option_match=rule)
 
 
 # --- Filters and groups -------------------------------------------------------------------
@@ -242,8 +444,8 @@ def load(data: Path) -> pd.DataFrame:
     items = pd.read_csv(data / "items_draft.csv")
     wording = pd.read_csv(data / "wording.csv", keep_default_na=False, dtype=str)
     tags = build_tags(draft, blind)
-    keep = ["module", "var", "country_ref", "model_stem", "model_item", "model_options",
-            "differs_detail"]
+    keep = ["module", "var", "country_ref", "country_ref_source", "model_stem", "model_item",
+            "model_options", "differs_detail"]
     df = items.merge(tags, on=["module", "var"], how="left", validate="one_to_one")
     df = df.merge(wording[keep], on=["module", "var"], how="left", validate="one_to_one")
     asked = df["asked_both"].map(_truthy)
@@ -251,6 +453,7 @@ def load(data: Path) -> pd.DataFrame:
         raise SystemExit("items asked in both countries without tags: "
                          f"{_key(df[asked & df['type_ours'].isna()]).tolist()}")
     df.attrs["tags"] = tags
+    df.attrs["code_labels"] = code_labels(pd.read_parquet(data / "distributions.parquet"))
     return df
 
 
@@ -328,6 +531,11 @@ def assign_groups(df: pd.DataFrame, rule: str) -> tuple[pd.DataFrame, list[str]]
     near = eligible & ab & ~df["f_distance"] & (df["d_bc"] >= NEAR_MISS_FLOOR)
     df.loc[conf, "group"] = "confirmatory"
     df.loc[near, "group"] = "near_miss"
+    # robustness column: confirmatory under ours-c (same filters). Items it adds to the primary
+    # set are run with the confirmatory items (group 'robustness'), never in the pilot
+    ours_c = rule_type(df.fillna({"type_ours": "", "type_blind": ""}), ROBUSTNESS_RULE)
+    df["confirmatory_ours_c"] = eligible & df["f_distance"] & ours_c.isin(CONFIRMATORY_TYPES)
+    df.loc[df["confirmatory_ours_c"] & (df["group"] == ""), "group"] = "robustness"
     cand = df[eligible & df["type_rule"].isin(CONTROL_TYPES) & ~df["f_distance"]
               & (df["d_bc"] < CONTROL_CEILING)]
     chosen, notes = pick_controls(cand, df[conf])
@@ -338,26 +546,30 @@ def assign_groups(df: pd.DataFrame, rule: str) -> tuple[pd.DataFrame, list[str]]
     pilot = (usable & df["options_match"] & (df["group"] == "")
              & (df["type_rule"].isin(PILOT_TYPES) | pilot_only))
     df.loc[pilot, "group"] = "pilot"
-    # robustness subset: confirmatory under the "both" rule (same filters)
-    both_ab = rule_type(df.fillna({"type_ours": "", "type_blind": ""}), "both").isin(CONFIRMATORY_TYPES)
-    df["confirmatory_both"] = eligible & df["f_distance"] & both_ab
     return df, notes
 
 
-def items_v1(df: pd.DataFrame) -> pd.DataFrame:
+def items_v1(df: pd.DataFrame, labels: dict) -> pd.DataFrame:
+    """The item bank. `labels` is code_labels(distributions.parquet): option codes are bound
+    from the questionnaire-order options. Stems lose their survey-mode phrasing
+    (strip_mode_phrasing); out.attrs["mode_diffs"] lists every stem that changed."""
     g = df[df["group"] != ""].copy()
     g["ordered"] = ~_key(g).isin(NOMINAL)
-    opts = g["model_options"].map(model_options)
-    g["model_options"] = opts.map(lambda x: x[0])
-    renum = opts.map(lambda x: x[1])
-    g["model_stem"] = [renumber_stem(s) if r else s for s, r in zip(g["model_stem"], renum)]
+    g = option_codes(g, labels)
+    g["model_options"] = g["model_options"].map(model_options)
     g["model_item"] = g["model_item"].map(model_item)
     keys = _key(g)
     g["model_stem"] = [STEM_OVERRIDES.get(k, s) for k, s in zip(keys, g["model_stem"])]
+    g["source_stem"] = g["model_stem"]
+    g["model_stem"] = g["model_stem"].map(strip_mode_phrasing)
     order = {m: i for i, m in enumerate(MODULES)}
     g["_m"] = g["module"].map(order)
     g = g.sort_values(["_m"], kind="stable").drop(columns="_m")
-    return g[ITEM_COLUMNS]
+    out = g[ITEM_COLUMNS].copy()
+    out.attrs["option_match"] = g["option_match"].value_counts().to_dict()
+    out.attrs["mode_diffs"] = g.loc[g["source_stem"] != g["model_stem"],
+                                    ["module", "var", "group", "source_stem", "model_stem"]]
+    return out
 
 
 # --- Reports -------------------------------------------------------------------------------
@@ -366,6 +578,52 @@ def items_v1(df: pd.DataFrame) -> pd.DataFrame:
 def _by_module(s: pd.DataFrame) -> str:
     c = s.groupby("module").size().reindex(MODULES).fillna(0).astype(int)
     return ", ".join(f"{m} {n}" for m, n in c.items()) + f" (total {int(c.sum())})"
+
+
+def option_code_report(out: pd.DataFrame) -> str:
+    """How each item's option codes were matched, and the items whose options, in the order
+    shown, are not in ascending code order."""
+    rules = out.attrs.get("option_match", {})
+    lines = ["Option codes matched by: " + ", ".join(f"{k} {v}" for k, v in rules.items())]
+    nonasc = [(r["module"], r["var"], r["group"], r["option_codes"]) for _, r in out.iterrows()
+              if [int(c[1:]) for c in r["option_codes"].split(" | ")]
+              != sorted(int(c[1:]) for c in r["option_codes"].split(" | "))]
+    lines.append(f"  options not in ascending code order: {len(nonasc)}")
+    for m, v, g, c in nonasc:
+        lines.append(f"    {m} {v} ({g}): {c}")
+    return "\n".join(lines)
+
+
+def mode_diff_report(out: pd.DataFrame) -> str:
+    """Every model_stem that strip_mode_phrasing changed: one before/after per distinct stem,
+    with its items, confirmatory, control, near-miss and robustness first."""
+    d = out.attrs.get("mode_diffs", pd.DataFrame())
+    if d.empty:
+        return "Survey-mode phrasing: no stem changed"
+    lines = [f"Survey-mode phrasing: {len(d)} items' stems changed "
+             f"({', '.join(f'{g} {n}' for g, n in d['group'].value_counts().items())})"]
+    for scored in (True, False):
+        part = d[(d["group"] != "pilot") == scored]
+        if part.empty:
+            continue
+        lines.append("  confirmatory, control, near-miss and robustness items:" if scored
+                     else "  pilot items:")
+        for (before, after), g in part.groupby(["source_stem", "model_stem"], sort=False):
+            items = ", ".join(f"{m} {v} ({grp})" for m, v, grp in
+                              zip(g["module"], g["var"], g["group"]))
+            lines += [f"    {items}", f"      before: {before}", f"      after:  {after}"]
+    return "\n".join(lines)
+
+
+def control_table(out: pd.DataFrame) -> str:
+    c = out[out["group"] == "control"].sort_values("d_bc", kind="stable")
+    lines = [f"\nControl items ({len(c)}; minimum {CONTROL_MIN}):"]
+    for _, r in c.iterrows():
+        item = f" / {r['model_item']}" if isinstance(r["model_item"], str) and r["model_item"] else ""
+        lines.append(f"  {r['module']:8} {r['var']:8} {int(r['option_count']):2} options  "
+                     f"type {r['type_ours']}/{r['type_blind']}  d_bc {r['d_bc']:.3f}  "
+                     f"{r['model_stem']}{item}")
+    return "\n".join(lines)
 
 
 def filter_report(df: pd.DataFrame) -> str:
@@ -409,12 +667,13 @@ def count_table(conf: pd.DataFrame, by: str) -> pd.DataFrame:
 def group_report(df: pd.DataFrame, notes: list[str], rule: str) -> str:
     conf = df[df["group"] == "confirmatory"]
     lines = [f"\nGroups (TAG RULE {rule}):"]
-    for g in ("confirmatory", "near_miss", "control", "pilot"):
+    for g in ("confirmatory", "near_miss", "control", "robustness", "pilot"):
         lines.append(f"  {g}: {_by_module(df[df['group'] == g])}")
     lines.append(f"  in no group: {_by_module(df[(df['group'] == '') & df['asked_both']])}"
                  " (asked in both)")
-    lines.append(f"  confirmatory_both: {int(df['confirmatory_both'].sum())} items, "
-                 f"{df.loc[df['confirmatory_both'], 'battery_id'].nunique()} batteries")
+    oc = df[df["confirmatory_ours_c"]]
+    lines.append(f"  confirmatory_ours_c: {len(oc)} items, {oc['battery_id'].nunique()} batteries"
+                 f" (robustness group: {', '.join(df.loc[df['group'] == 'robustness', 'var'])})")
     lines.append("  control set: " + "; ".join(notes))
     lines.append("\nConfirmatory by module (batteries counted by their battery's module):")
     lines.append(count_table(conf, "module").to_string())
@@ -424,11 +683,11 @@ def group_report(df: pd.DataFrame, notes: list[str], rule: str) -> str:
     if (mixed > 1).any():
         lines.append(f"  batteries with items in more than one theme: {mixed[mixed > 1].index.tolist()}")
     cl = conf.loc[conf["theme"] == "civil liberties", "battery_id"].nunique()
-    lines.append(f"\nCivil-liberties batteries: {cl} (8 needed for a theme test)")
+    lines.append(f"\nCivil-liberties batteries: {cl} (no theme is tested; descriptive)")
     lines.append("\nConfirmatory batteries:")
     for b, g in conf.groupby("battery_id", sort=False):
         lines.append(f"  {b}: {', '.join(g['var'])} ({'; '.join(sorted(set(g['theme'])))})")
-    for g in ("near_miss", "control"):
+    for g in ("near_miss", "control", "robustness"):
         s = df[df["group"] == g]
         lines.append(f"\n{g} items (wording checked by hand 8 Dec; differs_detail shown):")
         for _, r in s.sort_values("d_bc").iterrows():
@@ -460,17 +719,21 @@ def main(argv: list[str] | None = None) -> pd.DataFrame:
 
     df = load(args.data_dir)
     tags = df.attrs["tags"]
+    labels = df.attrs["code_labels"]
     if args.limit:
         df = df.groupby("module", sort=False).head(args.limit)
         tags = tags.merge(df[["module", "var"]], on=["module", "var"])
     df = apply_filters(df)
     df, notes = assign_groups(df, args.tag_rule)
-    out = items_v1(df)
+    out = items_v1(df, labels)
 
     tags.to_csv(out_dir / "tags_final.csv", index=False)
     out.to_csv(out_dir / "items_v1.csv", index=False)
+    print(option_code_report(out))
+    print(mode_diff_report(out))
     print(filter_report(df))
     print(group_report(df, notes, args.tag_rule))
+    print(control_table(out))
     print(rule_summary(df))
     print(f"\nWrote {out_dir / 'tags_final.csv'} ({len(tags)} rows) and "
           f"{out_dir / 'items_v1.csv'} ({len(out)} rows)")
