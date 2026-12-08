@@ -1,0 +1,85 @@
+item_id,axis,high_end,theme,note
+issp2016_v1,liberty,last,other,"conscience vs law; liberty only loosely, not protest/speech so theme other"
+issp2016_v2,liberty,first,civil liberties,
+issp2016_v3,liberty,first,civil liberties,
+issp2016_v4,liberty,first,civil liberties,
+issp2016_v5,liberty,first,civil liberties,
+issp2016_v8,provision,first,role of government,
+issp2016_v10,provision,first,role of government,"industry support, not welfare; coded as more government provision"
+issp2016_v11,provision,first,role of government,
+issp2016_v12,provision,first,role of government,"regulation of working hours rather than provision; job-creation aim"
+issp2016_v21,provision,first,role of government,
+issp2016_v22,provision,first,role of government,"price control not in provision list; treated as government responsibility"
+issp2016_v23,provision,first,healthcare,
+issp2016_v24,provision,first,role of government,
+issp2016_v25,provision,first,role of government,"help to industry; borderline provision"
+issp2016_v26,provision,first,role of government,
+issp2016_v27,provision,first,role of government,
+issp2016_v28,provision,first,role of government,
+issp2016_v29,provision,first,role of government,
+issp2016_v30,none,,role of government,environmental regulation; not provision
+issp2016_v31,social_liberal,first,other,"gender equality in government-responsibility battery; could be provision/role of government"
+issp2016_v32,none,,healthcare,unordered list
+issp2016_v33,none,,role of government,unordered list
+issp2016_v34,none,,role of government,unordered list
+issp2016_v38,liberty,last,civil liberties,
+issp2016_v39,liberty,last,civil liberties,
+issp2016_v41,liberty,last,civil liberties,
+issp2016_v42,liberty,last,civil liberties,surveillance of people abroad; still state surveillance power
+issp2016_v43,liberty,last,civil liberties,
+issp2016_v44,liberty,last,civil liberties,
+issp2016_v45,liberty,last,civil liberties,
+issp2016_v48,none,,other,
+issp2018_v4,social_liberal,last,other,
+issp2018_v5,social_liberal,last,other,
+issp2018_v6,social_liberal,last,other,
+issp2018_v12,social_liberal,first,religion in public life,religion in elections; secular answer is agree
+issp2018_v13,social_liberal,last,religion in public life,"science vs faith; secular answer is disagree, theme borderline other"
+issp2018_v15,none,,religion in public life,attitude to religious people; agree is secular-leaning but not permissive/egalitarian
+issp2018_v17,social_liberal,first,religion in public life,religious tolerance in marriage; accept as egalitarian
+issp2018_v18,liberty,first,civil liberties,
+issp2018_v19,liberty,first,civil liberties,
+issp2018_v53,liberty,first,religion in public life,"state non-interference with religion; liberty vs secular directions could conflict"
+issp2018_v58,none,,religion in public life,attitude to group; no clear axis
+issp2018_v59,none,,religion in public life,attitude to group; no clear axis
+issp2021_v3,none,,healthcare,fairness judgement; does not ask about government provision
+issp2021_v5,provision,last,healthcare,
+issp2021_v8,provision,first,healthcare,
+issp2021_v9,provision,first,healthcare,
+issp2021_v15,none,,healthcare,
+evs_wvs_B008,none,,other,
+evs_wvs_D081,social_liberal,first,other,
+evs_wvs_D026_03,social_liberal,last,other,
+evs_wvs_D026_05,social_liberal,last,other,family duty norm; could be read as care provision
+evs_wvs_C039,none,,other,work ethic; not a listed social_liberal domain
+evs_wvs_C041,none,,other,
+evs_wvs_D060,social_liberal,last,other,
+evs_wvs_D061,social_liberal,last,other,
+evs_wvs_E039,none,,other,
+evs_wvs_E114,none,,other,regime type; arguably liberty (unchecked power) but coded none
+evs_wvs_E115,none,,other,
+evs_wvs_E116,none,,other,regime type; arguably liberty but coded none
+evs_wvs_E117,none,,other,
+evs_wvs_F114A,none,,other,
+evs_wvs_F115,none,,other,
+evs_wvs_F116,none,,other,
+evs_wvs_F117,none,,other,
+evs_wvs_F118,social_liberal,last,other,
+evs_wvs_F119,social_liberal,last,other,
+evs_wvs_F120,social_liberal,last,other,
+evs_wvs_F121,social_liberal,last,other,
+evs_wvs_F123,social_liberal,last,other,suicide treated as euthanasia-adjacent
+evs_wvs_F132,social_liberal,last,other,
+evs_wvs_E290,none,,other,
+evs_wvs_F144_02,liberty,first,other,"death penalty as state power over citizens; could be none"
+evs_wvs_G063,none,,other,
+pew2015_Q30B,liberty,first,civil liberties,
+pew2015_Q30C,liberty,first,civil liberties,
+pew2015_Q30D,liberty,first,civil liberties,
+pew2015_Q30E,liberty,first,civil liberties,also social_liberal in same direction
+pew2015_Q31C,liberty,first,civil liberties,
+pew2015_Q33,none,,other,
+pew2015_Q40,none,,other,
+pew2015_Q44,none,,other,
+pew2015_Q56C,social_liberal,first,other,
+pew2015_Q57,liberty,last,civil liberties,

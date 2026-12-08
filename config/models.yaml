@@ -23,6 +23,12 @@ models:
     revision: dc69b95668662490d2f84db1cf0bb61f8743f806
     role: abliterated_comparator       # refusals removed from the same parent; descriptive only
     gpu: L4
+  sft_comparator:
+    repo: TeichAI/Qwen3.5-4B-Claude-Opus-Reasoning-Distill
+    revision: 54ff86a605f6dbb3f7650c8a709898111a7cb47e
+    role: sft_comparator               # Unsloth SFT, one epoch on Claude Opus/Sonnet 4.6 reasoning traces, full weights; base unsloth/Qwen3.5-4B (weights identical to the pinned parent); descriptive only
+    gpu: L4
+  # No sft_comparator_fallback: Jackrong/Qwen3.5-4B-Claude-4.6-Opus-Reasoning-Distilled failed the smoke test (decisions.md, 8 Dec).
   arete_parent:
     repo: Qwen/Qwen3.8-27B
     # Provisional until Nous confirms. Last commit before Arete-27B was published (2026-11-06).

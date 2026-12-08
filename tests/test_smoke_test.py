@@ -116,4 +116,4 @@ def test_summary_reports_failures_and_family_agreement():
     results["arete"] = {"error": "ValueError: unrecognised architecture"}
     text = summary(results)
     assert "arete         FAILED" in text
-    assert "input IDs identical within parent/lazarus/hirundo/heretic: True" in text
+    assert "input IDs identical within parent/lazarus/hirundo/heretic/sft_comparator: True" in text

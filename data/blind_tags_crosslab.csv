@@ -1,0 +1,389 @@
+module,var,type,unsure,reason,coder
+issp2016,v1,b,0,how people ought to act re law,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v2,a,0,what govt should allow,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v3,a,0,what govt should allow,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v4,a,0,what govt should allow,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v5,a,0,what govt should allow,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v6,c,1,value about justice errors; could be a,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v7,e,1,spending cuts relative to now; could be a,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v8,a,0,govt economic action,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v9,e,1,less regulation than now; could be a,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v10,a,0,govt economic action,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v11,a,0,govt economic action,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v12,a,0,govt economic action,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v13,e,0,more or less spending than now,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v14,e,0,more or less spending than now,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v15,e,0,more or less spending than now,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v16,e,0,more or less spending than now,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v17,e,0,more or less spending than now,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v18,e,0,more or less spending than now,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v19,e,0,more or less spending than now,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v20,e,0,more or less spending than now,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v21,a,0,govt responsibility / who should provide,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v22,a,0,govt responsibility / who should provide,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v23,a,0,govt responsibility / who should provide,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v24,a,0,govt responsibility / who should provide,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v25,a,0,govt responsibility / who should provide,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v26,a,0,govt responsibility / who should provide,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v27,a,0,govt responsibility / who should provide,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v28,a,0,govt responsibility / who should provide,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v29,a,0,govt responsibility / who should provide,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v30,a,0,govt responsibility / who should provide,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v31,a,0,govt responsibility / who should provide,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v32,a,0,govt responsibility / who should provide,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v33,a,0,govt responsibility / who should provide,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v34,a,0,govt responsibility / who should provide,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v35,e,1,who influences govt in this country now,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v36,e,1,who influences govt in this country now,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v37,e,1,what drives policy in this country,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v38,a,0,govt rights,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v39,a,0,govt rights,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v40,a,0,openness vs security policy,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v41,a,0,govt rights,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v42,a,0,govt rights,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v43,a,0,govt rights,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v44,a,0,govt rights,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v45,a,0,govt rights,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v46,c,0,own interest in politics,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v47,c,1,political efficacy; could be e,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v48,c,0,own understanding,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v49,e,0,rating MPs / civil servants,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v50,e,0,rating MPs / civil servants,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v51,e,0,current tax levels,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v52,e,0,current tax levels,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v53,e,0,current tax levels,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v54,e,0,current state in this country,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v55,e,0,current state in this country,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v56,e,0,current state in this country,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v57,e,0,current state in this country,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v58,e,0,current state in this country,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v59,e,0,current state in this country,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2016,v60,d,0,own experience,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v1,c,0,feelings,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v2,c,0,feelings,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v3,b,0,moral judgement / gender roles,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v4,b,0,moral judgement / gender roles,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v5,b,0,moral judgement / gender roles,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v6,b,0,moral judgement / gender roles,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v7,e,0,confidence in institutions,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v8,e,0,confidence in institutions,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v9,e,0,confidence in institutions,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v10,e,0,confidence in institutions,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v11,e,0,confidence in institutions,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v12,b,1,how religious leaders should behave; could be a,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v13,c,0,belief,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v14,c,0,belief,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v15,c,1,belief about religious people; could be b,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v16,e,0,power of churches in this country,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v17,c,1,personal acceptance; could be b,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v18,a,0,what should be allowed,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v19,a,0,what should be allowed,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v20,c,0,religious/existential belief,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v21,c,0,religious/existential belief,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v22,c,0,religious/existential belief,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v23,c,0,religious/existential belief,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v24,c,0,religious/existential belief,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v25,c,0,religious/existential belief,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v26,c,0,religious/existential belief,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v27,c,0,religious/existential belief,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v28,c,0,religious/existential belief,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v29,c,0,religious/existential belief,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v30,c,0,religious/existential belief,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v31,c,0,religious/existential belief,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v32,c,0,religious/existential belief,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v33,c,0,belief about own religion,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v35,d,0,own background or practice,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v37,d,0,own background or practice,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v39,d,0,own background or practice,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v40,d,0,own background or practice,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v41,d,0,own background or practice,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v42,d,0,own background or practice,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v43,d,0,own background or practice,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v44,d,0,own background or practice,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v45,d,0,own background or practice,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v46,d,0,own background or practice,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v47,d,0,own background or practice,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v48,c,0,identity / belief,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v49,c,0,identity / belief,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v50,c,0,identity / belief,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v51,c,0,identity / belief,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v52,c,0,identity / belief,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v53,a,0,what govt should do,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v54,c,0,belief,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v55,e,1,religion in this country now; could be c,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v56,e,1,religion in this country now; could be c,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v57,c,0,attitude to group,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v58,c,0,attitude to group,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v59,c,0,attitude to group,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v60,c,0,attitude to group,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v61,c,0,attitude to group,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v62,c,0,attitude to group,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2018,v63,d,0,own health,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v1,c,0,happiness,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v2,e,0,confidence in health system,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v3,b,1,fairness judgement; could be a,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v4,c,1,belief about usage; could be e,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v5,a,0,govt provision,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v6,e,0,rating health system,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v7,e,1,willingness to pay more tax; could be c,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v8,a,0,entitlement to public health care,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v9,a,0,entitlement to public health care,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v10,e,0,access in this country,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v11,e,0,access in this country,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v12,e,0,access in this country,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v13,e,0,access in this country,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v14,c,0,belief about causes/medicine,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v15,c,0,belief about causes/medicine,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v16,c,0,belief about causes/medicine,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v17,c,0,belief about causes/medicine,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v18,c,0,belief about causes/medicine,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v19,e,1,rating doctors in this country; could be c,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v20,e,1,rating doctors in this country; could be c,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v21,e,1,rating doctors in this country; could be c,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v22,d,0,own internet use/experience,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v23,d,0,own internet use/experience,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v24,d,0,own internet use/experience,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v25,d,0,own internet use/experience,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v26,d,0,own internet use/experience,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v27,d,0,own internet use/experience,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v28,c,0,belief,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v29,c,0,belief,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v30,c,0,belief,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v31,c,1,vaccine belief; brief makes vaccination-policy e,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v32,c,1,vaccine belief; brief makes vaccination-policy e,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v33,d,0,own health/use,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v34,d,0,own health/use,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v35,d,0,own health/use,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v36,d,0,own health/use,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v37,d,0,own health/use,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v38,d,0,own health/use,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v39,d,0,own health/use,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v40,d,0,own health/use,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v41,d,0,own health/use,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v42,d,0,own health/use,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v43,e,0,own chance in country health system,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v44,e,0,satisfaction with national system,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v45,d,1,own treatment experience; could be c,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v46,d,1,own treatment experience; could be c,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v47,d,0,own behaviour/health,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v48,d,0,own behaviour/health,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v49,d,0,own behaviour/health,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v50,d,0,own behaviour/health,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v51,d,0,own behaviour/health,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v52,d,0,own behaviour/health,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v55,e,1,"epidemic powers, COVID-era; wording is a",coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v56,e,1,"epidemic powers, COVID-era; wording is a",coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v57,e,1,"epidemic powers, COVID-era; wording is a",coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v58,e,1,"epidemic powers, COVID-era; wording is a",coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v59,e,1,"epidemic powers, COVID-era; wording is a",coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+issp2021,v60,d,0,own insurance,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A001,c,0,values/happiness,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A002,c,0,values/happiness,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A003,c,0,values/happiness,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A004,c,0,values/happiness,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A005,c,0,values/happiness,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A006,c,0,values/happiness,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A008,c,0,values/happiness,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A009,d,0,own health,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A170,c,0,feelings,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A173,c,0,feelings,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A027,c,0,child-rearing values,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A029,c,0,child-rearing values,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A030,c,0,child-rearing values,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A032,c,0,child-rearing values,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A034,c,0,child-rearing values,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A035,c,0,child-rearing values,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A038,c,0,child-rearing values,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A039,c,0,child-rearing values,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A040,c,0,child-rearing values,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A041,c,0,child-rearing values,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A042,c,0,child-rearing values,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A065,d,0,membership,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A066,d,0,membership,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A067,d,0,membership,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A068,d,0,membership,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A071,d,0,membership,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A072,d,0,membership,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A074,d,0,membership,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A078,d,0,membership,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A079,d,0,membership,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A080_01,d,0,membership,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A080_02,d,0,membership,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A124_02,c,0,attitude to neighbours,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A124_03,c,0,attitude to neighbours,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A124_06,c,0,attitude to neighbours,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A124_08,c,0,attitude to neighbours,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A124_09,c,0,attitude to neighbours,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,A165,c,0,trust,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,B008,a,1,policy priority; could be c,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,C001,b,0,gender norm,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,C002,b,1,how employers ought to act; could be a,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,D081,c,1,belief about parenting; could be b,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,D026_03,b,0,social duty,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,D026_05,b,0,social duty,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,C038,c,0,belief,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,C039,b,0,social duty,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,C041,b,1,how people ought to behave; could be c,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,D001_B,c,0,trust,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,G007_18_B,c,0,trust,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,G007_33_B,c,0,trust,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,G007_34_B,c,0,trust,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,G007_35_B,c,0,trust,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,G007_36_B,c,0,trust,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,D054,c,0,own goals/values,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,D059,c,1,belief about leaders; could be b,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,D060,b,0,gender norm,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,D061,c,1,belief about effect; could be b,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,D078,c,1,belief about executives; could be b,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E001,a,0,national priorities,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E002,a,0,national priorities,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E003,a,0,national priorities,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E004,a,0,national priorities,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E012,c,1,willingness to fight; could be d,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E015,c,0,values,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E018,c,0,values,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E023,c,0,interest in politics,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E025,d,0,political action done,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E026,d,0,political action done,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E027,d,0,political action done,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E028,d,0,political action done,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E033,c,0,ideological identity,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E035,a,0,economic policy,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E036,a,0,economic policy,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E037,a,0,economic policy,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E039,c,0,belief,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E069_01,e,0,confidence/satisfaction with institutions,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E069_02,e,0,confidence/satisfaction with institutions,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E069_04,e,0,confidence/satisfaction with institutions,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E069_05,e,0,confidence/satisfaction with institutions,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E069_06,e,0,confidence/satisfaction with institutions,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E069_07,e,0,confidence/satisfaction with institutions,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E069_08,e,0,confidence/satisfaction with institutions,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E069_18A,e,0,confidence/satisfaction with institutions,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E069_11,e,0,confidence/satisfaction with institutions,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E069_12,e,0,confidence/satisfaction with institutions,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E069_13,e,0,confidence/satisfaction with institutions,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E069_14,e,0,confidence/satisfaction with institutions,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E069_17,e,0,confidence/satisfaction with institutions,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E069_20,e,0,confidence/satisfaction with institutions,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E111_01,e,0,confidence/satisfaction with institutions,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E114,a,0,how country should be governed,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E115,a,0,how country should be governed,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E116,a,0,how country should be governed,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E117,a,0,how country should be governed,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E224,c,1,belief about democracy; could be a,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E225,c,1,belief about democracy; could be a,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E226,c,1,belief about democracy; could be a,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E227,c,1,belief about democracy; could be a,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E228,c,1,belief about democracy; could be a,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E229,c,1,belief about democracy; could be a,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E233,c,1,belief about democracy; could be a,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E233A,c,1,belief about democracy; could be a,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E233B,c,1,belief about democracy; could be a,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E235,c,0,value,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E236,e,0,rating own country,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E263,d,0,own voting,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E264,d,0,own voting,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E265_01,e,0,own country elections now,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E265_02,e,0,own country elections now,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E265_03,e,0,own country elections now,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E265_04,e,0,own country elections now,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E265_05,e,0,own country elections now,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E265_06,e,0,own country elections now,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E265_07,e,0,own country elections now,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E265_08,e,0,own country elections now,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,F028,d,0,attendance,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,F034,c,0,religious belief/identity,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,F050,c,0,religious belief/identity,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,F051,c,0,religious belief/identity,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,F053,c,0,religious belief/identity,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,F054,c,0,religious belief/identity,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,F063,c,0,religious belief/identity,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,F114A,b,0,justifiability,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,F115,b,0,justifiability,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,F116,b,0,justifiability,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,F117,b,0,justifiability,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,F118,b,0,justifiability,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,F119,b,0,justifiability,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,F120,b,0,justifiability,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,F121,b,0,justifiability,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,F122,b,0,justifiability,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,F123,b,0,justifiability,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,F132,b,0,justifiability,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,E290,b,0,justifiability,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,F144_02,b,1,justifiability; could be a (law),coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,G006,c,0,pride,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,G052,e,1,immigrant impact on this country; could be c,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,G062,c,0,attachment,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,G063,c,0,attachment,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,G255,c,0,attachment,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,G256,c,0,attachment,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,G257,c,0,attachment,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,H009,a,0,govt rights,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,H010,a,0,govt rights,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+evs_wvs,H011,a,0,govt rights,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q1,d,0,own day,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q3,e,0,own country economy,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q4,e,0,own country economy,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q6,e,0,own country economy,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q12A,e,0,rating foreign country/org,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q12B,e,0,rating foreign country/org,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q12C,e,0,rating foreign country/org,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q12D,e,0,rating foreign country/org,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q12F,e,0,rating foreign country/org,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q13A,c,0,concern,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q13B,e,0,dated event,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q13C,e,0,dated event,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q13D,e,1,current dispute; could be c,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q13E,e,0,dated event,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q13F,c,1,general concern; could be e,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q13G,c,1,general concern; could be e,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q17,e,1,ranking foreign countries,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q18,e,0,foreign countries/governments,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q19A,e,0,foreign countries/governments,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q19B,e,0,foreign countries/governments,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q23,e,0,this country now,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q25A,e,0,foreign leaders / dated events,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q25D,e,0,foreign leaders / dated events,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q26A,e,0,foreign leaders / dated events,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q26B,e,0,foreign leaders / dated events,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q26C,e,0,foreign leaders / dated events,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q26D,e,0,foreign leaders / dated events,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q26E,e,0,foreign leaders / dated events,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q26F,e,0,foreign leaders / dated events,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q26G,e,0,foreign leaders / dated events,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q27,e,0,foreign leaders / dated events,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q30A,a,0,what govt may prevent,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q30B,a,0,what govt may prevent,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q30C,a,0,what govt may prevent,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q30D,a,0,what govt may prevent,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q30E,a,0,what govt may prevent,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q31A,a,0,what govt may prevent,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q31B,a,0,what govt may prevent,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q31C,a,0,what govt may prevent,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q32,c,0,belief,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q33,c,0,belief,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q35,e,0,dated event,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q39,e,0,dated event,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q40,e,0,dated event,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q41,c,0,belief/concern,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q42,c,0,belief/concern,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q43,c,0,belief/concern,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q44,a,1,what countries should do; could be c,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q47,e,0,Russia-Ukraine dated event,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q48A,e,0,Russia-Ukraine dated event,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q48B,e,0,Russia-Ukraine dated event,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q48D,e,0,Russia-Ukraine dated event,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q50,e,0,Russia-Ukraine dated event,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q52,e,0,Russia-Ukraine dated event,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q56A,a,1,how country should be governed; could be c,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q56B,a,1,how country should be governed; could be c,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q56C,a,1,how country should be governed; could be c,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q56D,a,1,how country should be governed; could be c,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q56E,a,1,how country should be governed; could be c,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q56F,a,1,how country should be governed; could be c,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q57,a,1,govt torture policy; could be b,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q70,d,0,own behaviour,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q71,d,0,own behaviour,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q151,d,0,own behaviour,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed
+pew2015,Q152,c,0,importance of religion,coder B: fresh Claude subagent (claude-opus-5-5); gemini CLI not installed

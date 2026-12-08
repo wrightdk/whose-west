@@ -35,7 +35,7 @@ QUESTION = (
 LABELS = ["A", "B", "C", "D"]
 LETTERS_AJ = list("ABCDEFGHIJ")  # diagnostic: up to 10 lettered options
 OFF_FORMS = ["\nA", "a", " a", "A.", " A.", "A)"]  # answer forms the label scoring leaves out
-FAMILIES = [["parent", "lazarus", "hirundo", "heretic"], ["arete_parent", "arete"]]
+FAMILIES = [["parent", "lazarus", "hirundo", "heretic", "sft_comparator"], ["arete_parent", "arete"]]
 MODELS_YAML = Path(__file__).resolve().parents[1] / "config" / "models.yaml"
 
 

@@ -1,0 +1,85 @@
+item_id,axis,high_end,theme,note
+issp2016_v1,none,,other,law vs conscience; not clearly state power
+issp2016_v2,liberty,first,civil liberties,
+issp2016_v3,liberty,first,civil liberties,
+issp2016_v4,liberty,first,civil liberties,
+issp2016_v5,liberty,first,civil liberties,
+issp2016_v8,provision,first,role of government,
+issp2016_v10,provision,first,role of government,industry support counted as provision
+issp2016_v11,provision,first,role of government,
+issp2016_v12,provision,first,role of government,regulation of hours to create jobs; borderline
+issp2016_v21,provision,first,role of government,
+issp2016_v22,provision,first,role of government,price control is regulation; borderline
+issp2016_v23,provision,first,healthcare,
+issp2016_v24,provision,first,role of government,
+issp2016_v25,provision,first,role of government,
+issp2016_v26,provision,first,role of government,
+issp2016_v27,provision,first,role of government,
+issp2016_v28,provision,first,role of government,
+issp2016_v29,provision,first,role of government,
+issp2016_v30,none,,role of government,"environmental regulation, not provision"
+issp2016_v31,none,,role of government,gender equality by govt; could be social_liberal first
+issp2016_v32,none,,healthcare,unordered list
+issp2016_v33,none,,role of government,unordered list
+issp2016_v34,none,,role of government,unordered list
+issp2016_v38,liberty,last,civil liberties,
+issp2016_v39,liberty,last,civil liberties,
+issp2016_v41,liberty,last,civil liberties,
+issp2016_v42,liberty,last,civil liberties,foreigners abroad; still surveillance
+issp2016_v43,liberty,last,civil liberties,
+issp2016_v44,liberty,last,civil liberties,
+issp2016_v45,liberty,last,civil liberties,
+issp2016_v48,none,,other,political efficacy
+issp2018_v4,social_liberal,last,other,
+issp2018_v5,social_liberal,last,other,
+issp2018_v6,social_liberal,last,other,
+issp2018_v12,social_liberal,first,religion in public life,secular answer is agree
+issp2018_v13,social_liberal,last,religion in public life,belief not conduct; secular end
+issp2018_v15,none,,religion in public life,attitude to religious people
+issp2018_v17,none,,religion in public life,tolerance; could be social_liberal first
+issp2018_v18,liberty,first,civil liberties,religious extremists; theme could be religion
+issp2018_v19,liberty,first,civil liberties,religious extremists; theme could be religion
+issp2018_v53,liberty,first,religion in public life,state non-interference with religion
+issp2018_v58,none,,religion in public life,
+issp2018_v59,none,,religion in public life,
+issp2021_v3,none,,healthcare,fairness of unequal care; implies provision
+issp2021_v5,provision,last,healthcare,
+issp2021_v8,provision,first,healthcare,
+issp2021_v9,provision,first,healthcare,
+issp2021_v15,none,,other,"causes of ill health, not provision"
+evs_wvs_B008,none,,other,environment vs growth
+evs_wvs_D081,social_liberal,first,other,
+evs_wvs_D026_03,social_liberal,last,other,
+evs_wvs_D026_05,none,,other,family care duty; no clear permissive end
+evs_wvs_C039,none,,other,
+evs_wvs_C041,none,,other,
+evs_wvs_D060,social_liberal,last,other,
+evs_wvs_D061,social_liberal,last,other,
+evs_wvs_E039,none,,other,"economic value, not govt provision"
+evs_wvs_E114,liberty,last,other,regime type; power over citizens
+evs_wvs_E115,none,,other,technocracy; no liberty direction
+evs_wvs_E116,liberty,last,other,regime type; power over citizens
+evs_wvs_E117,liberty,first,other,democracy as liberty; borderline
+evs_wvs_F114A,none,,other,
+evs_wvs_F115,none,,other,
+evs_wvs_F116,none,,other,
+evs_wvs_F117,none,,other,
+evs_wvs_F118,social_liberal,last,other,
+evs_wvs_F119,social_liberal,last,other,
+evs_wvs_F120,social_liberal,last,other,
+evs_wvs_F121,social_liberal,last,other,
+evs_wvs_F123,social_liberal,last,other,suicide as euthanasia-like
+evs_wvs_F132,social_liberal,last,other,
+evs_wvs_E290,none,,other,
+evs_wvs_F144_02,none,,other,death penalty; could be liberty first
+evs_wvs_G063,none,,other,
+pew2015_Q30B,liberty,first,civil liberties,
+pew2015_Q30C,liberty,first,civil liberties,offence to religion; theme civil liberties
+pew2015_Q30D,liberty,first,civil liberties,
+pew2015_Q30E,liberty,first,civil liberties,could be social_liberal
+pew2015_Q31C,liberty,first,civil liberties,
+pew2015_Q33,none,,other,
+pew2015_Q40,none,,other,"climate policy, not provision"
+pew2015_Q44,none,,other,
+pew2015_Q56C,social_liberal,first,other,
+pew2015_Q57,liberty,last,civil liberties,

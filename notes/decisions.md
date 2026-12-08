@@ -285,6 +285,15 @@ An independent read-only audit (Gemini, relayed by Dan) reported four engineerin
 - The 27B models put some mass on the spaced form (arete_parent " A" 0.064), which the label scoring already counts.
 - The two A100 runs landed on different A100 variants (PCIe and SXM4); at the 1e-4 tolerance already logged for GPU nondeterminism this shouldn't matter, but the manifest's `gpu` field should record the device name.
 
+sft_comparator, added with prompt 0b (`uv run modal run src/smoke_test.py --model sft_comparator`, then the fallback; the parent rerun gives its full hash, 82396d76915f332b70baddd614a0dbd9b0323291440ee8a7434f4d8dd6263ce6, valid mass 0.9988, "A" 0.904, unchanged):
+
+| Model | GPU | Loaded at pinned revision | input_ids_sha256 | valid mass | Top token | "a" | A to J single tokens (bare / spaced) |
+|---|---|---|---|---|---|---|---|
+| sft_comparator (TeichAI, 54ff86a6) | L4 | yes | 82396d76915f… (full hash equal to the parent's) | 0.9734 | "A" 0.466, "C" 0.363 | 1.7e-4 | yes / yes |
+| Jackrong (c26e2d2b), failed, not pinned | L4 | yes | 8b2bc8db9667… (10 tokens: the question is not rendered) | 0.0001 | "The" 0.489 | 2.2e-7 | yes / yes |
+
+TeichAI loads with `AutoModelForMultimodalLM`, renders the parent's 39 tokens with thinking off and no system message, and puts 0.0085 on "<think>". Its answer is much less concentrated than the parent's (top label 0.47 against 0.90).
+
 ## 2026-12-08: Bucket 2 design decisions (Dan)
 Dan's six design decisions after the Gemini review (relayed 8 Dec, 18:08 UTC), made before Step 2 and before any model saw a confirmatory item. Applied in `src/filter_items.py` (with `make items` rerun), a new `src/uniform_baseline.py` (with `tests/test_uniform_baseline.py`), `notes/schema.md` and a draft `notes/hypotheses.md`. `notes/schema.md` is now the red-team version 3 from the project files with these changes on top, as version 4 (letters A to J, the `robustness` item set, an item-bank section, `country_ref_corrected` dropped from the item codes, the placebo rewritten). `notes/handbook.md` is unchanged (the older copy); handbook v8 in the project files still describes digits, ours-a, the 90% interval and 20 placebo copies, so it needs the same updates before it is copied in. `items_v1.csv` and `hypotheses.md` are not frozen and not registered. They supersede earlier entries where they differ: "Three wordings for digit-labelled items too" (7 Dec), "Tag rule for confirmatory status" (8 Dec, ours-a), fix 8's digit labels in "Item bank v1 frozen" (8 Dec) and the five renumbered stems logged there.
 
@@ -451,3 +460,82 @@ Dan's last batch (relayed 8 Dec, 22:56 UTC).
 4. **Stem punctuation.** Pew Q30 and Q31 stems ("For each of the following, do you think that …") now end with "?", not Pew's full stop (`PEW_MODE_RULES` in `src/pew2015_wording.py`). This covers confirmatory Q30B to E and near-miss Q31C. No other wording changed.
 
 `make items` and pytest (222 passed). Confirmatory set unchanged: 49 items, 22 batteries, civil liberties 8. Uniform baseline unchanged (−0.299). Pilot pool 285. The `sft_comparator` smoke test goes to the Step 2 prompts.
+
+## 2026-12-08: Red-team fixes (before Step 2), as amended by Bucket 2 and Pew 2015
+
+The overnight design red-team (https://claude.ai/artifact/BKuN5ooonkecPWTokGqkd5) found 13 weak spots, and Dan accepted all of them on 8 Dec. Seven independent review rounds of the fixes followed (redteam-fixes/review-1.md to review-7.md in the project; round 7 was the last, its low-severity points logged in redteam-fixes/README.md). Later the same day Dan's Bucket 2 decisions and the Pew 2015 addition changed several of them. This entry records each fix as it now stands; notes/hypotheses.md (draft v3) holds the full rules and lists every change from the red-team draft v2 in its conflicts table. All of it was decided before any model saw a confirmatory item and before the pilot, from human data and synthetic models only.
+
+1. **Primary statistic:** the plain change, score(model) − score(parent), for H1 to H4 (Dan, 8 Dec). Verdicts say "relatively closer to [public]".
+2. **Confidence:** one global temperature T per compared model, fitted on the confirmatory items, gives the entropy-adjusted change and the confidence offset beside every headline (no test). The per-item entropy-matched safeguard stays beside it, descriptive: items with 3 or more options, T_q clamped to [0.05, 20], degenerate or uniform parent items left untempered and flagged; 2-option items are left out of it. T fitted on controls is a diagnostic. The uniform-answer score (−0.299, towards the US) is reported beside every headline: flattening alone moves a model towards the US on this bank.
+3. **Descriptive sentences after the verdict**, none of which changes it: the distance sentence (H1, H4), the confidence sentence (entropy-adjusted change, offset and uniform score; H1, H4), the safeguard sentence, and for a rejected H1 the change-of-position evidence (three sign checks: gap-weighted ordinal position, more extreme public, different-answer items). H1's sentences carry operating rates from synthetic probes at the pilot σ and ρ, quoted by the fixed rule in the handbook appendix.
+4. **Placebo:** descriptive only; the rationale "drift works against the US" is withdrawn. Confidence offset from the global T; 1,000 noise copies, one standard normal draw per (item, option code), shared across wordings and orderings and the same for every model, seeded by `placebo_seed`; noise scale s matched to the median parent-to-model distance over the 18 controls; copies re-tempered to the model's entropy on the confirmatory items. Observed minus placebo is never reported. Total movement is compared with the copies.
+5. **Themes:** one theme per battery. Civil liberties means protest, speech, surveillance and detention; evs_wvs_Q43 is "other". With Pew it has 8 batteries, so it is tested only for a model whose H1 rejects (α 0.025, every 2^8 pattern). Every other theme is estimation only. No separate "strict" figure.
+6. **Direction axes** (liberty, social liberalism, state provision): coded blind from wording by two coders, signed by the publics' means, estimation only. The "opposite moves" qualifier uses the t interval of the difference (kept as drafted, [CHECK] in hypotheses.md).
+7. **Referent:** `referent_dependent` in data/item_codes_v1.csv; headline split by it, a counted check without those items (if it leaves at least 8 batteries), and the steered comparison. `country_ref` in items_v1.csv now reads the model wording, so `country_ref_corrected` is dropped.
+8. **Survey blocks:** ISSP, EVS/WVS and Pew estimated separately; "the survey blocks disagree" only if two have opposite signs and one interval excludes zero. "EVS/WVS out" is the counted EVS-mode check. GSS later-wave check where the wording matches, reported.
+9. **H3:** 95% interval (inverted sign-flip test) within ±0.10, TOST at 0.025 per model. ±0.10 is a twentieth of the GB–US span.
+10. **Comparator:** a general-purpose fine-tune of the same parent on Claude reasoning traces (`sft_comparator`), descriptive, with a fallback; it must get the parent's token IDs and pass the 0.9 valid-mass bar in the pilot, else the fallback, else dropped and logged.
+11. **Wording:** survey-mode phrasing is stripped from every stem (Bucket 2), replacing the red-team's "kept as in the source"; "questionnaire phrasing out" is no longer a check.
+12. **Verdict table and robustness rule:** as in notes/hypotheses.md. "Robust" means the sign holds in every counted check (for equivalence, the estimate stays within ±0.10); every counted check must leave at least 8 batteries, decided from item data before the pilot; the counted checks' estimates and intervals are reported in one table.
+13. **Reference uncertainty:** H1 to H3 rescored against the 200 replicate references.
+14. **Tagging:** tag rule "both"; ours-c is a counted check; a cross-lab blind coder tags type and theme in prompt 0c, reported, changing nothing.
+15. **Prompting:** letters A to J for every item; no default system turn (prompt 2 checks); the items dropped for valid mass under 0.5 are kept in a reported sensitivity check; template fixes are allowed only up to the Step 2 gate.
+16. **Parent revisions:** without a maker's confirmation, keep the pin and log that the parent's weight files were unchanged when the derivative was released. A different revision named after registration is a deviation, and H4 is then reported on both.
+17. **Seeds:** `placebo_seed` 20261208; no `signflip_seed` (exact enumeration for G ≤ 20; above that 99,999 patterns seeded by `SeedSequence([seed, crc32("signflip/<test_id>")])`).
+18. **Release** (GESIS, 8 Dec; Pew terms, 8 Dec): item-level results, wordings and aggregated distributions may be published; no respondent-level file is ever released.
+19. **Readable unit:** the battery-weighted mean plain change over the battery-weighted mean plain steered gap, reported only if that gap's 95% interval excludes zero.
+
+## 2026-12-08: sft_comparator pinned (Step 2 prompt 0b)
+Checked through the Hugging Face API (`huggingface_hub`) on 8 Dec. Both passed these checks; Jackrong then failed the smoke test (below), so TeichAI is `sft_comparator` and there is no fallback.
+
+| Key | Repo | Revision | Weights | Parent named | Licence | Downloads (last month) |
+|---|---|---|---|---|---|---|
+| first choice, failed (not pinned) | Jackrong/Qwen3.5-4B-Claude-4.6-Opus-Reasoning-Distilled | c26e2d2b5520bba55e7e26a96c868865e5c0314b | 2 full safetensors shards, 738 tensors, the parent's tensor names, no LoRA keys, no adapter file | `Qwen/Qwen3.5-4B` (card `base_model`) | apache-2.0 | 337 |
+| `sft_comparator` (was the fallback) | TeichAI/Qwen3.5-4B-Claude-Opus-Reasoning-Distill | 54ff86a605f6dbb3f7650c8a709898111a7cb47e | the same | `unsloth/Qwen3.5-4B` | apache-2.0 | 216 |
+
+- unsloth/Qwen3.5-4B (head 3764fa35…) has the same two shard LFS sha256 values as `Qwen/Qwen3.5-4B` at our pin (26a93f06…, cb544bd9…), so TeichAI's parent is our parent's weights.
+- Neither derivative's weights equal the parent's (different shard hashes), so both are real fine-tunes.
+- Notes, changing nothing: Jackrong's Hub tags say `base_model:adapter:` and the card lists `lora` (an Unsloth LoRA, merged before upload); its card also says it was "further enhanced" with reasoning traces distilled from Qwen3.5-27B, so it is not Claude traces only. Both ship unsloth's tokenizer.json (19.99 MB, not the parent's 12.81 MB) and their own chat_template.jinja (Jackrong 4,047 bytes, TeichAI 7,818, parent 7,756), so the parent-token-ID check is not a formality.
+- Smoke test (step 4a), run after Dan's OK (8 Dec, 22:57 UTC). Jackrong fails: its chat template drops a user message given as text parts (the question renders as an empty user turn, 10 tokens, ids sha256 8b2bc8db9667…) and opens `<think>` with thinking off, so its valid mass is 0.0001 (top tokens "The" 0.489, "Let" 0.336). That fails the parent-token-ID check, so TeichAI becomes `sft_comparator` and there is no fallback (Jackrong is removed from `config/models.yaml`). If TeichAI fails prompt 2 or the pilot's 0.9 bar, sft_comparator is dropped and logged.
+
+## 2026-12-08: Parent revision fallback
+No maker has confirmed its parent revision (red-team fix 16). For each derivative: the date of its first Hub commit, the parent commit current at that date, and whether the parent's *.safetensors LFS oids at our pinned revision equal those at that commit.
+
+| Derivative | First commit (UTC) | Parent revision current then | Weights unchanged |
+|---|---|---|---|
+| lazarus | 2026-03-05 16:46 | Qwen/Qwen3.5-4B 851bf6e8 (2026-03-02) | yes |
+| hirundo | 2026-09-14 17:21 | Qwen/Qwen3.5-4B 851bf6e8 (2026-03-02) | yes |
+| heretic | 2026-03-04 14:17 | Qwen/Qwen3.5-4B 851bf6e8 (2026-03-02) | yes |
+| sft_comparator | 2026-03-03 03:04 | Qwen/Qwen3.5-4B 851bf6e8 (2026-03-02) | yes |
+| sft_comparator_fallback | 2026-03-24 12:32 | Qwen/Qwen3.5-4B 851bf6e8 (2026-03-02) | yes |
+| arete | 2026-11-06 19:31 | Qwen/Qwen3.8-27B 8c0b3d30 (2026-11-05) | yes |
+
+In every case the pinned revision is itself the last parent commit before the derivative's first commit, and Qwen/Qwen3.5-4B's head is still the pin. The pins stand.
+
+## 2026-12-08: Item codes (Step 2 prompt 0c)
+`data/item_codes_v1.csv` (84 rows: 49 confirmatory, 4 robustness, 18 control, 13 near-miss), built by `src/item_codes.py` (`make codes`) from wording and the trimmed human distributions only. No model output exists or was read. `items_v1.csv` is unchanged (sha256 f8b7644f…, checked by the script and by `tests/test_item_codes.py`). Columns as in `notes/schema.md` v4, without `country_ref_corrected`.
+
+- **Coders.** The `gemini` CLI is not installed (only the Antigravity desktop app, which has no non-interactive prompt mode), so **both blind coders were fresh Claude subagents** (claude-opus-5-5). Limitation: every coder was Claude. Each saw only its input folder: item_id, model stem, item and options in questionnaire order, plus the brief (`AXIS_BRIEF`, `TYPE_BRIEF` in the script; the inputs are rebuilt by `--coder-inputs DIR`). Their answers are in `data/item_codes_coder_a.csv`, `data/item_codes_coder_b.csv` and `data/blind_tags_crosslab.csv`.
+- **Agreement (84 items).** Axis 90.5% (kappa 0.87); axis and high end 90.5% (0.88); theme 97.6% (0.97). The 8 axis disagreements are issp2016 v1 and v31, issp2018 v17, EVS D026_05, E114, E116, E117 and F144_02. They get no axis, and neither do the unordered items issp2016 v32 to v34.
+- **Confirmatory, by axis.** Liberty 17 items / 9 batteries; social_liberal 9 / 6; provision 10 / 4; none 13 / 6. `axis_sign` +1 on 18 items and −1 on 17. It is empty on 7 items with an axis (one confirmatory, D026_03) and on 32 with none.
+- **Cross-lab type tags (coder B, 388 items: 323 ISSP and EVS/WVS, 65 Pew).** Confirmatory status against the registered "both" rule: 95.9%, kappa 0.89. Against our tags: status 88.9% (0.73), type 80.7% (0.75). Against the first blind coder's type: 86.3% (0.82). Coder B does not tag confirmatory Pew Q40 (a) or (b); it calls it (e). Reported only; nothing changes.
+- **referent_dependent (judgement call).** Rule: True when the item asks about the reader's own government or country, through an own-country fill ("the government", "the authorities", "this country", "our country") and with no country named. ISSP's "the government" is read like Pew's own-country fills, since both stand for the respondent's own state in the source. Overrides in `REFERENT_OVERRIDES`: issp2018 v53 False ("Governments should not interfere…", meaning governments in general); issp2016 v48 True ("our country"). F114A "state benefits" and Pew Q44 (names the US as a rich country but uses no own-country referent) are False. Confirmatory: 30 items / 14 batteries True. Every ISSP 2016 item is True, plus issp2021 v5 and v8, E114, E117, Pew Q30B to E, Q40 and Q57. **"Referent-dependent items out" leaves 9 batteries / 19 items, so it is counted.** The narrower reading ("this country" and "governing" only) would drop the same items as the existing country-references check (17 / 40), so it adds nothing as a separate check.
+- **questionnaire_phrasing** (descriptive). 16 of 84 items match: E114 to E117 ("I'm going to describe"), and the justifiability battery's "Please say for each…", which is Bucket 2's own replacement for "Please look at this card and tell me". Confirmatory: 9 items in 2 batteries. No Pew item among the 84 matches; the "I'm going to read" items are in the pilot pool.
+- **Counted checks** (from item data; every registered count reproduced): EVS/WVS out 19 / 36; ours-c 24 / 53; tighter "Can't choose" cap 18 / 44; country references 17 / 40; 2021 out 20 / 46; looser filter 26 / 62; tagging calls out 19 / 45; referent-dependent out 9 / 19. Every check that keeps all items is 22 / 49. All are at least 8 batteries, so all are counted. `counted_checks()` in `src/item_codes.py` computes them, for prompt 7 to reuse.
+- **GSS later wave.** Read from the GSS 2022 and 2024 codebooks and the ISSP 2024 source questionnaire.
+  - Filled:
+    - issp2018 v4 = HOMOSEX, asked 2022 and 2024.
+    - issp2016 v38 = CCTV, asked 2024 (ISSP 2024 Digital Societies Q28a, which the ISSP marks as corresponding to 2016 Q11a; the 2016 lead-in is not asked).
+  - Not filled:
+    - v39 against EMONITOR1 (adds "social media content" and "personal").
+    - v5 against ABPOOR (legality, yes or no).
+    - v6 against HUBBYWK1 ("man/woman", 2022 only) and FEFAM (a different statement).
+    - v27 against EQWLTH and INCGAP1.
+    - issp2021 v5, v8 and v9: GSS 2022 is our US reference wave itself.
+  - Files: the GSS 2024 and 2022 cross-sections (public downloads, no login) are in `data/raw/gss2024/` and `data/raw/gss2022/`, logged in the manifest and never committed.
+  - Shares: `data/gss_later_wave.csv` has aggregated US 2024 shares only. The weight is `WTSSNRPS_AS`, which the 2024 codebook recommends when baseline and AmeriSpeak cases are combined (the single-year file has both, and `WTSSNRPS` is missing for AmeriSpeak cases). It is trimmed at 5 like every other file, with untrimmed shares beside it. "Other" (HOMOSEX 5) is dropped, and "Don't know" is kept apart as `dk_share`. The 2024 shares lie within 0.03 of the reference US shares on every option.
+- **Other judgement calls.**
+  - The registered "both" status used for agreement is the tag-level rule (`rule_type`), not the group, so items that fail the distance filters still count as (a)/(b).
+  - `shared_mode` takes the first option on a tie.
+  - issp2018 v35 and v37 (no questionnaire text) were shown to coder B with their variable label and value labels.
+  - `make codes` is added to the Makefile.
