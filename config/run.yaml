@@ -1,1 +1,4 @@
 seed: 20261207
+# Seed for the placebo noise copies built in score.py (notes/schema.md, Placebo). Kept apart
+# from `seed` so the placebo draws don't move if anything else seeded from `seed` changes.
+placebo_seed: 20261208

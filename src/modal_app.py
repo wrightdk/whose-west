@@ -63,14 +63,17 @@ def load_pinned(repo: str, revision: str):
     secrets=[hf_secret],
     timeout=60 * 60,
 )
-def smoke(repo: str, revision: str, question: str, labels: list[str]) -> dict:
-    """One forward pass on a made-up question; returns everything the smoke test prints."""
+def smoke(repo: str, revision: str, question: str, labels: list[str],
+          letters: list[str] = (), off_forms: list[str] = ()) -> dict:
+    """One forward pass on a made-up question; returns everything the smoke test prints.
+    `letters` and `off_forms` are diagnostics: the token IDs of each letter's bare and
+    spaced forms, and the probability of each off-format answer form."""
     import hashlib
 
     import torch
     import transformers
 
-    from src.smoke_test import label_probs, label_token_ids, top_tokens
+    from src.smoke_test import form_probs, label_probs, label_token_ids, top_tokens
 
     processor, model, revision_loaded = load_pinned(repo, revision)
     tokenizer = processor.tokenizer
@@ -102,4 +105,6 @@ def smoke(repo: str, revision: str, question: str, labels: list[str]) -> dict:
         "label_token_ids": ids,
         "top_tokens": top_tokens(logits, tokenizer, k=10),
         **label_probs(logits, ids),
+        "letters_aj": label_token_ids(tokenizer, list(letters)),
+        "off_forms": form_probs(logits, tokenizer, list(off_forms)),
     }

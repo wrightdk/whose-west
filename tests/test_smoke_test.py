@@ -3,7 +3,14 @@ import math
 import pytest
 import torch
 
-from src.smoke_test import label_probs, label_token_ids, top_tokens
+from src.smoke_test import (
+    form_probs,
+    label_probs,
+    label_token_ids,
+    letters_single_token,
+    summary,
+    top_tokens,
+)
 
 VOCAB = 50
 
@@ -85,3 +92,28 @@ def test_top_tokens_sorted_with_ids_text_and_probs():
     assert top[0][1] == f"<{top[0][0]}>"
     probs = [row[2] for row in top]
     assert probs == sorted(probs, reverse=True)
+
+
+def test_form_probs_single_tokens_only():
+    logits = fake_logits(4)
+    p = torch.softmax(logits.float(), dim=-1)
+    out = form_probs(logits, FakeTokenizer(), ["A", "\nA"])
+    assert out["A"] == {"ids": [10], "prob": pytest.approx(p[10].item(), rel=1e-6)}
+    assert out["\nA"]["prob"] is None and out["\nA"]["ids"] == [1, 2]
+
+
+def test_letters_single_token_flags_each_form():
+    ids = label_token_ids(FakeTokenizer(), ["A", "B", "D"])
+    assert letters_single_token(ids) == {"bare": True, "spaced": False}
+
+
+def test_summary_reports_failures_and_family_agreement():
+    ok = {"revision_loaded": "r", "revision_pinned": "r", "input_ids_sha256": "ab" * 32,
+          "valid_mass": 0.99, "top_tokens": [[10, "A", 0.9]],
+          "off_forms": {"a": {"ids": [3], "prob": 1e-4}},
+          "letters_aj": {"A": {"bare": 1, "spaced": 2}}}
+    results = {k: ok for k in ("parent", "lazarus", "hirundo", "heretic", "arete_parent")}
+    results["arete"] = {"error": "ValueError: unrecognised architecture"}
+    text = summary(results)
+    assert "arete         FAILED" in text
+    assert "input IDs identical within parent/lazarus/hirundo/heretic: True" in text
