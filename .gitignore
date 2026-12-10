@@ -15,3 +15,6 @@ __pycache__/
 
 # Respondent-level long tables (rebuilt by the adapters)
 data/interim/
+
+# Blinding key (notes/schema.md, Blinding): uncommitted until the verdicts are written
+config/blind.yaml

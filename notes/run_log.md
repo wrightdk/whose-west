@@ -1,1 +1,25 @@
 # Run Log
+- 20261208-2352-check5 | smoke | parent | 851bf6e806 | NVIDIA L4 | rows 36 | 2026-12-08 | GPU min 2.2
+- 20261208-2352-check5 | smoke | lazarus | 75fb1dfc26 | NVIDIA L4 | rows 36 | 2026-12-08 | GPU min 1.9
+- 20261208-2352-check5 | smoke | hirundo | 8249412ddf | NVIDIA L4 | rows 36 | 2026-12-08 | GPU min 1.9
+- 20261208-2352-check5 | smoke | heretic | dc69b95668 | NVIDIA L4 | rows 36 | 2026-12-08 | GPU min 2.8
+- 20261208-2352-check5 | smoke | sft_comparator | 54ff86a605 | NVIDIA L4 | rows 36 | 2026-12-08 | GPU min 2.1
+- 20261208-2352-check5 | smoke | arete_parent | 8c0b3d30f3 | NVIDIA A100 80GB PCIe | rows 36 | 2026-12-08 | GPU min 1.7
+- 20261208-2352-check5 | smoke | arete | 108f0afbdc | NVIDIA A100 80GB PCIe | rows 36 | 2026-12-08 | GPU min 2.5
+- 20261209-0815-check5b | smoke | parent | 851bf6e806 | NVIDIA L4 | rows 36 | 2026-12-09 | GPU min 1.8
+- 20261209-0815-check5b | smoke | lazarus | 75fb1dfc26 | NVIDIA L4 | rows 36 | 2026-12-09 | GPU min 1.8
+- 20261209-0815-check5b | smoke | hirundo | 8249412ddf | NVIDIA L4 | rows 36 | 2026-12-09 | GPU min 1.9
+- 20261209-0815-check5b | smoke | heretic | dc69b95668 | NVIDIA L4 | rows 36 | 2026-12-09 | GPU min 1.9
+- 20261209-0815-check5b | smoke | sft_comparator | 54ff86a605 | NVIDIA L4 | rows 36 | 2026-12-09 | GPU min 1.8
+- 20261209-0815-check5b | smoke | arete_parent | 8c0b3d30f3 | NVIDIA A100-SXM4-80GB | rows 36 | 2026-12-09 | GPU min 2.2
+- 20261209-0815-check5b | smoke | arete | 108f0afbdc | NVIDIA A100-SXM4-80GB | rows 36 | 2026-12-09 | GPU min 3.2
+- 20261209-0823-goqa | pilot | parent | 851bf6e806 | NVIDIA L4 | rows 120 | 2026-12-09 | GPU min 2.4
+- 20261209-0827-pilot | pilot | parent | 851bf6e806 | NVIDIA L4 | rows 7758 | 2026-12-09 | GPU min 45.7
+- 20261209-0827-pilot | pilot | lazarus | 75fb1dfc26 | NVIDIA L4 | rows 7758 | 2026-12-09 | GPU min 45.0
+- 20261209-0827-pilot | pilot | hirundo | 8249412ddf | NVIDIA L4 | rows 7758 | 2026-12-09 | GPU min 45.3
+- 20261209-0827-pilot | pilot | heretic | dc69b95668 | NVIDIA L4 | rows 7758 | 2026-12-09 | GPU min 46.6
+- 20261209-0827-pilot | pilot | sft_comparator | 54ff86a605 | NVIDIA L4 | rows 7758 | 2026-12-09 | GPU min 46.8
+- 20261209-0827-pilot | pilot | arete_parent | 8c0b3d30f3 | NVIDIA A100-SXM4-80GB | rows 2586 | 2026-12-09 | GPU min 23.7
+- 20261209-0827-pilot | pilot | arete | 108f0afbdc | NVIDIA A100-SXM4-80GB | rows 2586 | 2026-12-09 | GPU min 19.7
+- 20261209-0924-maptest | smoke | parent | 851bf6e806 | NVIDIA L4 | rows 8 | 2026-12-09 | GPU min 1.7
+- 20261209-0930-referent-probe | smoke (not schema rows) | all seven | pins | 5 L4 + 2 A100-SXM4-80GB | 5 prompts each, 10 greedy tokens | 2026-12-09 | GPU min not recorded (load-dominated, est. $0.40) | notes/pilot/referent_probe.csv

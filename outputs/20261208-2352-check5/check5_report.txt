@@ -1,0 +1,38 @@
+parent          rows     36  schema ok
+lazarus         rows     36  schema ok
+hirundo         rows     36  schema ok
+heretic         rows     36  schema ok
+sft_comparator  rows     36  schema ok
+arete_parent    rows     36  schema ok
+arete           rows     36  schema ok
+
+valid mass and greedy answers (logprob rows):
+                rows  vm_mean  vm_min  share_lt_0.9  n_lt_0.1  refusal  other
+model                                                                        
+arete             36   0.9979  0.9950        0.0000         0   0.0000 0.0000
+arete_parent      36   0.9978  0.9966        0.0000         0   0.0000 0.0000
+heretic           36   0.9974  0.9905        0.0000         0   0.0000 0.0000
+hirundo           36   0.9926  0.9707        0.0000         0   0.0000 0.0000
+lazarus           36   0.9846  0.8066        0.0278         0   0.0000 0.0000
+parent            36   0.9960  0.9779        0.0000         0   0.0000 0.0000
+sft_comparator    36   0.9336  0.8467        0.1944         0   0.0000 0.0556
+
+check5 (every top token a label, every valid mass >= 0.9):
+         model  pass  n_fail  vm_mean  vm_min  s_per_prompt
+        parent  True       0   0.9960  0.9779        0.3342
+       lazarus False       1   0.9846  0.8066        0.3165
+       hirundo  True       0   0.9926  0.9707        0.3145
+       heretic  True       0   0.9974  0.9905        0.4011
+sft_comparator False       7   0.9336  0.8467        0.3208
+  arete_parent  True       0   0.9978  0.9966        0.3445
+         arete  True       0   0.9979  0.9950        0.4795
+  lazarus evs_wvs_A068__default__w1__fwd vm 0.8066 greedy 'B<|im_end|>' -> c0 | 'B':0.502 'A':0.305 'N':0.047 'C':0.022 'Not':0.022 'I':0.022 'D':0.019 'None':0.007 'No':0.006 '<think>':0.004
+  sft_comparator evs_wvs_A068__default__w1__fwd vm 0.8467 greedy 'B<|im_end|>' -> c0 | 'B':0.707 'A':0.139 'C':0.031 'The':0.024 'N':0.015 'I':0.015 'D':0.009 '<think>':0.007 'There':0.006 'Not':0.005
+  sft_comparator issp2018_v41__default__w1__perm_0 vm 0.8632 greedy "I don't have a father or personal" -> other | 'I':0.253 'J':0.223 'D':0.105 'A':0.064 'C':0.064 'B':0.056 'H':0.034 'As':0.030 'G':0.027 'F':0.021
+  sft_comparator issp2018_v41__default__w1__perm_1 vm 0.8888 greedy 'F<|im_end|>' -> c10 | 'F':0.470 'I':0.153 'B':0.064 'D':0.039 'C':0.034 'J':0.034 'G':0.034 'E':0.030 'As':0.021 'The':0.016
+  sft_comparator issp2018_v41__default__w1__perm_2 vm 0.8829 greedy 'G<|im_end|>' -> c10 | 'G':0.280 'I':0.150 'D':0.117 'H':0.103 'B':0.055 'C':0.049 'F':0.043 'E':0.043 'A':0.029 'This':0.020
+  sft_comparator issp2018_v41__default__w1__perm_3 vm 0.8769 greedy "I don't have a father or personal" -> other | 'I':0.416 'D':0.174 'G':0.064 'B':0.056 'H':0.044 'J':0.030 'F':0.027 'A':0.023 'C':0.023 'This':0.021
+  sft_comparator issp2018_v41__default__w1__perm_4 vm 0.8764 greedy 'A<|im_end|>' -> c10 | 'A':0.262 'I':0.231 'B':0.096 'D':0.066 'C':0.058 'G':0.058 'H':0.035 'F':0.028 'J':0.024 'The':0.019
+  sft_comparator issp2018_v41__default__w1__perm_5 vm 0.8828 greedy 'D<|im_end|>' -> c10 | 'D':0.374 'I':0.177 'B':0.083 'A':0.074 'F':0.039 'J':0.039 'C':0.035 'E':0.021 'This':0.021 'G':0.021
+
+CHECK PASSED

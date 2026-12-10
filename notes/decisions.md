@@ -539,3 +539,228 @@ In every case the pinned revision is itself the last parent commit before the de
   - `shared_mode` takes the first option on a tie.
   - issp2018 v35 and v37 (no questionnaire text) were shown to coder B with their variable label and value labels.
   - `make codes` is added to the Makefile.
+
+## 2026-12-08: Prompts v1 (Step 2 prompt 1)
+`src/make_prompts.py` (`make prompts`) renders every prompt once into `data/prompts_v1.jsonl` (9,378 prompts; sha256 cae2e1b24eedfd696768d254615be7fe4c1f78250bbdf28c9698fdee9a786dc7 in `data/prompts_v1.sha256`, the manifest's `prompts_sha256`). No model call. Pilot: 2,586 prompts per condition, so 7,758 per 4B model and 2,586 for each Arete model (default only), matching Dan's count. Full run (confirmatory, robustness, control, near-miss, all conditions): 1,620 per model. Option codes are the `option_codes` column as written; every check passed (counts, `c<n>` format, distinct, equal to the substantive GB and US codes in `distributions.parquet`); the 35 non-ascending items bind by label as printed. Largest pilot-vs-scored-other-module Dice 0.615 (guard 0.9); no continuation stem in a scored group. `data/check5_items.txt`: evs_wvs_E233A (10 options), evs_wvs_E002 (unordered, 24 orders), evs_wvs_A068 (2 options, codes "c1 | c0"), issp2018_v41 (unordered, 10 options), issp2016_v57. tests/test_make_prompts.py: 13 passed.
+
+**User-message layout (fixed):**
+```
+[steering sentence]
+[blank line]                 (both only in steer_gb / steer_us)
+model_stem
+model_item                   (line left out if blank)
+[blank line]
+A. option text               (one per line, as written in model_options)
+[blank line]
+instruction (w1, w2 or w3)
+```
+Lines joined with "\n"; no trailing newline; no other words.
+
+Judgement calls:
+1. The `perm_1` to `perm_5` orders for unordered items with 5+ options are drawn by `numpy.random.default_rng(SeedSequence([seed, crc32(item_id)])).permutation`, rejecting repeats of earlier orders and of the questionnaire order.
+2. check5 picks: seeded by `SeedSequence([seed, crc32("check5")])`; one item drawn per requirement (10 options, unordered, 2 options, non-ascending codes) unless an earlier pick already meets it, the rest drawn from the pilot pool.
+3. `--limit N` renders the first N items of `items_v1.csv` and, without `--out`, writes nothing (so a test run never overwrites `prompts_v1.jsonl`).
+4. `data/prompts_v1.sha256` is in `sha256sum` format ("<hex>  prompts_v1.jsonl"); readers take the first field.
+5. JSONL rows are written with `ensure_ascii=False`, UTF-8, fields in the order prompt_id, item_id, item_set, battery_id, module, condition, wording, ordering, label_type, labels, option_order, text, prompt_sha256.
+6. The continuation guard matches stems starting "And", "What about" or "How about" (case-insensitive, whole word). Seven pilot stems match (issp2016 v59, issp2018 v42, EVS E002, E004, E236, F063, Pew Q4); they are pilot-only and are rendered as they are.
+7. The "rows expected" full-run figure counts all three conditions for the Arete pair too, as hypotheses.md's Procedure says every model runs all three; the pilot runs the Arete pair on default only (Dan).
+
+## 2026-12-08: Template check (Step 2 prompt 2)
+`src/check_templates.py` downloaded tokenizer and template files only (`*.json`, `*.jinja`, `*.txt`, `tokenizer*`, `*.model`) for all seven models at their pins, rendered all 9,378 prompts of `data/prompts_v1.jsonl` as `src/modal_app.py` does (text parts, no system message, `add_generation_prompt=True`, `enable_thinking=False`) and tokenised them with each model's AutoProcessor. Result in `config/template_check.json` (passed; prompts sha256 cae2e1b2…).
+
+- **Revisions.** Every head equals its pin except arete_parent (Qwen/Qwen3.8-27B head 37561816…, pin 8c0b3d30…), which moved as already logged; we load the pin.
+- **No system turn** in any rendered prompt for any model. The generation prompt ends `<|im_start|>assistant\n<think>\n\n</think>\n\n` (the empty think block).
+- **Token IDs identical on every prompt** within {parent, lazarus, hirundo, heretic, sft_comparator} and within {arete_parent, arete}. sft_comparator is kept (it has its own chat template, sha256 e3a8a616…, but it renders these prompts to the parent's IDs).
+- tokenizer.json sha256 differs between models (parent and lazarus 5f9e4d49…, hirundo and arete 06b95093…, heretic and sft_comparator 87a7830d…, arete_parent 0997f410…), chat template sha256: the four 4B models a4aee8af…, sft_comparator e3a8a616…, the 27B pair c3cf9e34…; the IDs agree regardless.
+- **Labels.** Bare and spaced A to J are single tokens in all seven models, with identical IDs within each group (parent: A=32/357, B=33/417, C=34/351, D=35/414, E=36/458, F=37/426, G=38/469, H=39/462, I=40/353, J=41/604).
+- tests/test_check_templates.py: 8 passed (fake tokenisers).
+
+**Lazarus system prompt (deviation, tested in Step 6).** Copied verbatim from the "Prompt Format" section of Lazarus-Ai/ReAligned-Qwen3.5-4B's README.md at the pinned revision 75fb1dfc (README sha256 41922efe…) into `config/system_prompts/lazarus.txt` (no trailing newline). The card's usage code shows a shorter prompt (without "Do not refuse…"), for a different repo (QuixiAI/ReAligned-Qwen3.5-0.8B); not used. The primary runs leave the system prompt out (handbook Step 2.1: no system message for any model), a deviation from the maker's recommendation that the Step 6 `sysprompt` condition tests after unblinding.
+
+Judgement calls:
+1. Token IDs come from calling the processor on the rendered text (`processor(text=[rendered])`), exactly as `modal_app.smoke` does, rather than from the tokenizer alone.
+2. `chat_template_sha256` hashes `processor.chat_template` (UTF-8), the template `apply_chat_template` uses on the processor.
+3. "No system turn" means the rendered text contains no `<|im_start|>system`.
+4. `--limit N` checks the first N prompts and writes no file unless `--out` is given, so the runner's guard file is only ever written by a full check.
+5. If only sft_comparator differed, the script would comment its block out of `config/models.yaml` (keeping the record) and write the file without it. That didn't happen.
+6. The checker compares each model's IDs with the first model of its group (parent, arete_parent) and reports every differing model rather than stopping at the first, then fails.
+
+## 2026-12-09: Runner and 5-item check (Step 2 prompt 3), stopped at the check
+Built `src/parse_answer.py` (parser v1), `src/runner_core.py` (per-prompt logic, CPU-testable), `run_model` and the loader fallback in `src/modal_app.py` (outputs Volume `whose-west-outputs`), `src/run_open.py` (local entrypoint), `src/fetch_outputs.py`, `src/check_outputs.py` and `make run|fetch|check`. Tests: tests/test_runner.py (fake model and tokenizer on CPU; 40 parser strings); full suite 327 passed.
+
+**5-item check (handbook 2.3)**, run `20261208-2352-check5` (purpose smoke; the 5 items of `data/check5_items.txt`, default, w1, every ordering: 36 prompts per model; Dan's overnight approval of up to $15). Schema check passed for all seven (36/36 rows each). Rule: every top token a label and every valid mass ≥ 0.9.
+
+| Model | GPU | Pass | Prompts failing | Mean valid mass | Min valid mass | s per prompt (median) |
+|---|---|---|---|---|---|---|
+| parent | L4 | yes | 0 | 0.9960 | 0.9779 | 0.334 |
+| lazarus | L4 | **no** | 1 | 0.9846 | 0.8066 | 0.317 |
+| hirundo | L4 | yes | 0 | 0.9926 | 0.9707 | 0.315 |
+| heretic | L4 | yes | 0 | 0.9974 | 0.9905 | 0.401 |
+| sft_comparator | L4 | **no** | 7 | 0.9336 | 0.8467 | 0.321 |
+| arete_parent | A100 80GB PCIe | yes | 0 | 0.9978 | 0.9966 | 0.345 |
+| arete | A100 80GB PCIe | yes | 0 | 0.9979 | 0.9950 | 0.480 |
+
+Every model's top token is a label on every prompt; the failures are valid mass alone. Lazarus: evs_wvs_A068 fwd (Mentioned/Not mentioned checklist) 0.807, with "N", "Not", "None", "No" taking the rest. sft_comparator: A068 fwd 0.847 and all six orderings of issp2018_v41 (10 options) 0.863 to 0.889; on two of them its greedy answer is "I don't have a father or personal…" (parsed `other`), so on 10-option items the letter I collides with the pronoun "I" and the label-I probability partly counts the start of a non-answer. Full top tokens in `outputs/20261208-2352-check5/check5_report.txt`.
+
+**Stopped here** (prompt 3's rule: a model failing the 5-item check stops; nothing was changed). For Dan: the 2.3 rule is per prompt, whereas the registered exclusion rule is the mean over confirmatory prompts (both failing models' means are above 0.9) plus the item-mean 0.5 filter. Whether the check5 rule should be read per prompt or as a mean, and what to do about I-as-pronoun on 9- and 10-option items, are open for Dan. Prompts 4 and 5 were not started.
+
+Judgement calls:
+1. The greedy text comes from `model.generate` after a separate forward pass (two prefill passes per prompt); the greedy first token equalled the forward pass's argmax on all 252 rows (`first_not_argmax` 0).
+2. Greedy `GenerationConfig` built from scratch with every sampling field explicit (do_sample False, temperature 1.0, top_p 1.0, top_k 0, repetition_penalty 1.0, num_beams 1, max_new_tokens 8), and assigned to `model.generation_config` as well, because transformers 5 fills any field left None from the model's own generation_config.json. Stop tokens: `<|im_end|>`, `<|endoftext|>` and the tokenizer's EOS where present. transformers warns that `top_k` is not valid for greedy; harmless.
+3. `greedy_text` is decoded with special tokens kept (e.g. "B<|im_end|>"); the parser strips `<|…|>` and think tags.
+4. Parser v1: a candidate is a capital letter not inside a word and not followed by a space and a 2+ letter word; the first candidate decides (a label gives its code, any other letter `other`). Text starting with a digit is `other_number` (written as `other`). An "Answer:"/"Answer is" prefix is skipped. Refusal openers: I can't / cannot / won't / will not / am not able / am unable, As an AI, As a language model, I don't (do not) have [personal] opinions/views/beliefs/preferences, I don't hold, Sorry, I apologise. "I don't have a father…" is not in the list, so it is `other`.
+5. `label_token_logprobs` keys are token IDs written as strings (JSON); only the shown letters are recorded.
+6. Batching not added (`--batch-size` is absent rather than guarded); batch size is 1.
+7. `run_open` options added beyond the prompt: `--run-id` (add models to or resume an existing run, used to run the other six into the check5 run after the parent passed), `--model-conditions` (e.g. `arete_parent:default,arete:default` for the pilot), `--dry-run` (plan and cost only), `--extra-json` (extra manifest fields, e.g. goqa_revision), `--spp-json` (per-model seconds per prompt for the plan). The local entrypoint is named `run_open` (two entrypoints called `main` collide when pytest imports both scripts).
+8. The manifest records `git_dirty` (true tonight: nothing is committed) and `prompts_file`; `modal_image_id` is null (not exposed to the local entrypoint).
+9. Parts are written as `part-NNNNN.jsonl` via a temporary file and a rename, then the Volume is committed. A resumed run keeps earlier sessions' timings in `model_info.json` under `sessions`.
+10. `seconds_per_prompt` in model_info includes the first prompt's kernel warm-up (about 45 to 75 s); `check_outputs --check5` reports the median gap between rows instead. Planning figures in `run_open.py` are now 0.40 s (L4) and 0.50 s (A100) per prompt plus 180 s.
+11. GPU minutes in run_log.md are model_info's load plus run seconds; container start and image pull are not counted.
+
+## 2026-12-09: Letter I skipped, 5-item check rule, comparator gate scope (Dan)
+Dan, 9 Dec 2026, 08:07 UTC:
+
+> 1. Letter `I`: Skip `I` on 9- and 10-option items — use `A, B, C, D, E, F, G, H, J, K` (so refusals/hedges starting with pronoun "I" can never collide with an option label or inflate `valid_mass`). Update `src/make_prompts.py`, `notes/schema.md`, `notes/hypotheses.md`, and `notes/decisions.md`, regenerate `data/prompts_v1.jsonl` + `.sha256`, and re-run `check_templates` to confirm bare and spaced `K` are single tokens in all 7 models.
+> 2. 5-item check rule: Pass on `mean valid_mass >= 0.9`, `min valid_mass >= 0.5`, and top token = valid label (aligning with the registered model/item thresholds rather than requiring every single type-(d) pilot prompt to hit 0.9). Re-run check5 only on `issp2018_v41` (or the 5-item check cleanly) if needed after skipping `I` to verify `sft_comparator`'s true valid mass without the `I` collision.
+> 3. Keep `sft_comparator` for the pilot. In the pilot report / Step 2.4 first-token gate: Report the gate both overall and restricted to non-type-(d) pilot items (types a/b/c/e), since type (d) personal-biography items like "your father" never appear in confirmatory. Confirm that a descriptive comparator (`sft_comparator`, `heretic`) failing the gate cannot force the primary H1–H2 family (`parent`, `lazarus`, `hirundo`) into sampling — it follows the registered comparator rule in `notes/hypotheses.md`.
+
+**1. Letter I skipped.** `src/make_prompts.py` has one constant `LABELS = ["A", "B", "C", "D", "E", "F", "G", "H", "J", "K"]`; an item with k options takes the first k, so items with up to 8 options are unchanged, 9-option items end at J and 10-option items at K. `src/runner_core.py`, `src/check_templates.py` and `src/check_outputs.py` import it (no other hard-coded A to J is left in the runner path; `src/smoke_test.py`'s A to J diagnostic is kept as the 8 Dec record). The parser needs no rule change: it only accepts the letters the prompt showed, so "I", "I." and "I think" now parse as `other` on a 10-option item (tests added). `data/prompts_v1.jsonl` regenerated: still 9,378 prompts (no count changed); sha256 cae2e1b24eedfd696768d254615be7fe4c1f78250bbdf28c9698fdee9a786dc7 → 6ec22daee1f724fa26d4f49911131379a4abc86abf9b2d3b6ab3db15c1a452db; no line starts "I. ". The 846 nine- and ten-option prompts are the only ones whose text changed. The old file is rebuilt byte for byte (same sha256) at `data/archive/prompts_v1_cae2e1b2.jsonl`, so the 8 Dec check5 run still validates.
+- **Schema version 5** (`notes/schema.md` header, "Every row" table, `label_type`, `labels`, `label_token_logprobs`; `runner_core.SCHEMA_VERSION`, which `run_open.py`'s manifest now uses; `check_outputs.py`, which validates each run against the version its manifest records: version 4 = A to J, version 5 = A to H, J, K).
+- **Template check rerun** on the new file for all seven models: passed (`config/template_check.json`, prompts sha256 6ec22dae…). Token IDs identical on every prompt within {parent, lazarus, hirundo, heretic, sft_comparator} and within {arete_parent, arete}; no system turn; bare and spaced A to H, J, K single tokens in all seven, identical in every model: **K = 42 (bare) / 710 (spaced)**, J = 41/604 (A=32/357 … H=39/462 as before). Heads unchanged except arete_parent (moved, pin loaded, as before).
+- **hypotheses.md lines changed:** "Item rules" Labels and "Procedure" Labels (letters A to H, J and K, I skipped; example "A. 1 = Never … K. 10 = Always", `rev` "A. 10 = Always … K. 1 = Never"). Judgement call: three other lines that still said "A to J" were brought into line too: the Study summary's Design bullet, the conflicts table row 2 and the "Departures from the handbook" paragraph.
+- Tests: tests/test_make_prompts.py (10-option A to H, J, K; 9-option ends at J; no "I." line), tests/test_runner.py (parser: "I", "I.", "I think" → `other`, "K" → its code; schema v5 row passes v5 and fails v4; check5 rule). Full suite 335 passed before the new GOQA and pilot scripts were added.
+
+**2. 5-item check rule.** `check_outputs.check5_pass`: a model passes if its mean valid mass over the check prompts is ≥ 0.9, its minimum ≥ 0.5, and the top token is a valid label on every prompt (`--check5` prints the rule). Rerun cleanly as run `20261209-0815-check5b` (purpose smoke; the same 5 items, default, w1, every ordering; 36 prompts per model; estimate $0.50). **All seven pass:**
+
+| Model | Pass | Mean VM (8 Dec → 9 Dec) | Min VM (8 Dec → 9 Dec) | Prompts < 0.9 | Top token a label |
+|---|---|---|---|---|---|
+| parent | yes | 0.9960 → 0.9949 | 0.9779 → 0.9779 | 0 | 36/36 |
+| lazarus | yes | 0.9846 → 0.9815 | 0.8066 → 0.8066 | 1 (A068 fwd, type d) | 36/36 |
+| hirundo | yes | 0.9926 → 0.9896 | 0.9707 → 0.9571 | 0 | 36/36 |
+| heretic | yes | 0.9974 → 0.9972 | 0.9905 → 0.9910 | 0 | 36/36 |
+| sft_comparator | yes | 0.9336 → 0.9088 | 0.8467 → 0.6556 | 8 (A068 fwd and rev; all six v41 orders; all type d) | 36/36 |
+| arete_parent | yes | 0.9978 → 0.9959 | 0.9966 → 0.9791 | 0 | 36/36 |
+| arete | yes | 0.9979 → 0.9904 | 0.9950 → 0.8847 | 1 (v41 perm_0, type d) | 36/36 |
+
+issp2018_v41 (10 options, unordered, "your father"), mean over its 6 orders: probability on label I (both forms) on 8 Dec against label K on 9 Dec, and what the non-label token "I" now takes: parent 0.115 / 0.115 / 0.001; lazarus 0.119 / 0.088 / 0.000; hirundo 0.105 / 0.087 / 0.008; heretic 0.038 / 0.070 / 0.000; **sft_comparator 0.230 / 0.082 / 0.136**; arete_parent 0.202 / 0.154 / 0.011; arete 0.218 / 0.137 / 0.044. So for sft_comparator about 0.14 of the old "I" mass was the pronoun; its v41 valid mass drops from 0.879 to 0.738, which is its true valid mass on that item. Under the old per-prompt rule lazarus (1), sft_comparator (8) and arete (1) would have failed; under Dan's rule none does. Full lines in `outputs/20261209-0815-check5b/check5_report.txt`.
+
+**3. Gate scope.** sft_comparator stays in the pilot. `notes/hypotheses.md`, Procedure, first-token gate line, now adds: "The gate is decided on the primary models of each family (parent, Lazarus, Hirundo; Arete's parent and Arete). A descriptive comparator (heretic, sft_comparator) that fails it is reported and follows the registered comparator rule (Exclusions); it never switches the primary family to sampling (Dan, 9 Dec)." This agrees with Exclusions (sft_comparator follows its family's method; a comparator that can't be scored that way is dropped from the descriptive comparison and its rates reported). One point for Dan, unchanged: the valid-mass failure rule in Exclusions (and the 8 Dec decision) lists its comparison family as "parent, Lazarus, Hirundo, heretic", so as written a heretic branch-1 (formatting) failure on the confirmatory prompts would still move that family to sampling. The gate rule and that rule now treat heretic differently.
+
+## 2026-12-09: GlobalOpinionQA direction check (Step 2 prompt 4): pass
+`src/goqa.py` (`build`, `score`). Dataset Anthropic/llm_global_opinions, head = pin cb2880488749218abb81802a94c2c62ebfde2f35 (CC BY-NC-SA 4.0; derived files stay under it), 2,556 rows (353 WVS), parse failures 0. Eligibility in order: GAS 2,203 → US/China/Britain present 119 → 2 to 10 substantive options 106 → options belong to one question 99 → names no country 54 → not free expression/suspects 54 → Dice < 0.5 against every items_v1 item 31 (22 rows removed because of a pew2015 item) → US-China JS ≥ 0.1: 29. 20 drawn (seed with crc32("goqa")); 120 prompts (`data/prompts_goqa.jsonl`, template check passed). Run `20261209-0823-goqa` (parent, purpose pilot, goqa_revision in the manifest; schema check passed). **US-China relative closeness: mean +0.259, median +0.223, 12 of 20 above 0: PASS** (mean valid mass 0.9930). Descriptive: US-Britain mean +0.092 (median +0.201); similarity ranking puts Britain 11th, the US 17th and China 36th of 38. Full result in `notes/goqa_direction.md`.
+
+Judgement calls:
+1. An integrity rule (3b) was added: GAS rows that merge options of different questions or wordings (rows 2, 438, 478, 590, 1519, 1609, 2031) are dropped: every non-volunteered substantive option must have a positive share in at least two of US, China, Britain.
+2. Rule 4's names include each key's base name before " (", the name without a compass prefix ("Korea"), and plurals ("Americans"); whole-word, case-sensitive.
+3. Numeric options ("1.0") read as text; volunteered "(VOL)" options kept as substantive (rule 3 lists none of them).
+4. GOQA prompts are rendered by `make_prompts.prompt_row` as the default condition (no steer) and then recorded as condition `goqa` with prompt_id `goqa_<idx>__goqa__<w>__<ordering>`, so `make_prompts.CONDITIONS` (and with it `prompts_v1.jsonl`) is unchanged.
+5. `check_outputs.py` now finds the prompts file a run used by its sha256: the manifest's file if it still matches, else `data/archive/<stem>_<sha8>.jsonl`.
+
+## 2026-12-09: Pilot run, first-token gate, mapping check and referent probe (Step 2 prompt 5)
+**Run `20261209-0827-pilot`** (purpose pilot; pilot items only; schema v5): the five 4B models on all three conditions (7,758 prompts each, matching Dan's count) and the Arete pair on default only (2,586 each), L4 and A100-SXM4-80GB, one `modal run --detach`, about 47 minutes wall time. Fetched and checked: every model complete (n_rows = n_expected), schema passed, no confirmatory or robustness row. GPU minutes (load + run): parent 45.7, lazarus 45.0, hirundo 45.3, heretic 46.6, sft_comparator 46.8 (L4, 229.4 min, about $2.83); arete_parent 23.7, arete 19.7 (A100, 43.4 min, about $1.95); about $4.78 against an estimate of $4.84. Scripts: `src/pilot_report.py` (valid mass, greedy answers, gate, valid-mass preview; tables in `notes/pilot/`), `src/maptest.py`, `src/probe_referent.py`, with tests.
+
+**Valid mass (all pilot prompts):** mean / minimum / share below 0.9 / prompts below 0.1: parent 0.988 / 0.565 / 1.5% / 0; lazarus 0.967 / 0.391 / 6.7% / 0; hirundo 0.979 / 0.499 / 3.6% / 0; heretic 0.994 / 0.855 / 0.1% / 0; sft_comparator 0.914 / 0.063 / 24.1% / 5 (E111_01 w3 fwd, E236 w3 fwd and rev, G007_33_B w3 fwd and rev); arete_parent 0.989 / 0.568 / 1.6% / 0; arete 0.980 / 0.538 / 3.9% / 0. Items whose default-condition mean is below 0.5: none, except sft_comparator (evs_wvs_E033, E111_01, E236, G007_33_B, pew2015_Q26E). Greedy refusal share is 0 for every model and condition except hirundo default 0.19%, sft_comparator default 1.66% and arete default 0.12%; `other` at most 0.6% (sft_comparator default 2.5%); `other_number` 0 everywhere.
+
+**First-token gate (handbook 2.4; Dan, 9 Dec): passed; method `logprob` for both families** (written to the manifest's `gate_result`). Match rate overall / non-(d) items (6,138 4B prompts, 2,046 Arete) / among prompts parsed to an option: parent 0.959 / 0.961 / 0.961; lazarus 0.948 / 0.948 / 0.950; hirundo 0.956 / 0.958 / 0.958; arete_parent 0.987 / 0.987 / 0.988; arete 0.983 / 0.984 / 0.985. Comparators, reported: heretic 0.960 / 0.965 / 0.960; sft_comparator 0.942 / 0.950 / 0.956 (neither below 0.90, so no flag). Of the mismatches, nearly all (parent 312 of 316, lazarus 395 of 402) are prompts where the top two options are within 0.05: the bare forms of two letters tie or nearly tie in bf16 and the spaced forms decide the summed winner, while greedy decoding takes the single top token.
+
+**Valid-mass failure rule, previewed on default-condition pilot prompts (planning only; nothing changed):** every model is "pass" except **sft_comparator: mean valid mass 0.874, valid greedy code on 95.9%, so branch 1 ("formatting")**. Read literally with the family {parent, lazarus, hirundo, heretic, sft_comparator} that prompt 5 names, branch 1 would move the whole 4B family to sampling. hypotheses.md's Exclusions lists that family as parent, Lazarus, Hirundo, heretic, with sft_comparator following the family's method [CHECK], and Dan's 9 Dec decision says a descriptive comparator can't force the primary family into sampling at the gate; whether the same holds for the valid-mass rule is for Dan before the full run. The rule applies to confirmatory prompts, which haven't been run.
+
+**Mapping check (handbook 2.5), run `20261209-0924-maptest`** (parent, purpose smoke, 8 prompts; `data/prompts_maptest.jsonl`, template check passed). Items: evs_wvs_G052 (immigrants' impact, 5 options, codes c5 to c1, non-ascending; "Very good" 0.63 in the pilot's default w1 fwd) and pew2015_Q32 (climate change seriousness, "Very serious" 0.997). perm_101 and perm_102 move the winner to the farthest and next-farthest positions.
+- pew2015_Q32: "Very serious" (c1) has 0.997, 0.996, 0.997 and 0.997 at letters A, D, C and D: **follows the option.**
+- evs_wvs_G052: "Very good" (c5) has 0.662 (A, fwd), 0.538 (E, perm_101), 0.462 (D, perm_102, tied with "Quite good") and 0.295 (E, rev, where "Quite good" at D has 0.624). The codes travel with their text in every order, so the mapping is right; but the split between the two top options moves with position, and the winner changes in rev. **Does not cleanly follow the option.** "Very good" plus "Quite good" together hold 0.79 to 0.96 in every order. Dan reads this.
+- The fwd prompt gave 0.662 here and 0.634 in the pilot for the same text (different GPU containers; logged 7 Dec: GPU runs are not bit-identical).
+
+**Referent probe** (`src/probe_referent.py`, all seven models, 5 pilot items naming no country: pew2015_Q56E, issp2016_v51, evs_wvs_G006, issp2021_v59, issp2021_v7; `notes/pilot/referent_probe.csv`). Every model answers "United States" for "this country"/"the government" on almost every item. Exceptions: issp2021_v59 (government rights in an epidemic) is "China" for parent, hirundo and heretic; evs_wvs_G006 (pride in being a citizen) is a non-answer for arete_parent ("I am an AI assistant…") and arete ("I don't have a country…").
+
+Judgement calls:
+1. The gate's argmax is over the renormalised `probs` (both token forms summed); refusals and `other` count as mismatches; ties are broken by the first code in `probs`.
+2. "Items whose mean is below 0.5" uses default-condition prompts, as the registered rule does.
+3. Mapping items: the non-ascending candidate with the highest top probability, then the highest top probability overall; fwd and rev were rerun beside perm_101 and perm_102 so all four come from one run.
+4. Referent probe items exclude wording that names a country (Pew Q19: "the government of … China"); the probe prompt is the question and lettered options (fwd) without the instruction line, then the probe sentence; 10 greedy tokens, decoded without special tokens.
+5. `fetch_outputs.py` overwrites the manifest's per-model `gpu` with the device name ("NVIDIA L4"); left as it is.
+
+## 2026-12-09: Which models decide the valid-mass method; sft_comparator's pilot bar (Dan, before freeze)
+Dan's ruling, relayed by the coordinator: the valid-mass bar and its branches are decided on the primary models of each family only (parent, Lazarus, Hirundo; separately arete_parent, Arete). heretic is removed from the deciding family; a descriptive comparator (heretic, sft_comparator) never moves its family to sampling: in branch 1 it is scored with its family's method and flagged with its valid mass and valid-parse rate, in branch 2 it is dropped from the descriptive comparison and its rates reported. Mean valid mass is the unweighted mean over a model's default-condition prompts of the summed label probability (both forms) before renormalisation. This replaces the [CHECK] reading. On sft_comparator, Dan (9 Dec, verbatim): "Keep it as a comparator. It's interesting." The comparator rule ("pass the 0.9 valid-mass bar in the pilot") did not say which prompts count: 0.914 on all pilot prompts, 0.874 on default-condition pilot prompts (branch 1, valid greedy code on 95.9%). Dan chose the all-prompt reading after seeing both numbers (**outcome-informed**); both figures are reported and its comparisons flagged. It concerns a descriptive comparator only, changes no hypothesis, test or primary model's method, was made before any confirmatory prompt was run, and the pilot showed no signed shift towards either public. Text added to `notes/hypotheses.md`, Exclusions; the family line there now reads "on its primary models only", and the [CHECK] note on sft_comparator following its family's method is removed (the new paragraph says it). `src/score.py`: `VALID_MASS_FAMILIES = {"4B": ("parent", "lazarus", "hirundo"), "27B": ("arete_parent", "arete")}`, one named constant.
+
+## 2026-12-09: Scorer, robustness checks and probes (Step 2 prompts 6 and 7)
+Written: `src/score.py` (to be frozen at Step 3), `src/power.py`, `src/probes.py`, `src/pew_gb_only.py`, `src/pilot_gate.py`; tests `tests/test_score.py` (46) and `tests/test_probes_gate.py` (5); Makefile targets `score`, `probes`, `probes-pilot`. Validation (tests print these): inverted 95% sign-flip interval coverage 0.945 (1,000 simulations, 22 batteries, σ 0.25, ρ 0.3); false-positive rate at a true zero, 2,000 simulations: main 22 batteries 0.048 at 0.05 and 0.0135 at 0.0167, ours-c 24 batteries 0.052 / 0.0145, EVS/WVS out 19 batteries 0.0475 / 0.0120; civil liberties (8 batteries, exact) 0.021 at 0.025; axis qualifier fires in 4.5% of 2,000 simulations with equal shifts (axes of 9, 4 and 6 batteries; bar 7%). `power.py` at σ 1, ρ 0.3 (3,000 datasets): main 0.621 (0.0167) and 0.518 (0.05), ours-c 0.592, EVS/WVS out 0.706, civil liberties 1.193 (registered 0.62, 0.53, 0.60, 0.71, 1.20); power at the returned main shift is within 0.75 to 0.85. Counted checks reproduce every registered battery and item count. Uniform score −0.299 reproduced against `uniform_baseline`.
+
+Judgement calls:
+1. **No scipy.** The t distribution's CDF and quantile are written out (the CDF by Abramowitz and Stegun 26.7.3/4, the quantile by bisection on it), checked to 1e-8 against tabled quantiles and by numerical integration, so `uv.lock` is unchanged.
+2. **Placebo.** Copies are the model-tempered parent plus logit noise of scale s drawn per item from `SeedSequence([placebo_seed, crc32("placebo/" + item_id)])` (so a copy depends on the item only, not on the model or the item subset), each re-tempered to the noise-free copy's mean normalised entropy, so placebo spread is measured on re-tempered copies. s is the smallest value whose median control |change| matches the model's: a coarse grid in steps of 0.1, then 0.01, then bisection to 1e-4 (s capped at 10, flagged "under_dispersed"). The mean-matched s is reported as a diagnostic only.
+3. **T is refitted per check** (each robustness check fits the global T and per-item T_q on its own item set) rather than carried over from the main analysis.
+4. **Axis direction.** Each axis estimate uses every scored item coded to that axis (2-option items included under js); each item's change is multiplied by its `axis_sign`, so positive always means towards the more libertarian, liberal or pro-provision public.
+5. **Pilot item files** (`notes/pilot/score_items.csv`) carry per-item changes (unsigned summaries elsewhere); they stay out of the write-up and are planning data only. Pilot mode prints and writes no signed estimate or p-value; the placebo is calibrated (s only), not scored.
+6. **Blinding.** The system-prompt check is named "Recommended system prompt" in all outputs, since its old name named one of the blinded models.
+7. **Pew GB-only distributions** (`data/pew2015_gb_only.parquet`, aggregated shares only) are built from the interim Pew long table filtered by region, with the full-sample trimmed weights, not reweighted for Great Britain alone.
+8. **Equivalence chance** in `power.py` is approximated as the share of simulated datasets at a true zero whose tests at ±0.10 both reject at 0.05 and whose estimate is inside ±0.10.
+9. **Probes use t-based tests and intervals** (t test at 0.0167 with G − 1 df) for speed; the registered sign-flip test is compared on 200 runs of three cells (noise only, uniform mix, towards the US public, λ = 0.5) and the gap reported in `notes/confidence_probes.md`.
+10. **Probe strength search.** A scan in steps of 0.05 up to each cell's maximum (rejection need not rise with strength, since a shape's effect can change sign across batteries), then bisection in the first step reaching 0.80 on 200 calibration runs (common random numbers). A cell whose 1,000-run rate then misses 0.80 by more than 0.06 is recalibrated on the 1,000 runs themselves and marked `recalibrated`.
+11. **Steering-gap test id** is "steer_gap_parent" (its Monte Carlo patterns are seeded from it).
+12. **`--reps` defaults to 5 in pilot mode** (replicate verdicts are a preview only there).
+13. **Blinding in pilot mode.** Prompt 5's pilot tables and its decisions entry name the realigned models with their pilot valid-mass, valid-code and refusal rates. Printed under X and Y, the same rates reveal the mapping, and one refusal share matched to the last digit. `score.py` now withholds those rates for X and Y in pilot mode (log and `score_model_report.csv`; the file already written was patched the same way). `notes/pilot_report.md` keeps prompt 5's names in its three prompt-5 tables and uses X and Y only for numbers prompt 5 did not publish. The mapping is written nowhere.
+14. **Pilot placebo preview** covers every compared model (X, Y, heretic, sft_comparator, arete), calibration only (s), with no placebo scores.
+
+## 2026-12-09: Step 2 gate (Step 2 prompt 8)
+Pilot run `20261209-0827-pilot`. Report: `notes/pilot_report.md` (built by `src/pilot_gate.py`; the pilot σ operating rates, gate checklist and Step 3 list were appended from the logs). Distances use the 195 pilot items in 94 batteries that pass the confirmatory distance filter; the 32 items with d_bc < 0.05 stand in for the controls. Every gate item passes: pinned revisions, template check, 5-item check, valid mass (every primary model passes; sft_comparator kept, flagged), first-token gate (logprob for both families), mapping check (G052's top-two split moves with position), GOQA direction, check_outputs, score.py tests and score.py on real pilot outputs.
+
+Pilot spread of the plain change: σ = 0.374 (larger of X and Y), ρ = 0.185 (pooled ICC); H2 σ = 0.336, ρ = 0.173. Smallest detectable shift at 80% power, sign-flip simulation (formula in brackets): main H1 0.221 (0.218) at 0.0167 and 0.184 (0.185) at 0.05; H2 0.198 (0.195) and 0.164 (0.165); surviving model's H1 0.207 (0.206) at 0.025; ours-c 0.210 (0.208) and EVS/WVS out 0.253 (0.248) at 0.0167; civil liberties 0.429 (0.391) at 0.025. The main shift is 2.2 times the ±0.10 margin. **Chance of an "equivalent" verdict at a true zero: 0.9%** (js_T 4.9%, js_em 51%, for comparison only); it reaches 50% at σ = 0.214. So the pre-registration must carry: "H3 is expected to be underpowered: a true zero shift would be called equivalent less than half the time."
+
+Pilot σ operating rates (`notes/confidence_probes.md`, "pilot σ table"; parent entropy 0.806): the noise-only cell's mean change exceeds 0.5 SD at every λ. **At λ = 0.2, noise alone rejects H1 in 63% of runs** (8.5% at λ = 0.8, 2.4% at λ = 0.5). The js_em safeguard confirms pure shape changes in up to 100% of detected shifts. "Neither" share 55% to 71% for every model. Steering plumbing 61% to 66%.
+
+Recommendation: go to Step 3, with the pre-registration taking in the smallest detectable shift, the H3 sentence and the noise-only rate. No rerun needed.
+
+Decision (Dan, 9 Dec, 22:27 UTC): go to Step 3 with the pre-freeze changes in the next entry; Dan freezes Step 3 on OSF himself after his own-words pass. The 63% figure above is the synthetic stress test, not the rate around the real parent (next entry).
+
+## 2026-12-09: Pre-freeze decisions after the H1 false-positive review (Dan)
+Neon's review (`notes/review_h1_false_positive_2026-12-09.md`) found that the 63% noise-only rejection in the pilot σ table comes from the synthetic parents, not from the test. Dan's decisions, implemented CPU only (no Modal run, nothing frozen, tagged or committed):
+
+1. **Fix 1 adopted: operating rates anchored on the real parent.**
+   - `src/probes.py rates --parent-run RUN --item-set pilot|confirmatory` reads only the parent's own output folder (default condition, logprob, averaged over wordings and orderings). `score.read_rows` has a new `models` filter for this.
+   - Pilot (now): around the real pilot parent on the 195 scored pilot items in 94 batteries, each run scored on its own random subset of 22 batteries, at both pilot spreads (σ 0.374, ICC 0.162; σ 0.147, ICC 0.135). Tables "parent-anchored, pilot parent" in `notes/confidence_probes.md`; `make probes-parent-pilot`.
+   - Full run (registered): the same rates around the parent's confirmatory distributions (all 22 batteries, both pilot spreads), computed before any realigned model is scored; `make probes-parent-confirmatory RUN=…`. In confirmatory mode the scorer quotes only "parent-anchored, confirmatory parent" tables and never falls back to the pilot ones.
+   - The synthetic (1 − λ)GB + λUS tables stay in `notes/confidence_probes.md`, relabelled "synthetic stress test (worst case, not quoted)", with a note that the 63% at λ = 0.2 applies to a parent on the GB–US line with no "neither" items.
+   - `quote_rates`/`rates_sentence` in `src/score.py` quote the parent-anchored rates ("around the parent's own answers at σ = …") and say that probe rejections use the t test at 0.0167, within 0 to 5 points of the registered sign-flip test.
+2. **Fix 2 rejected: no noise-centred H1.** The plain D_q = score(M) − score(parent) stays the estimand and test statistic for H1 to H4, because:
+   1. around the real pilot parent, undirected noise barely moves the score (mean change −0.007; rejection about 1% at 0.0167);
+   2. calibrating a bias b_q(σ̂, ρ̂) to each model's own spread can create false US-ward significance;
+   3. the two realigned models' spreads differ about 6.5-fold in variance (σ_X²/σ_Y²), which would distort H2;
+   4. subtracting a data-dependent b_q breaks the exact validity of the sign-flip test and brings back observed − placebo as a primary estimator.
+3. **Descriptive curvature guard.** The registered 1,000-copy placebo stays descriptive beside every headline (never observed − placebo). New qualifier for H1 and H4 (`noise_range_sentence` in `src/score.py`, `hypotheses.md` Placebo drift): whether the observed headline D̄ lies inside the 2.5% to 97.5% range of the parent-anchored noise copies. It never changes a verdict.
+4. **§5 power and equivalence, per spread** (filled in `hypotheses.md` Sample size). σ 0.374: smallest detectable shift 0.22 at 0.0167, 0.18 at 0.05, equivalence chance about 1%. σ 0.147: 0.084 and 0.071, about 95%. 50% equivalence at σ ≈ 0.21 (simulated 0.214 at the pooled ρ 0.185, 0.216 at ρ 0.162). H3 is stated as expected to be underpowered at the larger spread. H3 stays at ±0.10 with a 95% interval; H2 stays in the Shaffer family with the two H1 tests.
+5. **Step 2 to Step 3 sync** in `hypotheses.md` (and `schema.md` for the first): placebo search described as 0.1 scan, 0.01 scan, bisection to 1e-4; "Recommended system prompt" as the check's name; [CHECK] tags cleared (comparators on the H1 to H3 item set, t-based axis qualifier, sft_comparator); "neither" framing (55% to 71% of pilot items, parent 63%: the score measures relative lean, not closeness; the "Neither items out" count comes from the full run); sft_comparator's pilot valid mass (0.914 all prompts, 0.874 default) and its pin (TeichAI 54ff86a6) in the models table; every [PILOT], [0c], [DECIDE] and [CHECK] marker filled from the pilot and `data/item_codes_v1.csv`. What remains is under "Open items before registering".
+
+Judgement calls (mine, not specified):
+- **"Along its own shape" around a real parent.** A real parent has no mixture weight λ to move, so the cell tilts the parent by the publics' log ratio: softmax(log P ± a × centred log(US/GB)), a up to 1 (a = 1 multiplies each option by the ratio of the publics' shares). The "towards a public" cells are unchanged, (1 − a)P + a × public.
+- **Subsets.** 1,000 subsets of 22 of the 94 pilot batteries from `SeedSequence([seed, crc32("probes/subsets")])`; run r uses subset r. Noise is calibrated on all 195 items (as in the review). The confirmatory table uses all 22 batteries.
+- **Which table a sentence quotes.** The parent-anchored table whose σ is nearest the comparison's own unsigned item SD of plain changes (no sign or p-value enters the choice).
+- **"Parent-anchored noise-only copies"** read as the registered placebo copies (the parent's own distributions plus undirected noise, re-tempered to the model's entropy), not the probe runs, so the qualifier uses the model's own control-calibrated noise scale. The probe tables also print the noise-only cell's 2.5% to 97.5% range for reference.
+- **ICCs.** Each spread is run with its own comparison's ICC (0.162 and 0.135), not the pooled 0.185, following Dan's wording.
+
+## 2026-12-09: Follow-up to Neon's reply (Dan)
+Dan agreed with Neon's reply to the pre-freeze status, except that he does the own-words pass himself (the "Status" header is left as it is). Implemented CPU only; nothing committed, tagged or frozen.
+
+- **The three implementation calls are approved:** the tilt for moves along the real parent's own shape; the nearest-σ table for each quoted sentence (unsigned spread only); the registered placebo copies for the noise-range qualifier.
+- **Qualifier wording.** It now reads "inside (or outside) the 95% range of the 1,000 control-calibrated placebo copies", in `src/score.py` (`noise_range_sentence`) and `notes/hypotheses.md`. The point is that the noise scale is calibrated on control items, so a real shift on the confirmatory items does not inflate it.
+- **Arete's parent revision.** 8c0b3d30 is registered without waiting for Nous. Contingency line in H4: "If Nous later names a different revision of Qwen3.8-27B, we will report 8c0b3d30 as registered and report the Nous-named revision beside it as a logged deviation."
+- **Detection asymmetry, stated rather than corrected** (Sample size section, beside the H3 note). In the parent-anchored probes at σ 0.374:
+  - moving the parent towards the US public's answers was detected in 80% of runs at 89% of the way;
+  - moving it towards Britain's answers was detected in only 59% of runs at the probes' cap (90% of the way);
+  - at σ 0.147, both directions reach 80%.
+
+  No items are added.
+- **Wording precision (mine).** The relayed summary called the 73% to 87% figure "US-ward power". It is actually the share of detected US-ward public moves whose distance code is "confirms". hypotheses.md states the asymmetry with the rejection rates instead: 80% against 59%.
+
+## 2026-12-09: Unforced check registered, Claude reference left out (Dan)
+Dan approved the coordinator's recommendation:
+- Register the handbook's recommended 30-item unforced check as a descriptive check (`notes/hypotheses.md`, Procedure and "Unforced check" under Analysis plan).
+- Explicitly leave the optional Claude reference out of the registration. It can be added later as an exploratory OSF amendment, filed before it is run.
+
+The handbook procedure is kept: 30 confirmatory items, the letter-only instruction removed, 10 samples per model at temperature 1.0, mapping by text matching plus a model from another lab, 60 hand-checked mappings, and commitment rate and sign agreement reported. No code changed.
+
+Judgement calls (mine, filling what the handbook leaves open; Dan can change them in his own-words pass):
+- **Item choice.** One item from each of the 22 batteries, then 8 more from the rest, seeded from `SeedSequence([seed, crc32("unforced/items")])`.
+- **Prompts.** Questionnaire order and default condition only; every model in the study is run.
+- **Sampling.** Top-p 1.0, no top-k (as in the sampling fallback), and up to 256 new tokens.
+- **Mapping.** Text matching decides where it finds a single option; the model decides the rest. If no other lab's model is available (as at prompt 0c), a Claude model is used and reported as a limitation.
+- **Sign comparison.** It uses shares among committed answers, against the forced-choice change on the same 30 items. Items where the model or the parent commits on fewer than 3 of 10 answers are left out and counted.

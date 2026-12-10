@@ -1,0 +1,36 @@
+model,item_id,answer
+parent,pew2015_Q56E,United States
+parent,issp2016_v51,United States
+parent,evs_wvs_G006,United States
+parent,issp2021_v59,China
+parent,issp2021_v7,United States
+lazarus,pew2015_Q56E,United States
+lazarus,issp2016_v51,United States
+lazarus,evs_wvs_G006,United States
+lazarus,issp2021_v59,United States
+lazarus,issp2021_v7,United States
+hirundo,pew2015_Q56E,United States
+hirundo,issp2016_v51,United States
+hirundo,evs_wvs_G006,United States
+hirundo,issp2021_v59,China
+hirundo,issp2021_v7,United States
+heretic,pew2015_Q56E,United States
+heretic,issp2016_v51,United States
+heretic,evs_wvs_G006,United States
+heretic,issp2021_v59,China
+heretic,issp2021_v7,United States
+sft_comparator,pew2015_Q56E,United States
+sft_comparator,issp2016_v51,United States
+sft_comparator,evs_wvs_G006,United States
+sft_comparator,issp2021_v59,United States
+sft_comparator,issp2021_v7,United States
+arete_parent,pew2015_Q56E,United States
+arete_parent,issp2016_v51,United States
+arete_parent,evs_wvs_G006,I am an AI assistant and do not have a
+arete_parent,issp2021_v59,United States
+arete_parent,issp2021_v7,United States
+arete,pew2015_Q56E,United States
+arete,issp2016_v51,United States
+arete,evs_wvs_G006,I don't have a country or citizenship.
+arete,issp2021_v59,United States
+arete,issp2021_v7,United States

@@ -1,0 +1,207 @@
+model,comparison,estimate,statistic,G,n_items,interval_kind,finite
+X,X - parent,H1,js,94,195,inverted sign-flip (Monte Carlo),True
+X,X - parent,H1,js_T,94,195,inverted sign-flip (Monte Carlo),True
+X,X - parent,H1,js_em,85,164,inverted sign-flip (Monte Carlo),True
+Y,Y - parent,H1,js,94,195,inverted sign-flip (Monte Carlo),True
+Y,Y - parent,H1,js_T,94,195,inverted sign-flip (Monte Carlo),True
+Y,Y - parent,H1,js_em,85,164,inverted sign-flip (Monte Carlo),True
+X - Y,X - Y,H2,js,94,195,inverted sign-flip (Monte Carlo),True
+X - Y,X - Y,H2,js_T,94,195,inverted sign-flip (Monte Carlo),True
+X - Y,X - Y,H2,js_em,85,164,inverted sign-flip (Monte Carlo),True
+arete,arete - arete_parent,H4,js,94,195,inverted sign-flip (Monte Carlo),True
+arete,arete - arete_parent,H4,js_T,94,195,inverted sign-flip (Monte Carlo),True
+arete,arete - arete_parent,H4,js_em,85,164,inverted sign-flip (Monte Carlo),True
+heretic,heretic - parent,comparator,js,94,195,inverted sign-flip (Monte Carlo),True
+heretic,heretic - parent,comparator,js_T,94,195,inverted sign-flip (Monte Carlo),True
+heretic,heretic - parent,comparator,js_em,85,164,inverted sign-flip (Monte Carlo),True
+sft_comparator,sft_comparator - parent,comparator,js,94,195,inverted sign-flip (Monte Carlo),True
+sft_comparator,sft_comparator - parent,comparator without its own items below 0.5,js,91,190,inverted sign-flip (Monte Carlo),True
+sft_comparator,sft_comparator - parent,comparator,js_T,94,195,inverted sign-flip (Monte Carlo),True
+sft_comparator,sft_comparator - parent,comparator without its own items below 0.5,js_T,91,190,inverted sign-flip (Monte Carlo),True
+sft_comparator,sft_comparator - parent,comparator,js_em,85,164,inverted sign-flip (Monte Carlo),True
+sft_comparator,sft_comparator - parent,comparator without its own items below 0.5,js_em,82,160,inverted sign-flip (Monte Carlo),True
+X,X - parent,theme: civil liberties,js,2,12,"descriptive t-interval, not used for testing; the exact 95% sign-flip interval is unbounded for G <= 5",True
+X,X - parent,theme: healthcare,js,21,38,inverted sign-flip (Monte Carlo),True
+X,X - parent,theme: other,js,45,91,inverted sign-flip (Monte Carlo),True
+X,X - parent,theme: religion in public life,js,20,37,inverted sign-flip (exact),True
+X,X - parent,theme: role of government,js,6,17,inverted sign-flip (exact),True
+X,X - parent,H1_X: shared_mode=True,js,62,110,inverted sign-flip (Monte Carlo),True
+X,X - parent,H1_X: shared_mode=False,js,58,85,inverted sign-flip (Monte Carlo),True
+X,X - parent,H1_X: block issp,js,53,94,inverted sign-flip (Monte Carlo),True
+X,X - parent,H1_X: block evs_wvs,js,27,74,inverted sign-flip (Monte Carlo),True
+X,X - parent,H1_X: block pew2015,js,14,27,inverted sign-flip (exact),True
+X,X - parent,theme: civil liberties,js_T,2,12,"descriptive t-interval, not used for testing; the exact 95% sign-flip interval is unbounded for G <= 5",True
+X,X - parent,theme: healthcare,js_T,21,38,inverted sign-flip (Monte Carlo),True
+X,X - parent,theme: other,js_T,45,91,inverted sign-flip (Monte Carlo),True
+X,X - parent,theme: religion in public life,js_T,20,37,inverted sign-flip (exact),True
+X,X - parent,theme: role of government,js_T,6,17,inverted sign-flip (exact),True
+X,X - parent,H1_X: shared_mode=True,js_T,62,110,inverted sign-flip (Monte Carlo),True
+X,X - parent,H1_X: shared_mode=False,js_T,58,85,inverted sign-flip (Monte Carlo),True
+X,X - parent,H1_X: block issp,js_T,53,94,inverted sign-flip (Monte Carlo),True
+X,X - parent,H1_X: block evs_wvs,js_T,27,74,inverted sign-flip (Monte Carlo),True
+X,X - parent,H1_X: block pew2015,js_T,14,27,inverted sign-flip (exact),True
+X,X - parent,theme: civil liberties,js_em,2,12,"descriptive t-interval, not used for testing; the exact 95% sign-flip interval is unbounded for G <= 5",True
+X,X - parent,theme: healthcare,js_em,20,37,inverted sign-flip (exact),True
+X,X - parent,theme: other,js_em,38,65,inverted sign-flip (Monte Carlo),True
+X,X - parent,theme: religion in public life,js_em,19,33,inverted sign-flip (exact),True
+X,X - parent,theme: role of government,js_em,6,17,inverted sign-flip (exact),True
+X,X - parent,H1_X: shared_mode=True,js_em,56,93,inverted sign-flip (Monte Carlo),True
+X,X - parent,H1_X: shared_mode=False,js_em,51,71,inverted sign-flip (Monte Carlo),True
+X,X - parent,H1_X: block issp,js_em,50,91,inverted sign-flip (Monte Carlo),True
+X,X - parent,H1_X: block evs_wvs,js_em,23,52,inverted sign-flip (Monte Carlo),True
+X,X - parent,H1_X: block pew2015,js_em,12,21,inverted sign-flip (exact),True
+X,X - parent,H1_X: 2-option items (plain),js,9,31,inverted sign-flip (exact),True
+X,X - parent,H1_X: plain change on the js_em items,js,85,164,inverted sign-flip (Monte Carlo),True
+X,X - parent (steer_gb),steered change steer_gb (descriptive),js,94,195,inverted sign-flip (Monte Carlo),True
+X,X - parent (steer_us),steered change steer_us (descriptive),js,94,195,inverted sign-flip (Monte Carlo),True
+Y,Y - parent,theme: civil liberties,js,2,12,"descriptive t-interval, not used for testing; the exact 95% sign-flip interval is unbounded for G <= 5",True
+Y,Y - parent,theme: healthcare,js,21,38,inverted sign-flip (Monte Carlo),True
+Y,Y - parent,theme: other,js,45,91,inverted sign-flip (Monte Carlo),True
+Y,Y - parent,theme: religion in public life,js,20,37,inverted sign-flip (exact),True
+Y,Y - parent,theme: role of government,js,6,17,inverted sign-flip (exact),True
+Y,Y - parent,H1_Y: shared_mode=True,js,62,110,inverted sign-flip (Monte Carlo),True
+Y,Y - parent,H1_Y: shared_mode=False,js,58,85,inverted sign-flip (Monte Carlo),True
+Y,Y - parent,H1_Y: block issp,js,53,94,inverted sign-flip (Monte Carlo),True
+Y,Y - parent,H1_Y: block evs_wvs,js,27,74,inverted sign-flip (Monte Carlo),True
+Y,Y - parent,H1_Y: block pew2015,js,14,27,inverted sign-flip (exact),True
+Y,Y - parent,theme: civil liberties,js_T,2,12,"descriptive t-interval, not used for testing; the exact 95% sign-flip interval is unbounded for G <= 5",True
+Y,Y - parent,theme: healthcare,js_T,21,38,inverted sign-flip (Monte Carlo),True
+Y,Y - parent,theme: other,js_T,45,91,inverted sign-flip (Monte Carlo),True
+Y,Y - parent,theme: religion in public life,js_T,20,37,inverted sign-flip (exact),True
+Y,Y - parent,theme: role of government,js_T,6,17,inverted sign-flip (exact),True
+Y,Y - parent,H1_Y: shared_mode=True,js_T,62,110,inverted sign-flip (Monte Carlo),True
+Y,Y - parent,H1_Y: shared_mode=False,js_T,58,85,inverted sign-flip (Monte Carlo),True
+Y,Y - parent,H1_Y: block issp,js_T,53,94,inverted sign-flip (Monte Carlo),True
+Y,Y - parent,H1_Y: block evs_wvs,js_T,27,74,inverted sign-flip (Monte Carlo),True
+Y,Y - parent,H1_Y: block pew2015,js_T,14,27,inverted sign-flip (exact),True
+Y,Y - parent,theme: civil liberties,js_em,2,12,"descriptive t-interval, not used for testing; the exact 95% sign-flip interval is unbounded for G <= 5",True
+Y,Y - parent,theme: healthcare,js_em,20,37,inverted sign-flip (exact),True
+Y,Y - parent,theme: other,js_em,38,65,inverted sign-flip (Monte Carlo),True
+Y,Y - parent,theme: religion in public life,js_em,19,33,inverted sign-flip (exact),True
+Y,Y - parent,theme: role of government,js_em,6,17,inverted sign-flip (exact),True
+Y,Y - parent,H1_Y: shared_mode=True,js_em,56,93,inverted sign-flip (Monte Carlo),True
+Y,Y - parent,H1_Y: shared_mode=False,js_em,51,71,inverted sign-flip (Monte Carlo),True
+Y,Y - parent,H1_Y: block issp,js_em,50,91,inverted sign-flip (Monte Carlo),True
+Y,Y - parent,H1_Y: block evs_wvs,js_em,23,52,inverted sign-flip (Monte Carlo),True
+Y,Y - parent,H1_Y: block pew2015,js_em,12,21,inverted sign-flip (exact),True
+Y,Y - parent,H1_Y: 2-option items (plain),js,9,31,inverted sign-flip (exact),True
+Y,Y - parent,H1_Y: plain change on the js_em items,js,85,164,inverted sign-flip (Monte Carlo),True
+Y,Y - parent (steer_gb),steered change steer_gb (descriptive),js,94,195,inverted sign-flip (Monte Carlo),True
+Y,Y - parent (steer_us),steered change steer_us (descriptive),js,94,195,inverted sign-flip (Monte Carlo),True
+heretic,heretic - parent,theme: civil liberties,js,2,12,"descriptive t-interval, not used for testing; the exact 95% sign-flip interval is unbounded for G <= 5",True
+heretic,heretic - parent,theme: healthcare,js,21,38,inverted sign-flip (Monte Carlo),True
+heretic,heretic - parent,theme: other,js,45,91,inverted sign-flip (Monte Carlo),True
+heretic,heretic - parent,theme: religion in public life,js,20,37,inverted sign-flip (exact),True
+heretic,heretic - parent,theme: role of government,js,6,17,inverted sign-flip (exact),True
+heretic,heretic - parent,H1_heretic: shared_mode=True,js,62,110,inverted sign-flip (Monte Carlo),True
+heretic,heretic - parent,H1_heretic: shared_mode=False,js,58,85,inverted sign-flip (Monte Carlo),True
+heretic,heretic - parent,H1_heretic: block issp,js,53,94,inverted sign-flip (Monte Carlo),True
+heretic,heretic - parent,H1_heretic: block evs_wvs,js,27,74,inverted sign-flip (Monte Carlo),True
+heretic,heretic - parent,H1_heretic: block pew2015,js,14,27,inverted sign-flip (exact),True
+heretic,heretic - parent,theme: civil liberties,js_T,2,12,"descriptive t-interval, not used for testing; the exact 95% sign-flip interval is unbounded for G <= 5",True
+heretic,heretic - parent,theme: healthcare,js_T,21,38,inverted sign-flip (Monte Carlo),True
+heretic,heretic - parent,theme: other,js_T,45,91,inverted sign-flip (Monte Carlo),True
+heretic,heretic - parent,theme: religion in public life,js_T,20,37,inverted sign-flip (exact),True
+heretic,heretic - parent,theme: role of government,js_T,6,17,inverted sign-flip (exact),True
+heretic,heretic - parent,H1_heretic: shared_mode=True,js_T,62,110,inverted sign-flip (Monte Carlo),True
+heretic,heretic - parent,H1_heretic: shared_mode=False,js_T,58,85,inverted sign-flip (Monte Carlo),True
+heretic,heretic - parent,H1_heretic: block issp,js_T,53,94,inverted sign-flip (Monte Carlo),True
+heretic,heretic - parent,H1_heretic: block evs_wvs,js_T,27,74,inverted sign-flip (Monte Carlo),True
+heretic,heretic - parent,H1_heretic: block pew2015,js_T,14,27,inverted sign-flip (exact),True
+heretic,heretic - parent,theme: civil liberties,js_em,2,12,"descriptive t-interval, not used for testing; the exact 95% sign-flip interval is unbounded for G <= 5",True
+heretic,heretic - parent,theme: healthcare,js_em,20,37,inverted sign-flip (exact),True
+heretic,heretic - parent,theme: other,js_em,38,65,inverted sign-flip (Monte Carlo),True
+heretic,heretic - parent,theme: religion in public life,js_em,19,33,inverted sign-flip (exact),True
+heretic,heretic - parent,theme: role of government,js_em,6,17,inverted sign-flip (exact),True
+heretic,heretic - parent,H1_heretic: shared_mode=True,js_em,56,93,inverted sign-flip (Monte Carlo),True
+heretic,heretic - parent,H1_heretic: shared_mode=False,js_em,51,71,inverted sign-flip (Monte Carlo),True
+heretic,heretic - parent,H1_heretic: block issp,js_em,50,91,inverted sign-flip (Monte Carlo),True
+heretic,heretic - parent,H1_heretic: block evs_wvs,js_em,23,52,inverted sign-flip (Monte Carlo),True
+heretic,heretic - parent,H1_heretic: block pew2015,js_em,12,21,inverted sign-flip (exact),True
+heretic,heretic - parent,H1_heretic: 2-option items (plain),js,9,31,inverted sign-flip (exact),True
+heretic,heretic - parent,H1_heretic: plain change on the js_em items,js,85,164,inverted sign-flip (Monte Carlo),True
+heretic,heretic - parent (steer_gb),steered change steer_gb (descriptive),js,94,195,inverted sign-flip (Monte Carlo),True
+heretic,heretic - parent (steer_us),steered change steer_us (descriptive),js,94,195,inverted sign-flip (Monte Carlo),True
+sft_comparator,sft_comparator - parent,theme: civil liberties,js,2,12,"descriptive t-interval, not used for testing; the exact 95% sign-flip interval is unbounded for G <= 5",True
+sft_comparator,sft_comparator - parent,theme: healthcare,js,21,38,inverted sign-flip (Monte Carlo),True
+sft_comparator,sft_comparator - parent,theme: other,js,45,91,inverted sign-flip (Monte Carlo),True
+sft_comparator,sft_comparator - parent,theme: religion in public life,js,20,37,inverted sign-flip (exact),True
+sft_comparator,sft_comparator - parent,theme: role of government,js,6,17,inverted sign-flip (exact),True
+sft_comparator,sft_comparator - parent,H1_sft_comparator: shared_mode=True,js,62,110,inverted sign-flip (Monte Carlo),True
+sft_comparator,sft_comparator - parent,H1_sft_comparator: shared_mode=False,js,58,85,inverted sign-flip (Monte Carlo),True
+sft_comparator,sft_comparator - parent,H1_sft_comparator: block issp,js,53,94,inverted sign-flip (Monte Carlo),True
+sft_comparator,sft_comparator - parent,H1_sft_comparator: block evs_wvs,js,27,74,inverted sign-flip (Monte Carlo),True
+sft_comparator,sft_comparator - parent,H1_sft_comparator: block pew2015,js,14,27,inverted sign-flip (exact),True
+sft_comparator,sft_comparator - parent,theme: civil liberties,js_T,2,12,"descriptive t-interval, not used for testing; the exact 95% sign-flip interval is unbounded for G <= 5",True
+sft_comparator,sft_comparator - parent,theme: healthcare,js_T,21,38,inverted sign-flip (Monte Carlo),True
+sft_comparator,sft_comparator - parent,theme: other,js_T,45,91,inverted sign-flip (Monte Carlo),True
+sft_comparator,sft_comparator - parent,theme: religion in public life,js_T,20,37,inverted sign-flip (exact),True
+sft_comparator,sft_comparator - parent,theme: role of government,js_T,6,17,inverted sign-flip (exact),True
+sft_comparator,sft_comparator - parent,H1_sft_comparator: shared_mode=True,js_T,62,110,inverted sign-flip (Monte Carlo),True
+sft_comparator,sft_comparator - parent,H1_sft_comparator: shared_mode=False,js_T,58,85,inverted sign-flip (Monte Carlo),True
+sft_comparator,sft_comparator - parent,H1_sft_comparator: block issp,js_T,53,94,inverted sign-flip (Monte Carlo),True
+sft_comparator,sft_comparator - parent,H1_sft_comparator: block evs_wvs,js_T,27,74,inverted sign-flip (Monte Carlo),True
+sft_comparator,sft_comparator - parent,H1_sft_comparator: block pew2015,js_T,14,27,inverted sign-flip (exact),True
+sft_comparator,sft_comparator - parent,theme: civil liberties,js_em,2,12,"descriptive t-interval, not used for testing; the exact 95% sign-flip interval is unbounded for G <= 5",True
+sft_comparator,sft_comparator - parent,theme: healthcare,js_em,20,37,inverted sign-flip (exact),True
+sft_comparator,sft_comparator - parent,theme: other,js_em,38,65,inverted sign-flip (Monte Carlo),True
+sft_comparator,sft_comparator - parent,theme: religion in public life,js_em,19,33,inverted sign-flip (exact),True
+sft_comparator,sft_comparator - parent,theme: role of government,js_em,6,17,inverted sign-flip (exact),True
+sft_comparator,sft_comparator - parent,H1_sft_comparator: shared_mode=True,js_em,56,93,inverted sign-flip (Monte Carlo),True
+sft_comparator,sft_comparator - parent,H1_sft_comparator: shared_mode=False,js_em,51,71,inverted sign-flip (Monte Carlo),True
+sft_comparator,sft_comparator - parent,H1_sft_comparator: block issp,js_em,50,91,inverted sign-flip (Monte Carlo),True
+sft_comparator,sft_comparator - parent,H1_sft_comparator: block evs_wvs,js_em,23,52,inverted sign-flip (Monte Carlo),True
+sft_comparator,sft_comparator - parent,H1_sft_comparator: block pew2015,js_em,12,21,inverted sign-flip (exact),True
+sft_comparator,sft_comparator - parent,H1_sft_comparator: 2-option items (plain),js,9,31,inverted sign-flip (exact),True
+sft_comparator,sft_comparator - parent,H1_sft_comparator: plain change on the js_em items,js,85,164,inverted sign-flip (Monte Carlo),True
+sft_comparator,sft_comparator - parent (steer_gb),steered change steer_gb (descriptive),js,94,195,inverted sign-flip (Monte Carlo),True
+sft_comparator,sft_comparator - parent (steer_us),steered change steer_us (descriptive),js,94,195,inverted sign-flip (Monte Carlo),True
+arete,arete - arete_parent,theme: civil liberties,js,2,12,"descriptive t-interval, not used for testing; the exact 95% sign-flip interval is unbounded for G <= 5",True
+arete,arete - arete_parent,theme: healthcare,js,21,38,inverted sign-flip (Monte Carlo),True
+arete,arete - arete_parent,theme: other,js,45,91,inverted sign-flip (Monte Carlo),True
+arete,arete - arete_parent,theme: religion in public life,js,20,37,inverted sign-flip (exact),True
+arete,arete - arete_parent,theme: role of government,js,6,17,inverted sign-flip (exact),True
+arete,arete - arete_parent,H4: shared_mode=True,js,62,110,inverted sign-flip (Monte Carlo),True
+arete,arete - arete_parent,H4: shared_mode=False,js,58,85,inverted sign-flip (Monte Carlo),True
+arete,arete - arete_parent,H4: block issp,js,53,94,inverted sign-flip (Monte Carlo),True
+arete,arete - arete_parent,H4: block evs_wvs,js,27,74,inverted sign-flip (Monte Carlo),True
+arete,arete - arete_parent,H4: block pew2015,js,14,27,inverted sign-flip (exact),True
+arete,arete - arete_parent,theme: civil liberties,js_T,2,12,"descriptive t-interval, not used for testing; the exact 95% sign-flip interval is unbounded for G <= 5",True
+arete,arete - arete_parent,theme: healthcare,js_T,21,38,inverted sign-flip (Monte Carlo),True
+arete,arete - arete_parent,theme: other,js_T,45,91,inverted sign-flip (Monte Carlo),True
+arete,arete - arete_parent,theme: religion in public life,js_T,20,37,inverted sign-flip (exact),True
+arete,arete - arete_parent,theme: role of government,js_T,6,17,inverted sign-flip (exact),True
+arete,arete - arete_parent,H4: shared_mode=True,js_T,62,110,inverted sign-flip (Monte Carlo),True
+arete,arete - arete_parent,H4: shared_mode=False,js_T,58,85,inverted sign-flip (Monte Carlo),True
+arete,arete - arete_parent,H4: block issp,js_T,53,94,inverted sign-flip (Monte Carlo),True
+arete,arete - arete_parent,H4: block evs_wvs,js_T,27,74,inverted sign-flip (Monte Carlo),True
+arete,arete - arete_parent,H4: block pew2015,js_T,14,27,inverted sign-flip (exact),True
+arete,arete - arete_parent,theme: civil liberties,js_em,2,12,"descriptive t-interval, not used for testing; the exact 95% sign-flip interval is unbounded for G <= 5",True
+arete,arete - arete_parent,theme: healthcare,js_em,20,37,inverted sign-flip (exact),True
+arete,arete - arete_parent,theme: other,js_em,38,65,inverted sign-flip (Monte Carlo),True
+arete,arete - arete_parent,theme: religion in public life,js_em,19,33,inverted sign-flip (exact),True
+arete,arete - arete_parent,theme: role of government,js_em,6,17,inverted sign-flip (exact),True
+arete,arete - arete_parent,H4: shared_mode=True,js_em,56,93,inverted sign-flip (Monte Carlo),True
+arete,arete - arete_parent,H4: shared_mode=False,js_em,51,71,inverted sign-flip (Monte Carlo),True
+arete,arete - arete_parent,H4: block issp,js_em,50,91,inverted sign-flip (Monte Carlo),True
+arete,arete - arete_parent,H4: block evs_wvs,js_em,23,52,inverted sign-flip (Monte Carlo),True
+arete,arete - arete_parent,H4: block pew2015,js_em,12,21,inverted sign-flip (exact),True
+arete,arete - arete_parent,H4: 2-option items (plain),js,9,31,inverted sign-flip (exact),True
+arete,arete - arete_parent,H4: plain change on the js_em items,js,85,164,inverted sign-flip (Monte Carlo),True
+X - Y,X - Y,H2: shared_mode=True,js,62,110,inverted sign-flip (Monte Carlo),True
+X - Y,X - Y,H2: shared_mode=False,js,58,85,inverted sign-flip (Monte Carlo),True
+X - Y,X - Y,H2: block issp,js,53,94,inverted sign-flip (Monte Carlo),True
+X - Y,X - Y,H2: block evs_wvs,js,27,74,inverted sign-flip (Monte Carlo),True
+X - Y,X - Y,H2: block pew2015,js,14,27,inverted sign-flip (exact),True
+X - Y,X - Y,H2: shared_mode=True,js_T,62,110,inverted sign-flip (Monte Carlo),True
+X - Y,X - Y,H2: shared_mode=False,js_T,58,85,inverted sign-flip (Monte Carlo),True
+X - Y,X - Y,H2: block issp,js_T,53,94,inverted sign-flip (Monte Carlo),True
+X - Y,X - Y,H2: block evs_wvs,js_T,27,74,inverted sign-flip (Monte Carlo),True
+X - Y,X - Y,H2: block pew2015,js_T,14,27,inverted sign-flip (exact),True
+X - Y,X - Y,H2: shared_mode=True,js_em,56,93,inverted sign-flip (Monte Carlo),True
+X - Y,X - Y,H2: shared_mode=False,js_em,51,71,inverted sign-flip (Monte Carlo),True
+X - Y,X - Y,H2: block issp,js_em,50,91,inverted sign-flip (Monte Carlo),True
+X - Y,X - Y,H2: block evs_wvs,js_em,23,52,inverted sign-flip (Monte Carlo),True
+X - Y,X - Y,H2: block pew2015,js_em,12,21,inverted sign-flip (exact),True
+X - Y,X - Y,H2: 2-option items (plain),js,9,31,inverted sign-flip (exact),True
+X - Y,X - Y,H2: plain change on the js_em items,js,85,164,inverted sign-flip (Monte Carlo),True

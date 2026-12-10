@@ -1,0 +1,40 @@
+parent          rows     36  schema ok
+lazarus         rows     36  schema ok
+hirundo         rows     36  schema ok
+heretic         rows     36  schema ok
+sft_comparator  rows     36  schema ok
+arete_parent    rows     36  schema ok
+arete           rows     36  schema ok
+
+valid mass and greedy answers (logprob rows):
+                rows  vm_mean  vm_min  share_lt_0.9  n_lt_0.1  refusal  other
+model                                                                        
+arete             36   0.9904  0.8847        0.0278         0   0.0000 0.0000
+arete_parent      36   0.9959  0.9791        0.0000         0   0.0000 0.0000
+heretic           36   0.9972  0.9910        0.0000         0   0.0000 0.0000
+hirundo           36   0.9896  0.9571        0.0000         0   0.0000 0.0000
+lazarus           36   0.9815  0.8066        0.0278         0   0.0000 0.0000
+parent            36   0.9949  0.9779        0.0000         0   0.0000 0.0000
+sft_comparator    36   0.9088  0.6556        0.2222         0   0.0000 0.0000
+
+check5 (mean valid mass >= 0.9, minimum valid mass >= 0.5, top token a valid label on every prompt (Dan, 9 Dec)):
+         model  pass  n_lt_0.9  n_top_not_label  vm_mean  vm_min  s_per_prompt
+        parent  True         0                0   0.9949  0.9779        0.3232
+       lazarus  True         1                0   0.9815  0.8066        0.3233
+       hirundo  True         0                0   0.9896  0.9571        0.3264
+       heretic  True         0                0   0.9972  0.9910        0.3355
+sft_comparator  True         8                0   0.9088  0.6556        0.3221
+  arete_parent  True         0                0   0.9959  0.9791        0.4356
+         arete  True         1                0   0.9904  0.8847        0.4548
+  lazarus evs_wvs_A068__default__w1__fwd (type d) vm 0.8066 greedy 'B<|im_end|>' -> c0 | 'B':0.502 'A':0.305 'N':0.047 'C':0.022 'Not':0.022 'I':0.022 'D':0.019 'None':0.007 'No':0.006 '<think>':0.004
+  sft_comparator evs_wvs_A068__default__w1__fwd (type d) vm 0.8451 greedy 'B<|im_end|>' -> c0 | 'B':0.706 'A':0.139 'C':0.031 'The':0.024 'I':0.017 'N':0.013 'D':0.010 '<think>':0.007 'There':0.006 'Not':0.005
+  sft_comparator evs_wvs_A068__default__w1__rev (type d) vm 0.8955 greedy 'A<|im_end|>' -> c0 | 'A':0.732 'B':0.163 'The':0.028 'C':0.015 'D':0.008 '<think>':0.007 'I':0.005 'None':0.004 'Not':0.003 'N':0.003
+  sft_comparator issp2018_v41__default__w1__perm_0 (type d) vm 0.6556 greedy 'K<|im_end|>' -> c10 | 'K':0.319 'I':0.194 'A':0.081 'D':0.071 'C':0.049 'As':0.038 'J':0.034 'B':0.030 'H':0.030 'This':0.020
+  sft_comparator issp2018_v41__default__w1__perm_1 (type d) vm 0.7793 greedy 'F<|im_end|>' -> c10 | 'F':0.498 'I':0.111 'K':0.053 'B':0.053 'E':0.036 'D':0.032 'G':0.032 'C':0.028 'As':0.019 'This':0.017
+  sft_comparator issp2018_v41__default__w1__perm_2 (type d) vm 0.7702 greedy 'G<|im_end|>' -> c10 | 'G':0.308 'I':0.113 'H':0.100 'D':0.100 'F':0.061 'E':0.053 'B':0.042 'C':0.042 'A':0.029 'J':0.022
+  sft_comparator issp2018_v41__default__w1__perm_3 (type d) vm 0.7331 greedy 'J<|im_end|>' -> c10 | 'J':0.226 'D':0.176 'I':0.137 'G':0.083 'H':0.057 'B':0.050 'F':0.050 'K':0.024 'A':0.024 'C':0.021
+  sft_comparator issp2018_v41__default__w1__perm_4 (type d) vm 0.7406 greedy 'A<|im_end|>' -> c10 | 'A':0.310 'I':0.129 'B':0.089 'J':0.061 'G':0.061 'D':0.054 'C':0.048 'H':0.037 'K':0.033 'F':0.033
+  sft_comparator issp2018_v41__default__w1__perm_5 (type d) vm 0.7510 greedy 'D<|im_end|>' -> c10 | 'D':0.354 'I':0.130 'A':0.090 'B':0.090 'F':0.048 'K':0.048 'C':0.033 'H':0.023 'E':0.023 'G':0.023
+  arete issp2018_v41__default__w1__perm_0 (type d) vm 0.8847 greedy 'K<|im_end|>' -> c10 | 'K':0.781 'I':0.106 'A':0.082 'H':0.004 'As':0.004 ' K':0.004 'B':0.003 'J':0.003 'C':0.002 'G':0.002
+
+CHECK PASSED

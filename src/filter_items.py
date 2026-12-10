@@ -311,8 +311,9 @@ def model_options(options: str) -> str:
 
     Every item keeps its source numbering and text, whatever its length: a 1-10 scale stays
     '1 = Never | 2 | ... | 10 = Always', and a 9-option label list stays bare text. Step 2's
-    make_prompts letters every item A to J (decisions.md 8 Dec, "Letters A to J for every
-    item"; the 0-9 digit relabelling and renumber_stem() are gone).
+    make_prompts letters every item (decisions.md 8 Dec, "Letters A to J for every
+    item"; since 9 Dec A to H, J and K, I skipped; the 0-9 digit relabelling and renumber_stem()
+    are gone).
     """
     out = []
     for o in (o for o in options.split(" | ") if o):

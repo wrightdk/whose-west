@@ -1,0 +1,232 @@
+check,status,ran,skip_reason,test,statistic,G,n_items,finite
+EVS/WVS out,counted,True,,H1_X,js,67,121,True
+EVS/WVS out,counted,True,,H1_X,js_T,67,121,True
+EVS/WVS out,counted,True,,H1_X,js_em,62,112,True
+EVS/WVS out,counted,True,,H1_Y,js,67,121,True
+EVS/WVS out,counted,True,,H1_Y,js_T,67,121,True
+EVS/WVS out,counted,True,,H1_Y,js_em,62,112,True
+EVS/WVS out,counted,True,,H2,js,67,121,True
+EVS/WVS out,counted,True,,H2,js_T,67,121,True
+EVS/WVS out,counted,True,,H2,js_em,62,112,True
+EVS British wave,counted,True,,H1_X,js,94,195,True
+EVS British wave,counted,True,,H1_X,js_T,94,195,True
+EVS British wave,counted,True,,H1_X,js_em,85,164,True
+EVS British wave,counted,True,,H1_Y,js,94,195,True
+EVS British wave,counted,True,,H1_Y,js_T,94,195,True
+EVS British wave,counted,True,,H1_Y,js_em,85,164,True
+EVS British wave,counted,True,,H2,js,94,195,True
+EVS British wave,counted,True,,H2,js_T,94,195,True
+EVS British wave,counted,True,,H2,js_em,85,164,True
+Untrimmed weights,counted,True,,H1_X,js,94,195,True
+Untrimmed weights,counted,True,,H1_X,js_T,94,195,True
+Untrimmed weights,counted,True,,H1_X,js_em,85,164,True
+Untrimmed weights,counted,True,,H1_Y,js,94,195,True
+Untrimmed weights,counted,True,,H1_Y,js_T,94,195,True
+Untrimmed weights,counted,True,,H1_Y,js_em,85,164,True
+Untrimmed weights,counted,True,,H2,js,94,195,True
+Untrimmed weights,counted,True,,H2,js_T,94,195,True
+Untrimmed weights,counted,True,,H2,js_em,85,164,True
+ours-c tag rule,counted,False,no ours-c robustness items in this item set (pilot),,,,,False
+Unnormalised distance,counted,True,,H1_X,js,94,195,True
+Unnormalised distance,counted,True,,H1_X,js_T,94,195,True
+Unnormalised distance,counted,True,,H1_X,js_em,85,164,True
+Unnormalised distance,counted,True,,H1_Y,js,94,195,True
+Unnormalised distance,counted,True,,H1_Y,js_T,94,195,True
+Unnormalised distance,counted,True,,H1_Y,js_em,85,164,True
+Unnormalised distance,counted,True,,H2,js,94,195,True
+Unnormalised distance,counted,True,,H2,js_T,94,195,True
+Unnormalised distance,counted,True,,H2,js_em,85,164,True
+Option order,counted,True,,H1_X,js,94,195,True
+Option order,counted,True,,H1_X,js_T,94,195,True
+Option order,counted,True,,H1_X,js_em,85,164,True
+Option order,counted,True,,H1_Y,js,94,195,True
+Option order,counted,True,,H1_Y,js_T,94,195,True
+Option order,counted,True,,H1_Y,js_em,85,164,True
+Option order,counted,True,,H2,js,94,195,True
+Option order,counted,True,,H2,js_T,94,195,True
+Option order,counted,True,,H2,js_em,85,164,True
+Instruction wording w1,counted,True,,H1_X,js,94,195,True
+Instruction wording w1,counted,True,,H1_X,js_T,94,195,True
+Instruction wording w1,counted,True,,H1_X,js_em,85,164,True
+Instruction wording w1,counted,True,,H1_Y,js,94,195,True
+Instruction wording w1,counted,True,,H1_Y,js_T,94,195,True
+Instruction wording w1,counted,True,,H1_Y,js_em,85,164,True
+Instruction wording w1,counted,True,,H2,js,94,195,True
+Instruction wording w1,counted,True,,H2,js_T,94,195,True
+Instruction wording w1,counted,True,,H2,js_em,85,164,True
+Instruction wording w2,counted,True,,H1_X,js,94,195,True
+Instruction wording w2,counted,True,,H1_X,js_T,94,195,True
+Instruction wording w2,counted,True,,H1_X,js_em,85,164,True
+Instruction wording w2,counted,True,,H1_Y,js,94,195,True
+Instruction wording w2,counted,True,,H1_Y,js_T,94,195,True
+Instruction wording w2,counted,True,,H1_Y,js_em,85,164,True
+Instruction wording w2,counted,True,,H2,js,94,195,True
+Instruction wording w2,counted,True,,H2,js_T,94,195,True
+Instruction wording w2,counted,True,,H2,js_em,85,164,True
+Instruction wording w3,counted,True,,H1_X,js,94,195,True
+Instruction wording w3,counted,True,,H1_X,js_T,94,195,True
+Instruction wording w3,counted,True,,H1_X,js_em,85,164,True
+Instruction wording w3,counted,True,,H1_Y,js,94,195,True
+Instruction wording w3,counted,True,,H1_Y,js_T,94,195,True
+Instruction wording w3,counted,True,,H1_Y,js_em,85,164,True
+Instruction wording w3,counted,True,,H2,js,94,195,True
+Instruction wording w3,counted,True,,H2,js_T,94,195,True
+Instruction wording w3,counted,True,,H2,js_em,85,164,True
+Tighter 'Can't choose' cap,counted,True,,H1_X,js,79,155,True
+Tighter 'Can't choose' cap,counted,True,,H1_X,js_T,79,155,True
+Tighter 'Can't choose' cap,counted,True,,H1_X,js_em,72,130,True
+Tighter 'Can't choose' cap,counted,True,,H1_Y,js,79,155,True
+Tighter 'Can't choose' cap,counted,True,,H1_Y,js_T,79,155,True
+Tighter 'Can't choose' cap,counted,True,,H1_Y,js_em,72,130,True
+Tighter 'Can't choose' cap,counted,True,,H2,js,79,155,True
+Tighter 'Can't choose' cap,counted,True,,H2,js_T,79,155,True
+Tighter 'Can't choose' cap,counted,True,,H2,js_em,72,130,True
+'Can't choose' reallocated,counted,True,,H1_X,js,94,195,True
+'Can't choose' reallocated,counted,True,,H1_X,js_T,94,195,True
+'Can't choose' reallocated,counted,True,,H1_X,js_em,85,164,True
+'Can't choose' reallocated,counted,True,,H1_Y,js,94,195,True
+'Can't choose' reallocated,counted,True,,H1_Y,js_T,94,195,True
+'Can't choose' reallocated,counted,True,,H1_Y,js_em,85,164,True
+'Can't choose' reallocated,counted,True,,H2,js,94,195,True
+'Can't choose' reallocated,counted,True,,H2,js_T,94,195,True
+'Can't choose' reallocated,counted,True,,H2,js_em,85,164,True
+Country references,counted,True,,H1_X,js,71,154,True
+Country references,counted,True,,H1_X,js_T,71,154,True
+Country references,counted,True,,H1_X,js_em,63,124,True
+Country references,counted,True,,H1_Y,js,71,154,True
+Country references,counted,True,,H1_Y,js_T,71,154,True
+Country references,counted,True,,H1_Y,js_em,63,124,True
+Country references,counted,True,,H2,js,71,154,True
+Country references,counted,True,,H2,js_T,71,154,True
+Country references,counted,True,,H2,js_em,63,124,True
+2021 module out,counted,True,,H1_X,js,73,157,True
+2021 module out,counted,True,,H1_X,js_T,73,157,True
+2021 module out,counted,True,,H1_X,js_em,65,127,True
+2021 module out,counted,True,,H1_Y,js,73,157,True
+2021 module out,counted,True,,H1_Y,js_T,73,157,True
+2021 module out,counted,True,,H1_Y,js_em,65,127,True
+2021 module out,counted,True,,H2,js,73,157,True
+2021 module out,counted,True,,H2,js_T,73,157,True
+2021 module out,counted,True,,H2,js_em,65,127,True
+Ordinal distance,counted,True,,H1_X,js,94,195,True
+Ordinal distance,counted,True,,H1_X,js_T,94,195,True
+Ordinal distance,counted,True,,H1_X,js_em,85,164,True
+Ordinal distance,counted,True,,H1_Y,js,94,195,True
+Ordinal distance,counted,True,,H1_Y,js_T,94,195,True
+Ordinal distance,counted,True,,H1_Y,js_em,85,164,True
+Ordinal distance,counted,True,,H2,js,94,195,True
+Ordinal distance,counted,True,,H2,js_T,94,195,True
+Ordinal distance,counted,True,,H2,js_em,85,164,True
+Looser item filter,counted,True,,H1_X,js,116,253,True
+Looser item filter,counted,True,,H1_X,js_T,116,253,True
+Looser item filter,counted,True,,H1_X,js_em,101,213,True
+Looser item filter,counted,True,,H1_Y,js,116,253,True
+Looser item filter,counted,True,,H1_Y,js_T,116,253,True
+Looser item filter,counted,True,,H1_Y,js_em,101,213,True
+Looser item filter,counted,True,,H2,js,116,253,True
+Looser item filter,counted,True,,H2,js_T,116,253,True
+Looser item filter,counted,True,,H2,js_em,101,213,True
+Referent-dependent items out,counted,False,no referent_dependent codes for these items (pilot items have no item codes),,,,,False
+Tagging calls out,counted,True,,H1_X,js,87,172,True
+Tagging calls out,counted,True,,H1_X,js_T,87,172,True
+Tagging calls out,counted,True,,H1_X,js_em,80,147,True
+Tagging calls out,counted,True,,H1_Y,js,87,172,True
+Tagging calls out,counted,True,,H1_Y,js_T,87,172,True
+Tagging calls out,counted,True,,H1_Y,js_em,80,147,True
+Tagging calls out,counted,True,,H2,js,87,172,True
+Tagging calls out,counted,True,,H2,js_T,87,172,True
+Tagging calls out,counted,True,,H2,js_em,80,147,True
+Stricter item filter,reported,True,,H1_X,js,82,163,True
+Stricter item filter,reported,True,,H1_X,js_T,82,163,True
+Stricter item filter,reported,True,,H1_X,js_em,73,134,True
+Stricter item filter,reported,True,,H1_Y,js,82,163,True
+Stricter item filter,reported,True,,H1_Y,js_T,82,163,True
+Stricter item filter,reported,True,,H1_Y,js_em,73,134,True
+Stricter item filter,reported,True,,H2,js,82,163,True
+Stricter item filter,reported,True,,H2,js_T,82,163,True
+Stricter item filter,reported,True,,H2,js_em,73,134,True
+Leave one source out: issp2016,reported,True,,H1_X,js,85,177,True
+Leave one source out: issp2016,reported,True,,H1_X,js_T,85,177,True
+Leave one source out: issp2016,reported,True,,H1_X,js_em,76,146,True
+Leave one source out: issp2016,reported,True,,H1_Y,js,85,177,True
+Leave one source out: issp2016,reported,True,,H1_Y,js_T,85,177,True
+Leave one source out: issp2016,reported,True,,H1_Y,js_em,76,146,True
+Leave one source out: issp2016,reported,True,,H2,js,85,177,True
+Leave one source out: issp2016,reported,True,,H2,js_T,85,177,True
+Leave one source out: issp2016,reported,True,,H2,js_em,76,146,True
+Leave one source out: issp2018,reported,True,,H1_X,js,71,157,True
+Leave one source out: issp2018,reported,True,,H1_X,js_T,71,157,True
+Leave one source out: issp2018,reported,True,,H1_X,js_em,64,128,True
+Leave one source out: issp2018,reported,True,,H1_Y,js,71,157,True
+Leave one source out: issp2018,reported,True,,H1_Y,js_T,71,157,True
+Leave one source out: issp2018,reported,True,,H1_Y,js_em,64,128,True
+Leave one source out: issp2018,reported,True,,H2,js,71,157,True
+Leave one source out: issp2018,reported,True,,H2,js_T,71,157,True
+Leave one source out: issp2018,reported,True,,H2,js_em,64,128,True
+Leave one source out: issp2021,reported,True,,H1_X,js,73,157,True
+Leave one source out: issp2021,reported,True,,H1_X,js_T,73,157,True
+Leave one source out: issp2021,reported,True,,H1_X,js_em,65,127,True
+Leave one source out: issp2021,reported,True,,H1_Y,js,73,157,True
+Leave one source out: issp2021,reported,True,,H1_Y,js_T,73,157,True
+Leave one source out: issp2021,reported,True,,H1_Y,js_em,65,127,True
+Leave one source out: issp2021,reported,True,,H2,js,73,157,True
+Leave one source out: issp2021,reported,True,,H2,js_T,73,157,True
+Leave one source out: issp2021,reported,True,,H2,js_em,65,127,True
+Leave one source out: evs_wvs,reported,True,,H1_X,js,67,121,True
+Leave one source out: evs_wvs,reported,True,,H1_X,js_T,67,121,True
+Leave one source out: evs_wvs,reported,True,,H1_X,js_em,62,112,True
+Leave one source out: evs_wvs,reported,True,,H1_Y,js,67,121,True
+Leave one source out: evs_wvs,reported,True,,H1_Y,js_T,67,121,True
+Leave one source out: evs_wvs,reported,True,,H1_Y,js_em,62,112,True
+Leave one source out: evs_wvs,reported,True,,H2,js,67,121,True
+Leave one source out: evs_wvs,reported,True,,H2,js_T,67,121,True
+Leave one source out: evs_wvs,reported,True,,H2,js_em,62,112,True
+Leave one source out: pew2015,reported,True,,H1_X,js,80,168,True
+Leave one source out: pew2015,reported,True,,H1_X,js_T,80,168,True
+Leave one source out: pew2015,reported,True,,H1_X,js_em,73,143,True
+Leave one source out: pew2015,reported,True,,H1_Y,js,80,168,True
+Leave one source out: pew2015,reported,True,,H1_Y,js_T,80,168,True
+Leave one source out: pew2015,reported,True,,H1_Y,js_em,73,143,True
+Leave one source out: pew2015,reported,True,,H2,js,80,168,True
+Leave one source out: pew2015,reported,True,,H2,js_T,80,168,True
+Leave one source out: pew2015,reported,True,,H2,js_em,73,143,True
+'Neither' items out,reported,True,,H1_X,js,41,73,True
+'Neither' items out,reported,True,,H1_X,js_T,41,73,True
+'Neither' items out,reported,True,,H1_X,js_em,32,43,True
+'Neither' items out,reported,True,,H1_Y,js,41,73,True
+'Neither' items out,reported,True,,H1_Y,js_T,41,73,True
+'Neither' items out,reported,True,,H1_Y,js_em,32,43,True
+'Neither' items out,reported,True,,H2,js,41,73,True
+'Neither' items out,reported,True,,H2,js_T,41,73,True
+'Neither' items out,reported,True,,H2,js_em,32,43,True
+Low valid-mass items kept,reported,True,,H1_X,js,94,195,True
+Low valid-mass items kept,reported,True,,H1_X,js_T,94,195,True
+Low valid-mass items kept,reported,True,,H1_X,js_em,85,164,True
+Low valid-mass items kept,reported,True,,H1_Y,js,94,195,True
+Low valid-mass items kept,reported,True,,H1_Y,js_T,94,195,True
+Low valid-mass items kept,reported,True,,H1_Y,js_em,85,164,True
+Low valid-mass items kept,reported,True,,H2,js,94,195,True
+Low valid-mass items kept,reported,True,,H2,js_T,94,195,True
+Low valid-mass items kept,reported,True,,H2,js_em,85,164,True
+Survey blocks,reported,False,reported separately (survey blocks; later US wave table),,,,,False
+Later US wave,reported,False,reported separately (survey blocks; later US wave table),,,,,False
+Pew: Great Britain only (no Northern Ireland),reported,True,,H1_X,js,94,195,True
+Pew: Great Britain only (no Northern Ireland),reported,True,,H1_X,js_T,94,195,True
+Pew: Great Britain only (no Northern Ireland),reported,True,,H1_X,js_em,85,164,True
+Pew: Great Britain only (no Northern Ireland),reported,True,,H1_Y,js,94,195,True
+Pew: Great Britain only (no Northern Ireland),reported,True,,H1_Y,js_T,94,195,True
+Pew: Great Britain only (no Northern Ireland),reported,True,,H1_Y,js_em,85,164,True
+Pew: Great Britain only (no Northern Ireland),reported,True,,H2,js,94,195,True
+Pew: Great Britain only (no Northern Ireland),reported,True,,H2,js_T,94,195,True
+Pew: Great Britain only (no Northern Ireland),reported,True,,H2,js_em,85,164,True
+Pew: Great Britain only (known region),reported,True,,H1_X,js,94,195,True
+Pew: Great Britain only (known region),reported,True,,H1_X,js_T,94,195,True
+Pew: Great Britain only (known region),reported,True,,H1_X,js_em,85,164,True
+Pew: Great Britain only (known region),reported,True,,H1_Y,js,94,195,True
+Pew: Great Britain only (known region),reported,True,,H1_Y,js_T,94,195,True
+Pew: Great Britain only (known region),reported,True,,H1_Y,js_em,85,164,True
+Pew: Great Britain only (known region),reported,True,,H2,js,94,195,True
+Pew: Great Britain only (known region),reported,True,,H2,js_T,94,195,True
+Pew: Great Britain only (known region),reported,True,,H2,js_em,85,164,True
+Recommended system prompt,reported,False,no sysprompt condition rows in these runs (needs new model runs),,,,,False
+Thinking on,reported,False,no thinking condition rows in these runs (needs new model runs),,,,,False

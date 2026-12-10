@@ -1,6 +1,6 @@
 # Output schema
 
-Version 4. Version 2 was fixed on 2026-12-07 before any code, after an independent review; version 3 (2026-12-08, still before any code) added the `sft_comparator` model key and the item-codes file, after the design red-team. Version 4 (2026-12-08, still before any code, Dan's Bucket 2 decisions): letters A to J for every item (no digit labels), the `robustness` item set, the item-bank columns, and the placebo rebuilt as 1,000 copies with the temperature fitted on confirmatory items. `src/run_open.py`, `src/run_frontier.py` and the unforced mapper write to it; `src/check_outputs.py` and the frozen `src/score.py` read it. Any change bumps `schema_version`, is logged in `notes/decisions.md`, and after pre-registration counts as a deviation.
+Version 5. Version 2 was fixed on 2026-12-07 before any code, after an independent review; version 3 (2026-12-08, still before any code) added the `sft_comparator` model key and the item-codes file, after the design red-team. Version 4 (2026-12-08, still before any code, Dan's Bucket 2 decisions): letters A to J for every item (no digit labels), the `robustness` item set, the item-bank columns, and the placebo rebuilt as 1,000 copies with the temperature fitted on confirmatory items. Version 5 (2026-12-09, before the pilot, after the 5-item check): the letter I is skipped (Dan). `src/run_open.py`, `src/run_frontier.py` and the unforced mapper write to it; `src/check_outputs.py` and the frozen `src/score.py` read it. Any change bumps `schema_version`, is logged in `notes/decisions.md`, and after pre-registration counts as a deviation.
 
 ## Files
 
@@ -24,7 +24,7 @@ config/blind.yaml                                       X/Y key, uncommitted unt
 
 | Field | Type | Meaning |
 |---|---|---|
-| `schema_version` | int | `4` |
+| `schema_version` | int | `5` (the 8 Dec check5 run, `20261208-2352-check5`, is version 4; `check_outputs.py` validates each run against the version its manifest records) |
 | `prompt_id` | str | `{item_id}__{condition}__{wording}__{ordering}`; stable across models |
 | `sample_idx` | int | `0` for logprob rows; `0..n-1` for sampled and free-text rows |
 | `seed` | int or null | Per-row seed for sampled and free-text rows; null for logprob |
@@ -38,11 +38,11 @@ config/blind.yaml                                       X/Y key, uncommitted unt
 | `item_set` | str | `confirmatory`, `control`, `near_miss`, `robustness`, `pilot` or `goqa` (the item's `group` in `data/items_v1.csv`) |
 | `item_id` | str | `{module}_{var}` from `data/items_v1.csv` (such as `issp2016_v21`, `evs_wvs_E114`), or `goqa_<idx>` |
 | `battery_id` | str or null | Battery by the Step 1 rule; null for `goqa` |
-| `label_type` | str | Always `letter`: A to J, one letter per option (2 to 10 options). Supersedes the 7 Dec digit labels |
+| `label_type` | str | Always `letter`: A to H, J and K, one letter per option (2 to 10 options; an item with k options takes the first k). I is skipped so a reply starting with the pronoun "I" can't count as a label (Dan, 9 Dec). Supersedes the 7 Dec digit labels and the 8 Dec A to J |
 | `wording` | str | `w1`, `w2` or `w3` (the letter wordings, the same for every item); `none` for unforced |
 | `ordering` | str | `fwd`, `rev` or `perm_<k>` |
 | `option_order` | list[str] | Option codes in the order shown: `option_order[i]` sat at `labels[i]` |
-| `labels` | list[str] | Letters shown, `A` onwards; same length as `option_order` |
+| `labels` | list[str] | Letters shown, `A` onwards from A to H, J, K (no I); same length as `option_order` |
 | `thinking` | bool | False except in the `thinking` condition |
 | `created_at` | str | ISO 8601 UTC with a `Z` suffix |
 
@@ -52,7 +52,7 @@ config/blind.yaml                                       X/Y key, uncommitted unt
 
 | Field | Type | Meaning |
 |---|---|---|
-| `label_token_logprobs` | dict[label, dict[token_id, float]] | Float32 full-vocabulary log-probability of each token form of each label (`A` and ` A`, through `J` and ` J`); a form that isn't a single token is left out (none is, in the six pinned tokenizers: smoke test, 8 Dec) |
+| `label_token_logprobs` | dict[label, dict[token_id, float]] | Float32 full-vocabulary log-probability of each token form of each label (`A` and ` A`, through `H` and ` H`, then `J`/` J` and `K`/` K`; no `I`); a form that isn't a single token is left out (none is, in the seven pinned tokenizers: template check, 9 Dec) |
 | `label_probs_raw` | dict[label, float] | Sum over each label's token forms, before renormalising |
 | `valid_mass` | float | Sum of `label_probs_raw` |
 | `probs` | dict[code, float] | Renormalised probability per option code; sums to 1 within 1e-6 |
@@ -87,7 +87,7 @@ For sampled rows `score.py` computes per prompt: probs = count of each code / (n
 
 - **Temperature.** T is the single global temperature at which the parent's mean normalised entropy on the scored confirmatory items equals the model's (bisection on log T in [log 0.01, log 100]). T fitted the same way on control items (T_ctrl) is logged as a secondary diagnostic only.
 - **Confidence offset.** The parent tempered by T, P_q^(1/T) renormalised, scored against the untempered parent.
-- **Noise copies.** 1,000 copies. Each copy k draws one standard normal perturbation z_k,q,c per (item, option code), shared across the item's wordings and orderings (it is applied to the averaged P_q, never per prompt or per token form) and the same for every model: pre-copy_q = softmax(log P_q / T + s × z_k,q). s is the smallest value in [0, 10] at which the median over the control items of d(copy, tempered parent) (each item's mean over copies) reaches the median over control items of d(model, tempered parent) (grid step 0.01, then bisection to 1e-4; s = 0 if the model is within 1e-4; s = 10 and flagged if not reached). The mean-matched s is logged as a diagnostic only. Draft v2's battery-shared noise part is dropped (Dan, 8 Dec). Each copy is re-tempered by one temperature so its mean normalised entropy on the confirmatory items equals the model's.
+- **Noise copies.** 1,000 copies. Each copy k draws one standard normal perturbation z_k,q,c per (item, option code), shared across the item's wordings and orderings (it is applied to the averaged P_q, never per prompt or per token form) and the same for every model: pre-copy_q = softmax(log P_q / T + s × z_k,q). s is the smallest value in [0, 10] at which the median over the control items of d(copy, tempered parent) (each item's mean over copies) reaches the median over control items of d(model, tempered parent) (a coarse scan in steps of 0.1 for the first value that reaches it, then a fine scan in steps of 0.01 inside that 0.1 step, then bisection inside the first 0.01 step that reaches it, to a distance tolerance of 1e-4; s = 0 if the model is within 1e-4; s = 10 and flagged if not reached). The mean-matched s is logged as a diagnostic only. Draft v2's battery-shared noise part is dropped (Dan, 8 Dec). Each copy is re-tempered by one temperature so its mean normalised entropy on the confirmatory items equals the model's.
 - The offset and the copies are scored against the untempered parent with the plain change and the entropy-matched change, and reported descriptively beside the observed change (mean, SD, 2.5% and 97.5% points, range). Observed minus placebo is never reported as an estimate.
 
 ## Item bank (input, not an output)
