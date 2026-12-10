@@ -322,3 +322,56 @@ def test_schema_version_per_manifest():
     assert "K" in row["label_probs_raw"] and "I" not in row["label_probs_raw"]
     assert co.row_errors(row, p, 5) == []
     assert any(e.startswith("labels") for e in co.row_errors(row, p, 4))
+
+
+# --- thinking-on check ---------------------------------------------------------------------------
+
+THINK_END_ID = 198
+
+
+class ThinkTokenizer(FakeTokenizer):
+    def convert_tokens_to_ids(self, t):
+        return THINK_END_ID if t == "</think>" else super().convert_tokens_to_ids(t)
+
+
+class ThinkProcessor(FakeProcessor):
+    def __init__(self):
+        self.tokenizer = ThinkTokenizer()
+        self.seen = []
+
+    def apply_chat_template(self, messages, tokenize, add_generation_prompt, enable_thinking):
+        self.seen.append(enable_thinking)
+        return super().apply_chat_template(messages, tokenize, add_generation_prompt, enable_thinking)
+
+
+class ThinkModel(FakeModel):
+    def __init__(self, letter_logits, close: bool):
+        super().__init__(letter_logits)
+        self.close = close
+        self.calls = []
+
+    def generate(self, input_ids, attention_mask=None, generation_config=None):
+        self.calls.append(input_ids.shape[1])
+        if generation_config == "think":
+            tail = [120, 121, THINK_END_ID] if self.close else [120, 121, 122]
+            return torch.cat([input_ids, torch.tensor([tail])], dim=1)
+        return super().generate(input_ids, attention_mask, generation_config)
+
+
+@pytest.mark.parametrize("close", [True, False])
+def test_thinking_rows(close):
+    p = prompt_for()
+    p = dict(p, condition="thinking", prompt_id=p["prompt_id"].replace("__default__", "__thinking__"))
+    proc, model = ThinkProcessor(), ThinkModel({"A": 2.0, "B": 0.0}, close)
+    c = dict(ctx(), thinking=True, think_config="think", n_samples=3)
+    rows = []
+    stats = rc.run_prompts(proc, model, [p], c, set(), rows.extend)
+    assert stats["n_rows"] == 3 and [r["sample_idx"] for r in rows] == [0, 1, 2]
+    assert all(proc.seen) and len(proc.seen) == 1
+    r = rows[0]
+    assert r["thinking"] is True and r["method"] == "logprob" and r["condition"] == "thinking"
+    assert r["think_closed_by_runner"] is (not close)
+    assert r["n_thinking_tokens"] == (2 if close else 3)
+    assert r["probs"]["c1"] > r["probs"]["c0"]
+    assert r["greedy_parsed"] == "c1"
+    assert len({x["seed"] for x in rows}) == 3

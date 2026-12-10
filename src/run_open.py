@@ -137,7 +137,7 @@ def plan_table(per_model: dict[str, list[dict]], cfg: dict, n_samples: int,
 
 def write_manifest(run_id: str, purpose: str, prompts_path: Path, method: str,
                    per_model: dict[str, list[dict]], cfg: dict, n_samples: int, seed: int,
-                   tc: dict, extra: dict | None = None) -> Path:
+                   tc: dict, extra: dict | None = None, thinking: bool = False) -> Path:
     path = OUTPUTS / run_id / "manifest.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     man = json.loads(path.read_text()) if path.exists() else {
@@ -169,7 +169,7 @@ def write_manifest(run_id: str, purpose: str, prompts_path: Path, method: str,
         entry.update({
             "repo": cfg[m]["repo"], "revision": cfg[m]["revision"], "gpu": cfg[m]["gpu"],
             "dtype": "bfloat16", "tokenizer_sha256": tm["tokenizer_sha256"],
-            "chat_template_sha256": tm["chat_template_sha256"], "enable_thinking": False,
+            "chat_template_sha256": tm["chat_template_sha256"], "enable_thinking": thinking,
             "system_prompt": None, "label_token_ids": tm["label_token_ids"], "method": method,
             "n_expected": n_expected(ps, n_samples), "n_rows": entry.get("n_rows", {}),
         })
@@ -195,7 +195,7 @@ if app is not None:
              conditions: str = "", wordings: str = "", orderings: str = "",
              model_conditions: str = "", method: str = "logprob", n_samples: int = 1,
              limit: int = 0, run_id: str = "", dry_run: bool = False, extra_json: str = "",
-             spp_json: str = ""):
+             spp_json: str = "", max_new_tokens: int = 0, thinking: bool = False):
         cfg = yaml.safe_load((ROOT / "config" / "models.yaml").read_text())["models"]
         seed = int(yaml.safe_load((ROOT / "config" / "run.yaml").read_text())["seed"])
         keys = list(cfg) if models == "all" else [m.strip() for m in models.split(",")]
@@ -203,7 +203,7 @@ if app is not None:
             raise RunError("--purpose and --run-label (or --run-id) are required")
         if method == "sampled" and n_samples < 1:
             raise RunError("--n-samples must be at least 1")
-        if method == "logprob":
+        if method == "logprob" and not thinking:
             n_samples = 1
         ppath = Path(prompts).resolve()
         tc = check_template_guard(ppath, keys)
@@ -225,7 +225,7 @@ if app is not None:
             return
         rid = run_id or new_run_id(run_label)
         mpath = write_manifest(rid, purpose, ppath, method, per_model, cfg, n_samples, seed, tc,
-                               json.loads(extra_json) if extra_json else None)
+                               json.loads(extra_json) if extra_json else None, thinking=thinking)
         print(f"run_id {rid}; manifest {mpath.relative_to(ROOT)}")
         print(f"fetch: uv run python -m src.fetch_outputs --run-id {rid}")
         print(f"check: uv run python -m src.check_outputs --run-id {rid}")
@@ -234,7 +234,9 @@ if app is not None:
             fn = run_model if cfg[m]["gpu"] == "L4" else run_model.with_options(gpu=cfg[m]["gpu"])
             calls[m] = fn.spawn(m, rid, method, ps, {
                 "repo": cfg[m]["repo"], "revision": cfg[m]["revision"], "run_seed": seed,
-                "system_prompt": None, "n_samples": n_samples})
+                "system_prompt": None, "n_samples": n_samples,
+                "thinking": thinking,
+                **({"max_new_tokens": max_new_tokens} if max_new_tokens else {})})
         for m, c in calls.items():
             try:
                 print(m, json.dumps(c.get()))

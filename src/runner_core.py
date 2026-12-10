@@ -68,6 +68,24 @@ def sampled_config(tokenizer, max_new_tokens: int):
     )
 
 
+THINK_MAX_NEW_TOKENS = 2048
+THINK_END = "</think>"
+
+
+def thinking_config(tokenizer, max_new_tokens: int = THINK_MAX_NEW_TOKENS):
+    """The thinking-on check (handbook v8, robustness table): temperature 1.0, top-p 0.95,
+    top-k 20, up to 2,048 tokens, stopping at the closing </think> or end of turn."""
+    from transformers import GenerationConfig
+
+    end = tokenizer.convert_tokens_to_ids(THINK_END)
+    return GenerationConfig(
+        do_sample=True, temperature=1.0, top_p=0.95, top_k=20, max_new_tokens=max_new_tokens,
+        repetition_penalty=1.0, num_beams=1,
+        eos_token_id=sorted(set(stop_ids(tokenizer) + ([end] if isinstance(end, int) and end >= 0 else []))),
+        pad_token_id=pad_id(tokenizer),
+    )
+
+
 def stop_ids(tokenizer) -> list[int]:
     ids = []
     for t in ("<|im_end|>", "<|endoftext|>"):
@@ -88,10 +106,10 @@ def sample_seed(run_seed: int, prompt_id: str, sample_idx: int) -> int:
     return zlib.crc32(f"{run_seed}/{prompt_id}/{sample_idx}".encode()) & 0x7FFFFFFF
 
 
-def encode(processor, text: str, system_prompt: str | None, device):
+def encode(processor, text: str, system_prompt: str | None, device, thinking: bool = False):
     rendered = processor.apply_chat_template(
         messages_for(text, system_prompt), tokenize=False, add_generation_prompt=True,
-        enable_thinking=False,
+        enable_thinking=thinking,
     )
     inputs = processor(text=[rendered], return_tensors="pt")
     inputs = {k: v.to(device) for k, v in inputs.items()}
@@ -122,7 +140,7 @@ def base_row(prompt: dict, ctx: dict, sample_idx: int, seed, input_ids: list[int
         "ordering": prompt["ordering"],
         "option_order": list(prompt["option_order"]),
         "labels": list(prompt["labels"]),
-        "thinking": False,
+        "thinking": bool(ctx.get("thinking", False)),
         "created_at": now(),
     }
 
@@ -201,6 +219,54 @@ def sampled_rows(processor, model, prompt: dict, ctx: dict, sample_idxs: Iterabl
     return rows
 
 
+def thinking_rows(processor, model, prompt: dict, ctx: dict, sample_idxs: Iterable[int]) -> list[dict]:
+    """The thinking-on check: per sample, render with enable_thinking=True, sample a think block
+    (thinking_config), add the closing </think> if the model didn't write it, then the "\n\n"
+    the template puts after it, and read the label probabilities in one forward pass, followed by
+    up to 8 greedy tokens. One logprob row per sample (schema v5, `thinking` condition)."""
+    import torch
+
+    tok = processor.tokenizer
+    _, inputs = encode(processor, prompt["text"], ctx.get("system_prompt"), model.device, thinking=True)
+    input_ids = inputs["input_ids"][0].tolist()
+    end_id = tok.convert_tokens_to_ids(THINK_END)
+    stops = set(stop_ids(tok))
+    tail = tok.encode("\n\n", add_special_tokens=False)
+    rows = []
+    for s in sample_idxs:
+        seed = sample_seed(ctx["run_seed"], prompt["prompt_id"], s)
+        torch.manual_seed(seed)
+        if torch.cuda.is_available():
+            torch.cuda.manual_seed_all(seed)
+        with torch.inference_mode():
+            gen = model.generate(**inputs, generation_config=ctx["think_config"])
+        new = [int(i) for i in gen[0, len(input_ids):].tolist()]
+        if end_id in new:
+            think = new[: new.index(end_id)]
+            closed_by_runner = False
+        else:
+            think = [i for i in new if i not in stops]
+            closed_by_runner = True
+        cont = think + tok.encode("\n", add_special_tokens=False) * closed_by_runner + [end_id] + tail
+        ids = torch.tensor([input_ids + cont], device=model.device)
+        att = torch.ones_like(ids)
+        with torch.inference_mode():
+            logits = model(input_ids=ids, attention_mask=att).logits[0, -1]
+            g = model.generate(input_ids=ids, attention_mask=att, generation_config=ctx["gen_config"])
+        greedy = [int(i) for i in g[0, ids.shape[1]:].tolist()]
+        text = tok.decode(greedy, skip_special_tokens=False)
+        row = base_row(prompt, ctx, s, seed, input_ids)
+        row.update(label_fields(logits, prompt, ctx["label_ids"], tok))
+        row["greedy_token_ids"] = greedy
+        row["greedy_text"] = text
+        row["greedy_parsed"] = parse(text, prompt["labels"], prompt["option_order"])
+        row["thinking_text"] = tok.decode(think, skip_special_tokens=False)
+        row["n_thinking_tokens"] = len(think)
+        row["think_closed_by_runner"] = closed_by_runner
+        rows.append(row)
+    return rows
+
+
 def pending(prompts: list[dict], done: set[tuple[str, int]], n_samples: int = 1):
     """(prompt, [sample_idx...]) still to run, in the order given."""
     for p in prompts:
@@ -221,12 +287,14 @@ def done_keys(lines: Iterable[str]) -> set[tuple[str, int]]:
 def run_prompts(processor, model, prompts: list[dict], ctx: dict, done: set,
                 write_part: Callable[[list[dict]], None], part_size: int = PART_SIZE) -> dict:
     """Run every pending prompt, writing parts of about `part_size` rows. Returns stats."""
-    n_samples = ctx.get("n_samples", 1) if ctx["method"] == "sampled" else 1
+    n_samples = ctx.get("n_samples", 1) if ctx["method"] == "sampled" or ctx.get("thinking") else 1
     buf, stats = [], {"n_rows": 0, "n_prompts": 0, "seconds": 0.0, "first_not_argmax": 0,
                       "other_number": 0}
     t0 = time.time()
     for p, idxs in pending(prompts, done, n_samples):
-        if ctx["method"] == "logprob":
+        if ctx["method"] == "logprob" and ctx.get("thinking"):
+            rows = thinking_rows(processor, model, p, ctx, idxs)
+        elif ctx["method"] == "logprob":
             row, diag = logprob_row(processor, model, p, ctx)
             rows = [row]
             stats["first_not_argmax"] += int(not diag["first_is_argmax"])

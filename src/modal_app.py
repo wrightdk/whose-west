@@ -167,6 +167,7 @@ def run_model(model_key: str, run_id: str, method: str, prompts: list[dict], opt
     else:
         raise ValueError(f"method {method}")
     model.generation_config = cfg  # nothing from the model's own generation_config.json
+    thinking = bool(options.get("thinking", False))
 
     folder = Path(OUTPUTS_DIR) / run_id / model_key
     folder.mkdir(parents=True, exist_ok=True)
@@ -187,7 +188,8 @@ def run_model(model_key: str, run_id: str, method: str, prompts: list[dict], opt
         "model": model_key, "revision": revision_loaded, "method": method,
         "system_prompt": options.get("system_prompt"), "gen_config": cfg,
         "label_ids": rc.label_token_ids(tok), "run_seed": int(options["run_seed"]),
-        "n_samples": int(options.get("n_samples", 1)),
+        "n_samples": int(options.get("n_samples", 1)), "thinking": thinking,
+        "think_config": rc.thinking_config(tok) if thinking else None,
     }
     snap = Path(model.name_or_path)
     tj = snap / "tokenizer.json"
@@ -200,10 +202,11 @@ def run_model(model_key: str, run_id: str, method: str, prompts: list[dict], opt
         "model_class": cls,
         "tokenizer_sha256": hashlib.sha256(tj.read_bytes()).hexdigest() if tj.exists() else None,
         "chat_template_sha256": hashlib.sha256((processor.chat_template or "").encode()).hexdigest(),
-        "enable_thinking": False,
+        "enable_thinking": thinking,
         "system_prompt": options.get("system_prompt"),
         "label_token_ids": ctx["label_ids"],
         "generation_config": cfg.to_dict(),
+        "think_generation_config": ctx["think_config"].to_dict() if thinking else None,
         "torch": torch.__version__,
         "transformers": transformers.__version__,
         "load_seconds": load_seconds,
