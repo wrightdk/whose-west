@@ -390,3 +390,12 @@ def test_sampled_rows_batched_cut_at_stop():
     rc.run_prompts(FakeProcessor(), model, [p], c, set(), rows.extend)
     assert [r["sample_idx"] for r in rows] == [0, 1, 2, 3]
     assert all(r["response_text"] == "A<|im_end|>" and r["parsed"] == "c1" for r in rows)
+
+
+def test_model_options_part_size():
+    mcfg = {"repo": "r/m", "revision": "abc", "gpu": "L4"}
+    base = ro.model_options(mcfg, 7, 3, thinking=True, batch_samples=True)
+    assert base == {"repo": "r/m", "revision": "abc", "run_seed": 7, "system_prompt": None,
+                    "n_samples": 3, "thinking": True, "batch_samples": True}
+    assert ro.model_options(mcfg, 7, 3, True, True, part_size=9) == {**base, "part_size": 9}
+    assert ro.model_options(mcfg, 7, 3, True, True, max_new_tokens=256)["max_new_tokens"] == 256

@@ -15,3 +15,11 @@ def test_thinking_check_limit(tmp_path):
     assert (js["n_items"] == 4).all()
     assert not (tmp_path / "t.csv").exists()
     assert "lazarus" not in tab.to_csv() and "hirundo" not in tab.to_csv()
+
+
+def test_comparisons_need_model_and_parent():
+    assert [c[0] for c in tc.comparisons({"parent", "X", "Y"})] == ["H1_X", "H1_Y"]
+    assert [c[0] for c in tc.comparisons({"parent", "X", "Y", "arete"})] == ["H1_X", "H1_Y"]
+    every = {"parent", "X", "Y", "arete", "arete_parent", "heretic", "sft_comparator"}
+    assert [c[0] for c in tc.comparisons(every)] == ["H1_X", "H1_Y", "H4", "H1_heretic", "H1_sft_comparator"]
+    assert ("H4", "arete", "arete_parent") in tc.comparisons({"arete", "arete_parent"})
