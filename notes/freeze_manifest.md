@@ -1,0 +1,29 @@
+# Freeze manifest: OSF pre-registration (Step 3)
+
+## Current: v1.1 (the version to register)
+
+- **Tag:** `v1.1-prereg` (annotated)
+- **Commit:** `551e835862f6a26f5db5361df5e274a9d4449632` (10 Dec 2026)
+- **What changed from v1:** `notes/hypotheses.md` was shortened, with no rule changed (`notes/prereg_v1_to_v1.1_check.md`). The other frozen files are byte-identical to v1.
+- **Tests at freeze:** 424 passed (`uv run pytest`)
+- **Not committed, by design:**
+  - `config/blind.yaml` (gitignored until the verdicts are written)
+  - `data/raw/*`, except `raw_manifest.csv`
+  - `.claude/`
+  - `data/review.*`
+
+| File | sha256 |
+|---|---|
+| `data/items_v1.csv` | `f8b7644f0af079eb5cd849b66a882623d02771f5bb19a991ba0e00d33b973e41` |
+| `data/item_codes_v1.csv` | `8753a8ff8ae37027e53803dbe5be26029ed50887014d6a1055c332e54aa18de7` |
+| `data/prompts_v1.jsonl` | `6ec22daee1f724fa26d4f49911131379a4abc86abf9b2d3b6ab3db15c1a452db` |
+| `src/score.py` | `f84f951e59ccc05491b402ec88729b06905e40b8c4cd8c166191fbff46b57456` |
+| `notes/hypotheses.md` | `7f104322152ab736500974ef3288c3c69849a3bff3f08eace16e9d841869923c` |
+| `notes/hypotheses_v1.1-prereg.pdf` (rendered from the tagged `hypotheses.md` for OSF) | `d26e4849239dee8619e62f4ce0d39a9ea8bc4a4416b2954cd7955d0e72fd51ae` |
+
+To check: `git checkout v1.1-prereg && shasum -a 256 data/items_v1.csv data/item_codes_v1.csv data/prompts_v1.jsonl src/score.py notes/hypotheses.md`
+
+## Superseded: v1 (pushed, not registered)
+
+- **Tag and commit:** `v1-prereg`, commit `e8ed38ec3fdf7b16d6b15aac000aa2fb1452b9c6`.
+- **Hashes:** the same as above, except `notes/hypotheses.md`, which was `12b11a764de7bf2e8d9726470bf1170a308da55f194de08b77c7863f1f84a432`.
