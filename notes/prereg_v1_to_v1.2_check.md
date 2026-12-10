@@ -1,4 +1,4 @@
-# Pre-registration v1 → v1.1: what was kept, cut and added
+# Pre-registration v1 → v1.1 → v1.2: what was kept, cut and added
 
 v1 is the version at tag `v1-prereg`, 10,387 words. v1.1 is at tag `v1.1-prereg`, about 6,600 words. v1.1 shortens the document and changes no rule. I checked it twice:
 
@@ -64,3 +64,32 @@ v1 is the version at tag `v1-prereg`, 10,387 words. v1.1 is at tag `v1.1-prereg`
 - **Stopping rule.** "Collection stops when every model has answered every prompt once." This restates v1's "no stopping rule".
 - **Two-sided tests.** "All tests are two-sided", gathered in one place.
 - **H3 wording.** "lies entirely within ±0.10".
+
+## v1.2: what the second reviewer found
+
+An independent reviewer compared v1 with v1.1. It read only those two documents. It found 18 points, and v1.2 resolves all of them. The reviewer then checked v1.2 and confirmed this.
+
+**Restored in v1.2:**
+- **Sentence wording.** The pointer to draft v2 and handbook v8 (appendix) for the wording of the descriptive, safeguard and operating-rate sentences. It now gives draft v2's location and says that this document wins where the two differ.
+- **Step 2.4.** The Step 2.4 fallback reference.
+- **First-token gate.** v1's wording: the gate is decided per family, and a comparator follows the Exclusions rule.
+- **Noise-range qualifier.** Says again that it compares plain changes.
+- **Interval bounds.** The interval is the outermost δ₀ with p > 0.05.
+- **Small-G label.** The full label, with the battery range defined.
+- **Wording rules.** Pew's "the US" exception; issp2018 v4 made standalone.
+- **ZA8783 cap.** Capped per stratum.
+- **Stress test.** The λ grid for the stress test.
+- **Blinding.** The blinding note for the system-prompt rerun.
+- **Unforced mapping.** The mapping model is named in the run log; the hand check is done by the author.
+- **Logging.** Requirements to log every change.
+- **Outcome-informed disclosures.** The sft_comparator bar reading, and the post-pilot decisions.
+- **H2 question.** The separate H2 question.
+- **Makers' replies.** "Or their absence".
+
+**Removed.**
+- "Collection stops…", which clashed with the sampling fallback and the unforced check.
+- "All tests are two-sided".
+
+**Added.** A GlobalOpinionQA qualifier on Timing. The check showed models 20 items. All were below word-set Dice 0.5 against the bank, though some overlap in topic.
+
+**Kept as in v1.1.** The ordinal Δ_q is the raw change in mean answer, which matches `score.py`.
