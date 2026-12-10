@@ -1,6 +1,7 @@
 """The thinking-on check on its registered 30 items (robustness table: "30 items with thinking on").
 
-    uv run python -m src.thinking_check --run 20261210-0055-full --run 20261210-0122-thinking [--limit N]
+    uv run python -m src.thinking_check --run 20261210-0055-full --run 20261210-0122-thinking \
+        --run 20261210-1029-thinking [--limit N]
 
 The frozen scorer's "Thinking on" check asks for thinking rows on every scored item and skips
 when they cover only the registered 30, so this script scores the check with the scorer's own
@@ -36,21 +37,54 @@ def comparisons(have: set[str]) -> list[tuple[str, str, str]]:
     return [c for c in COMPARISONS if {c[1], c[2]} <= set(have)]
 
 
+# Valid-mass figures are given only for these: printed under X and Y they could be matched to
+# check_outputs' named report and reveal the mapping.
+UNBLINDED = ("H4", "H1_heretic", "H1_sft_comparator")
+
+
+def thinking_vm(ctx, ids: list[str]) -> pd.DataFrame:
+    """Item-mean valid mass with thinking on (item x model), over the 30 items."""
+    t = ctx.table[(ctx.table["condition"] == "thinking") & (ctx.table["method"] == "logprob")
+                  & ctx.table["item_id"].isin(ids)]
+    return t.groupby(["item_id", "model"])["valid_mass"].mean().unstack("model")
+
+
+def low_vm_items(vm: pd.DataFrame, ids: list[str], models: tuple[str, ...]) -> list[str]:
+    """Items whose thinking item-mean valid mass is below the scorer's item bar (0.5) for any of models."""
+    return [i for i in ids if any(i in vm.index and vm.at[i, m] < sc.VM_ITEM_MIN for m in models)]
+
+
 def thinking_rows(ctx, ids: list[str], comps_wanted: list[tuple[str, str, str]]) -> pd.DataFrame:
+    """Per comparison, the estimate on the 30 items with thinking on and off. For the unblinded
+    comparisons (H4 and the comparators) it also gives the model's mean valid mass with thinking on,
+    the number of items below the scorer's 0.5 item bar (model or parent), and, where there are any,
+    the same estimate with those items left out (`<test>__vm_low_out`, descriptive)."""
     rows = []
     comps = {}
     for cond in ("thinking", "default"):
         for test, m, parent in comps_wanted:
             comps[(test, cond)] = sc.make_comparison(ctx, m, parent, ids, controls=[], cond=cond)
     tests = [c[0] for c in comps_wanted]
+    vm = thinking_vm(ctx, ids)
+    extra, subsets = {}, {}
+    for test, m, parent in comps_wanted:
+        if test in UNBLINDED:
+            low = low_vm_items(vm, ids, (m, parent))
+            info = {"vm_model_on": float(vm[m].mean()), "vm_low_items": len(low)}
+            extra[test] = info
+            if low and len(low) < len(ids):
+                subsets[f"{test}__vm_low_out"] = (test, [i for i in ids if i not in low])
+                extra[f"{test}__vm_low_out"] = info
     for cond in ("thinking", "default"):
         frames = {}
         for test in tests:
-            frames[test] = comps[(test, cond)].items
+            frames[test] = (comps[(test, cond)].items, None)
             if test == "H1_Y" and "H1_X" in tests:
-                frames["H2"] = sc.diff_items(comps[("H1_X", cond)], comps[("H1_Y", cond)])
-        for test, df in frames.items():
-            sub = sc.scored_rows(df)
+                frames["H2"] = (sc.diff_items(comps[("H1_X", cond)], comps[("H1_Y", cond)]), None)
+        for name, (base, keep) in subsets.items():
+            frames[name] = (comps[(base, cond)].items, keep)
+        for test, (df, keep) in frames.items():
+            sub = sc.scored_rows(df, keep)
             for s in sc.STATISTICS:
                 e = sc.estimate(sub[sc.STAT_COL[s]].to_numpy(), sub["battery_id"].to_numpy(),
                                 test_id=sc.tid(f"{test}__thinking30_{cond}", s), seed=ctx.seed, test=False)
@@ -60,7 +94,10 @@ def thinking_rows(ctx, ids: list[str], comps_wanted: list[tuple[str, str, str]])
     off = out[out["condition"] == "default"].set_index(["test", "statistic"])
     tab = on[["est", "lo", "hi", "G", "n_items"]].join(off[["est", "lo", "hi"]].add_suffix("_off"))
     tab["same_sign"] = (tab["est"] * tab["est_off"]) > 0
-    return tab.reset_index()
+    tab = tab.reset_index()
+    for col in ("vm_model_on", "vm_low_items"):
+        tab[col] = [extra.get(t, {}).get(col, float("nan")) for t in tab["test"]]
+    return tab
 
 
 def main(argv=None):
