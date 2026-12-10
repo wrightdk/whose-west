@@ -764,3 +764,15 @@ Judgement calls (mine, filling what the handbook leaves open; Dan can change the
 - **Sampling.** Top-p 1.0, no top-k (as in the sampling fallback), and up to 256 new tokens.
 - **Mapping.** Text matching decides where it finds a single option; the model decides the rest. If no other lab's model is available (as at prompt 0c), a Claude model is used and reported as a limitation.
 - **Sign comparison.** It uses shares among committed answers, against the forced-choice change on the same 30 items. Items where the model or the parent commits on fewer than 3 of 10 answers are left out and counted.
+
+## 2026-12-10: Step 4 run, overnight (Claude, Dan asleep; no rule changed)
+
+- **Full run.** `20261210-0055-full`, all seven models, every confirmatory, robustness, near-miss and control prompt (1,620 each), logprob, launched from commit 2823aab (the v1.2-prereg tag plus the manifest and OSF PDF commit only), `git_dirty` false. Each model ran in parallel on its own GPU, so the registered priority order was not needed for the full run (estimated $2.3).
+- **Spend.** The Modal billing report shows $7.93 spent up to 9 Dec (not the $5.9 quoted earlier; the report includes CPU and memory as well as GPU). Overnight runs are sized against $15 minus that figure, with a $0.50 margin.
+- **Unforced check, implementation calls not fixed by the registration:**
+  - The 30 items were drawn by `src/unforced.py` (`SeedSequence([seed, crc32("unforced/items")])`, one per battery from the 22 scored confirmatory batteries, then 8 more) and written to `data/unforced_items.txt` before launch. They were copied into the run folder a few minutes after launch, before any output was fetched (the registration says "before the run"; deviation, minor).
+  - Rows use `method` `sampled` rather than `free_text`, because the runner implements only `sampled`. Its `parsed` field (the letter parser) is ignored; the mapping lives in `unforced__mapped.jsonl` as registered.
+  - The unforced run's manifest records `git_dirty` true: `--max-new-tokens` had been added to `src/run_open.py` and not yet committed at launch (committed in 8815e55, unchanged).
+  - Text matching: an explicit letter decides; an option's full text is used only when no letter is named, and a shorter option text inside a longer matched one ("agree" in "strongly agree") is dropped.
+  - Model step: no other lab's API key is available on this machine, so a Claude model maps the rest (registered fallback, reported as a limitation). The answers go to it pooled and shuffled with no model names, so the blind holds.
+- **Thinking-on check (robustness table, "Reported").** The handbook fixes 30 items, up to 2,048 thinking tokens at temperature 1.0, top-p 0.95, top-k 20, a runner-added `</think>` where needed, one forward pass, and 3 samples per prompt; it doesn't say which prompts. Chosen: the same 30 items as the unforced check, one prompt per item (default text, wording w1, first ordering), relabelled to the `thinking` condition with text and hash unchanged (`data/prompts_thinking.jsonl`). Run in the registered priority order as the budget allows.

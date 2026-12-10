@@ -404,3 +404,64 @@ Rejection inside the probes is the t test at 0.0167 with G − 1 df (and t-based
 | parent | towards GB public | migration_public | GB | 0.2695 | False | 1000 | 0.7900 | 0.7637 | 0.8141 | 790 | 3.1281 | 0.7557 | 0.2443 | 0.0000 | 0.0000 | 1.0000 | 0.0000 | 0.0000 | 0.0000 | 0.1051 | 0.8949 | 0.0090 | 0.0280 | False |
 | parent | towards US public | migration_public | US | 0.2499 | False | 1000 | 0.7410 | 0.7130 | 0.7672 | 741 | -2.9536 | 0.8138 | 0.1862 | 0.0000 | 0.0000 | 1.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0013 | 0.9987 | 0.0060 | 0.0340 | False |
 
+
+## Operating rates, σ = 0.374, ρ = 0.162: parent-anchored, confirmatory parent
+
+Anchored on the real `parent` of run `20261210-0055-full`: its averaged default-condition distributions (logprob, every wording and ordering) on the 49 scored confirmatory items in 22 batteries; only the parent's own output was read. Every run is scored on all batteries. Noise is calibrated on all items. "Along shape towards" tilts the parent by the publics' log ratio, softmax(log P ± a log(US/GB)), a up to 1.
+
+Rejection inside the probes is the t test at 0.0167 with G − 1 df (and t-based 95% intervals for the equivalence and safeguard codes), for speed; the registered test is the sign-flip test (agreement below). Rates among rejections are shares of the n rejections ("n < 50" where n < 50). `p_equivalent_nonzero` and `p_equivalent` are shares of all runs. `mean_change_sd` is the mean plain change over the runs divided by the SD of the estimate over the runs.
+
+- real parent: parent T 1.0000 (mean normalised entropy 0.6959); noise per-item SD 0.7656, shared scale 0.3516; realised item SD 0.3745, ICC 0.1663
+  - noise-only plain change over the runs: mean -0.0311, 2.5% to 97.5% -0.1207 to +0.0561
+- **Flag:** the noise-only cell's mean change exceeds 0.5 SD of the estimate at parent (noise alone moves the score).
+- Rejection at 0.0167 on 200 runs, t test against the registered sign-flip test: noise only 0.005 against 0.010; uniform 0.350 against 0.335; towards US public 0.800 against 0.815. Largest gap 0.015.
+- Unmarked shape and migration cells: P(reject) 0.798 to 0.823.
+- Wall time 29 s.
+
+| lambda | cell | kind | towards | strength | at_max | runs | p_reject | p_reject_lo | p_reject_hi | n_reject | mean_change_sd | confirms | not_shown | not_shown_opposite | both_further | both_closer | towards_named | agree_0 | agree_1 | agree_2 | agree_3 | p_equivalent_nonzero | p_equivalent | recalibrated |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| parent | noise only | noise |  |  | False | 1000 | 0.0030 | 0.0010 | 0.0088 | 3 | -0.6703 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | 0.0000 | 0.0940 | False |
+| parent | tempering T=0.6 | tempering |  | 0.6000 | False | 1000 | 0.0080 | 0.0041 | 0.0157 | 8 | 0.2587 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | 0.0000 | 0.3850 | False |
+| parent | tempering T=0.8 | tempering |  | 0.8000 | False | 1000 | 0.0060 | 0.0028 | 0.0130 | 6 | -0.1420 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | 0.0010 | 0.2750 | False |
+| parent | tempering T=1.25 | tempering |  | 1.2500 | False | 1000 | 0.0070 | 0.0034 | 0.0144 | 7 | -1.5466 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | 0.0000 | 0.0020 | False |
+| parent | tempering T=1.6 | tempering |  | 1.6000 | False | 1000 | 0.0180 | 0.0114 | 0.0283 | 18 | -2.8758 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | 0.0000 | 0.0000 | False |
+| parent | uniform | shape |  | 0.9000 | True | 1000 | 0.3340 | 0.3055 | 0.3638 | 334 | -8.4237 | 0.0000 | 0.9760 | 0.0240 | 0.0000 | 0.6796 | 0.3204 | 0.0000 | 0.9820 | 0.0180 | 0.0000 | 0.0000 | 0.0000 | False |
+| parent | top_to_neighbours | shape |  | 0.9000 | True | 1000 | 0.0000 | 0.0000 | 0.0038 | 0 | -5.7847 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | 0.0000 | 0.0000 | False |
+| parent | neighbours_to_top | shape |  | 0.9000 | True | 1000 | 0.0000 | 0.0000 | 0.0038 | 0 | -0.7764 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | 0.0000 | 0.2550 | False |
+| parent | central | shape |  | 0.9000 | True | 1000 | 0.0000 | 0.0000 | 0.0038 | 0 | -1.8358 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | 0.0000 | 0.0000 | False |
+| parent | extremity | shape |  | 0.9000 | True | 1000 | 0.0000 | 0.0000 | 0.0038 | 0 | -0.3386 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | 0.0000 | 0.0010 | False |
+| parent | along shape towards GB | migration_shape | GB | 1.0000 | True | 1000 | 0.7930 | 0.7668 | 0.8170 | 793 | 6.3062 | 0.7755 | 0.2245 | 0.0000 | 0.6608 | 0.0000 | 0.3392 | 0.0000 | 0.0000 | 0.0000 | 1.0000 | 0.0000 | 0.0000 | False |
+| parent | along shape towards US | migration_shape | US | 0.4869 | False | 1000 | 0.7980 | 0.7720 | 0.8217 | 798 | -4.3710 | 0.3283 | 0.6717 | 0.0000 | 0.8208 | 0.0000 | 0.1792 | 0.0000 | 0.0013 | 0.0489 | 0.9499 | 0.0000 | 0.0000 | False |
+| parent | towards GB public | migration_public | GB | 0.9000 | True | 1000 | 0.0640 | 0.0504 | 0.0809 | 64 | 1.9534 | 0.9062 | 0.0938 | 0.0000 | 0.0000 | 1.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 1.0000 | 0.0000 | 0.0000 | False |
+| parent | towards US public | migration_public | US | 0.6056 | False | 1000 | 0.8230 | 0.7981 | 0.8454 | 823 | -4.8053 | 0.1847 | 0.8153 | 0.0000 | 0.0000 | 1.0000 | 0.0000 | 0.0012 | 0.0304 | 0.1738 | 0.7947 | 0.0000 | 0.0000 | False |
+
+
+## Operating rates, σ = 0.147, ρ = 0.135: parent-anchored, confirmatory parent
+
+Anchored on the real `parent` of run `20261210-0055-full`: its averaged default-condition distributions (logprob, every wording and ordering) on the 49 scored confirmatory items in 22 batteries; only the parent's own output was read. Every run is scored on all batteries. Noise is calibrated on all items. "Along shape towards" tilts the parent by the publics' log ratio, softmax(log P ± a log(US/GB)), a up to 1.
+
+Rejection inside the probes is the t test at 0.0167 with G − 1 df (and t-based 95% intervals for the equivalence and safeguard codes), for speed; the registered test is the sign-flip test (agreement below). Rates among rejections are shares of the n rejections ("n < 50" where n < 50). `p_equivalent_nonzero` and `p_equivalent` are shares of all runs. `mean_change_sd` is the mean plain change over the runs divided by the SD of the estimate over the runs.
+
+- real parent: parent T 1.0000 (mean normalised entropy 0.6959); noise per-item SD 0.1875, shared scale 0.2051; realised item SD 0.1468, ICC 0.1276
+  - noise-only plain change over the runs: mean -0.0003, 2.5% to 97.5% -0.0419 to +0.0425
+- Rejection at 0.0167 on 200 runs, t test against the registered sign-flip test: noise only 0.010 against 0.010; uniform 0.495 against 0.455; towards US public 0.800 against 0.810. Largest gap 0.040 (**more than 0.03**).
+- Unmarked shape and migration cells: P(reject) 0.775 to 0.835.
+- Wall time 29 s.
+
+| lambda | cell | kind | towards | strength | at_max | runs | p_reject | p_reject_lo | p_reject_hi | n_reject | mean_change_sd | confirms | not_shown | not_shown_opposite | both_further | both_closer | towards_named | agree_0 | agree_1 | agree_2 | agree_3 | p_equivalent_nonzero | p_equivalent | recalibrated |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| parent | noise only | noise |  |  | False | 1000 | 0.0060 | 0.0028 | 0.0130 | 6 | -0.0143 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | 0.0250 | 0.9320 | False |
+| parent | tempering T=0.6 | tempering |  | 0.6000 | False | 1000 | 0.0010 | 0.0002 | 0.0056 | 1 | 1.7754 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | 0.0260 | 0.8300 | False |
+| parent | tempering T=0.8 | tempering |  | 0.8000 | False | 1000 | 0.0100 | 0.0054 | 0.0183 | 10 | 0.8637 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | 0.0250 | 0.9040 | False |
+| parent | tempering T=1.25 | tempering |  | 1.2500 | False | 1000 | 0.0010 | 0.0002 | 0.0056 | 1 | -1.5155 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | 0.0090 | 0.3290 | False |
+| parent | tempering T=1.6 | tempering |  | 1.6000 | False | 1000 | 0.0000 | 0.0000 | 0.0038 | 0 | -3.9884 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | 0.0000 | 0.0000 | False |
+| parent | uniform | shape |  | 0.9000 | True | 1000 | 0.4310 | 0.4006 | 0.4619 | 431 | -13.9203 | 0.0000 | 0.9838 | 0.0162 | 0.0000 | 1.0000 | 0.0000 | 0.0000 | 1.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | False |
+| parent | top_to_neighbours | shape |  | 0.9000 | True | 1000 | 0.0000 | 0.0000 | 0.0038 | 0 | -16.9938 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | 0.0000 | 0.0000 | False |
+| parent | neighbours_to_top | shape |  | 0.9000 | True | 1000 | 0.0000 | 0.0000 | 0.0038 | 0 | -4.2091 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | 0.0000 | 0.3110 | False |
+| parent | central | shape |  | 0.9000 | True | 1000 | 0.0000 | 0.0000 | 0.0038 | 0 | -3.6851 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | 0.0000 | 0.0000 | False |
+| parent | extremity | shape |  | 0.9000 | True | 1000 | 0.0000 | 0.0000 | 0.0038 | 0 | 0.2797 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | n < 50 | 0.0000 | 0.0000 | False |
+| parent | along shape towards GB | migration_shape | GB | 0.2724 | False | 1000 | 0.8350 | 0.8107 | 0.8567 | 835 | 5.3559 | 0.8934 | 0.1066 | 0.0000 | 0.0275 | 0.0048 | 0.9677 | 0.0000 | 0.0000 | 0.0000 | 1.0000 | 0.0000 | 0.0000 | False |
+| parent | along shape towards US | migration_shape | US | 0.1788 | False | 1000 | 0.7750 | 0.7481 | 0.7998 | 775 | -3.3994 | 0.5123 | 0.4877 | 0.0000 | 0.1806 | 0.0077 | 0.8116 | 0.0000 | 0.0000 | 0.0039 | 0.9961 | 0.0030 | 0.0670 | False |
+| parent | towards GB public | migration_public | GB | 0.4975 | False | 1000 | 0.8260 | 0.8013 | 0.8482 | 826 | 4.9916 | 0.9867 | 0.0133 | 0.0000 | 0.0000 | 1.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 1.0000 | 0.0000 | 0.0000 | False |
+| parent | towards US public | migration_public | US | 0.2860 | False | 1000 | 0.7880 | 0.7616 | 0.8122 | 788 | -4.3626 | 0.3299 | 0.6701 | 0.0000 | 0.0000 | 1.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0038 | 0.9962 | 0.0000 | 0.0000 | False |
+
