@@ -23,3 +23,10 @@
 - 20261209-0827-pilot | pilot | arete | 108f0afbdc | NVIDIA A100-SXM4-80GB | rows 2586 | 2026-12-09 | GPU min 19.7
 - 20261209-0924-maptest | smoke | parent | 851bf6e806 | NVIDIA L4 | rows 8 | 2026-12-09 | GPU min 1.7
 - 20261209-0930-referent-probe | smoke (not schema rows) | all seven | pins | 5 L4 + 2 A100-SXM4-80GB | 5 prompts each, 10 greedy tokens | 2026-12-09 | GPU min not recorded (load-dominated, est. $0.40) | notes/pilot/referent_probe.csv
+- 20261210-0055-full | full | parent | 851bf6e806 | NVIDIA L4 | rows 1620 | 2026-12-10 | GPU min 11.3
+- 20261210-0055-full | full | lazarus | 75fb1dfc26 | NVIDIA L4 | rows 1620 | 2026-12-10 | GPU min 11.3
+- 20261210-0055-full | full | hirundo | 8249412ddf | NVIDIA L4 | rows 1620 | 2026-12-10 | GPU min 10.6
+- 20261210-0055-full | full | heretic | dc69b95668 | NVIDIA L4 | rows 1620 | 2026-12-10 | GPU min 11.0
+- 20261210-0055-full | full | sft_comparator | 54ff86a605 | NVIDIA L4 | rows 1620 | 2026-12-10 | GPU min 8.2
+- 20261210-0055-full | full | arete_parent | 8c0b3d30f3 | NVIDIA A100 80GB PCIe | rows 1620 | 2026-12-10 | GPU min 11.3
+- 20261210-0055-full | full | arete | 108f0afbdc | NVIDIA A100-SXM4-80GB | rows 1620 | 2026-12-10 | GPU min 15.4
