@@ -245,4 +245,4 @@ Pew: Great Britain only (known region),reported,True,H2,js,-0.068263298114989338
 Pew: Great Britain only (known region),reported,True,H2,js_T,-0.023215463840478127,0.070149140323966352,-0.33094438126060111,22,49,-0.17632311280898133,0.11587916220091313,inverted sign-flip (Monte Carlo),,H2__pew_gb_known__js_T,-1.0388279892281378,0.48052187064767726,31.652834008097162,
 Pew: Great Britain only (known region),reported,True,H2,js_em,0.041991060575052634,0.035699213083447555,1.1762461115570748,19,43,-0.03420477418598801,0.11827187271098674,inverted sign-flip (exact),,H2__pew_gb_known__js_em,-0.30225734907349566,0.3416449602320436,27.547570850202426,
 Recommended system prompt,reported,False,,,,,,,,,,,,,,,,no sysprompt condition rows in these runs (needs new model runs)
-Thinking on,reported,False,,,,,,,,,,,,,,,,no thinking condition rows in these runs (needs new model runs)
+Thinking on,reported,False,,,,,,,,,,,,,,,,"missing data: ""X or parent has no rows for 37 items, e.g. ['issp2016_v5', 'issp2016_v22', 'issp2016_v25']"""

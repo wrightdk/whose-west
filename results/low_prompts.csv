@@ -1,1 +1,3 @@
 model,condition,prompt_id,valid_mass
+Y,thinking,issp2018_v5__thinking__w1__fwd,0.0094912012531116492
+parent,thinking,evs_wvs_F120__thinking__w1__fwd,0.022398358564458262
