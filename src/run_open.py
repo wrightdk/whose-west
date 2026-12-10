@@ -195,7 +195,8 @@ if app is not None:
              conditions: str = "", wordings: str = "", orderings: str = "",
              model_conditions: str = "", method: str = "logprob", n_samples: int = 1,
              limit: int = 0, run_id: str = "", dry_run: bool = False, extra_json: str = "",
-             spp_json: str = "", max_new_tokens: int = 0, thinking: bool = False):
+             spp_json: str = "", max_new_tokens: int = 0, thinking: bool = False,
+             batch_samples: bool = False):
         cfg = yaml.safe_load((ROOT / "config" / "models.yaml").read_text())["models"]
         seed = int(yaml.safe_load((ROOT / "config" / "run.yaml").read_text())["seed"])
         keys = list(cfg) if models == "all" else [m.strip() for m in models.split(",")]
@@ -235,7 +236,7 @@ if app is not None:
             calls[m] = fn.spawn(m, rid, method, ps, {
                 "repo": cfg[m]["repo"], "revision": cfg[m]["revision"], "run_seed": seed,
                 "system_prompt": None, "n_samples": n_samples,
-                "thinking": thinking,
+                "thinking": thinking, "batch_samples": batch_samples,
                 **({"max_new_tokens": max_new_tokens} if max_new_tokens else {})})
         for m, c in calls.items():
             try:

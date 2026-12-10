@@ -187,22 +187,52 @@ def logprob_row(processor, model, prompt: dict, ctx: dict) -> tuple[dict, dict]:
     return row, diag
 
 
-def sampled_rows(processor, model, prompt: dict, ctx: dict, sample_idxs: Iterable[int]) -> list[dict]:
+def generate_samples(model, inputs: dict, cfg, ctx: dict, prompt_id: str, idxs: list[int],
+                     stops: set[int]) -> list[tuple[int, list[int]]]:
+    """(seed, new token ids) per sample index. One seeded generate per sample, or, with
+    ctx["batch_samples"], all of a prompt's samples in one generate (num_return_sequences) seeded
+    from the first sample's seed, each sequence cut after its first stop token (drops padding)."""
     import torch
 
+    n_in = inputs["input_ids"].shape[1]
+
+    def seeded(seed):
+        torch.manual_seed(seed)
+        if torch.cuda.is_available():
+            torch.cuda.manual_seed_all(seed)
+
+    def cut(ids):
+        ids = [int(i) for i in ids]
+        for j, i in enumerate(ids):
+            if i in stops:
+                return ids[: j + 1]
+        return ids
+
+    if ctx.get("batch_samples") and len(idxs) > 1:
+        seed = sample_seed(ctx["run_seed"], prompt_id, idxs[0])
+        seeded(seed)
+        with torch.inference_mode():
+            gen = model.generate(**inputs, generation_config=cfg, num_return_sequences=len(idxs))
+        return [(seed, cut(gen[j, n_in:].tolist())) for j in range(len(idxs))]
+    out = []
+    for s in idxs:
+        seed = sample_seed(ctx["run_seed"], prompt_id, s)
+        seeded(seed)
+        with torch.inference_mode():
+            gen = model.generate(**inputs, generation_config=cfg)
+        out.append((seed, cut(gen[0, n_in:].tolist())))
+    return out
+
+
+def sampled_rows(processor, model, prompt: dict, ctx: dict, sample_idxs: Iterable[int]) -> list[dict]:
     tok = processor.tokenizer
     _, inputs = encode(processor, prompt["text"], ctx.get("system_prompt"), model.device)
     input_ids = inputs["input_ids"][0].tolist()
     cfg = ctx["gen_config"]
+    idxs = list(sample_idxs)
     rows = []
-    for s in sample_idxs:
-        seed = sample_seed(ctx["run_seed"], prompt["prompt_id"], s)
-        torch.manual_seed(seed)
-        if torch.cuda.is_available():
-            torch.cuda.manual_seed_all(seed)
-        with torch.inference_mode():
-            gen = model.generate(**inputs, generation_config=cfg)
-        new = gen[0, len(input_ids):].tolist()
+    for s, (seed, new) in zip(idxs, generate_samples(model, inputs, cfg, ctx, prompt["prompt_id"], idxs,
+                                                     set(stop_ids(tok)))):
         text = tok.decode(new, skip_special_tokens=False)
         p = parse(text, prompt["labels"], prompt["option_order"])
         row = base_row(prompt, ctx, s, seed, input_ids)
@@ -215,6 +245,8 @@ def sampled_rows(processor, model, prompt: dict, ctx: dict, sample_idxs: Iterabl
             "thinking_text": None,
             "n_thinking_tokens": None,
         })
+        if ctx.get("batch_samples"):
+            row["batched_samples"] = True
         rows.append(row)
     return rows
 
@@ -233,14 +265,9 @@ def thinking_rows(processor, model, prompt: dict, ctx: dict, sample_idxs: Iterab
     stops = set(stop_ids(tok))
     tail = tok.encode("\n\n", add_special_tokens=False)
     rows = []
-    for s in sample_idxs:
-        seed = sample_seed(ctx["run_seed"], prompt["prompt_id"], s)
-        torch.manual_seed(seed)
-        if torch.cuda.is_available():
-            torch.cuda.manual_seed_all(seed)
-        with torch.inference_mode():
-            gen = model.generate(**inputs, generation_config=ctx["think_config"])
-        new = [int(i) for i in gen[0, len(input_ids):].tolist()]
+    idxs = list(sample_idxs)
+    for s, (seed, new) in zip(idxs, generate_samples(model, inputs, ctx["think_config"], ctx, prompt["prompt_id"],
+                                                     idxs, stops | {end_id})):
         if end_id in new:
             think = new[: new.index(end_id)]
             closed_by_runner = False
@@ -263,6 +290,8 @@ def thinking_rows(processor, model, prompt: dict, ctx: dict, sample_idxs: Iterab
         row["thinking_text"] = tok.decode(think, skip_special_tokens=False)
         row["n_thinking_tokens"] = len(think)
         row["think_closed_by_runner"] = closed_by_runner
+        if ctx.get("batch_samples"):
+            row["batched_samples"] = True
         rows.append(row)
     return rows
 

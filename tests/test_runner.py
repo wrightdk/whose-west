@@ -68,9 +68,10 @@ class FakeModel:
         out = self.logits.repeat(1, input_ids.shape[1], 1)
         return type("Out", (), {"logits": out})()
 
-    def generate(self, input_ids, attention_mask=None, generation_config=None):
+    def generate(self, input_ids, attention_mask=None, generation_config=None, num_return_sequences=1):
         first = int(torch.argmax(self.logits))
-        return torch.cat([input_ids, torch.tensor([[first, IM_END]])], dim=1)
+        out = torch.cat([input_ids, torch.tensor([[first, IM_END]])], dim=1)
+        return out.repeat(num_return_sequences, 1)
 
 
 def prompt_for(codes="c1 | c0", options="Mentioned | Not mentioned", ordering="fwd", ordered=True):
@@ -350,20 +351,20 @@ class ThinkModel(FakeModel):
         self.close = close
         self.calls = []
 
-    def generate(self, input_ids, attention_mask=None, generation_config=None):
-        self.calls.append(input_ids.shape[1])
+    def generate(self, input_ids, attention_mask=None, generation_config=None, num_return_sequences=1):
+        self.calls.append((generation_config, num_return_sequences))
         if generation_config == "think":
-            tail = [120, 121, THINK_END_ID] if self.close else [120, 121, 122]
-            return torch.cat([input_ids, torch.tensor([tail])], dim=1)
+            tail = [120, 121, THINK_END_ID, IM_END] if self.close else [120, 121, 122]
+            return torch.cat([input_ids, torch.tensor([tail])], dim=1).repeat(num_return_sequences, 1)
         return super().generate(input_ids, attention_mask, generation_config)
 
 
-@pytest.mark.parametrize("close", [True, False])
-def test_thinking_rows(close):
+@pytest.mark.parametrize("close,batch", [(True, False), (False, False), (True, True)])
+def test_thinking_rows(close, batch):
     p = prompt_for()
     p = dict(p, condition="thinking", prompt_id=p["prompt_id"].replace("__default__", "__thinking__"))
     proc, model = ThinkProcessor(), ThinkModel({"A": 2.0, "B": 0.0}, close)
-    c = dict(ctx(), thinking=True, think_config="think", n_samples=3)
+    c = dict(ctx(), thinking=True, think_config="think", n_samples=3, batch_samples=batch)
     rows = []
     stats = rc.run_prompts(proc, model, [p], c, set(), rows.extend)
     assert stats["n_rows"] == 3 and [r["sample_idx"] for r in rows] == [0, 1, 2]
@@ -374,4 +375,18 @@ def test_thinking_rows(close):
     assert r["n_thinking_tokens"] == (2 if close else 3)
     assert r["probs"]["c1"] > r["probs"]["c0"]
     assert r["greedy_parsed"] == "c1"
-    assert len({x["seed"] for x in rows}) == 3
+    assert len({x["seed"] for x in rows}) == (1 if batch else 3)
+    assert sum(1 for g, n in model.calls if g == "think") == (1 if batch else 3)
+    assert ("batched_samples" in r) is batch
+
+
+def test_sampled_rows_batched_cut_at_stop():
+    p = prompt_for()
+    model = FakeModel({"A": 2.0, "B": 0.0})
+    from types import SimpleNamespace
+    cfg = SimpleNamespace(temperature=1.0, top_p=1.0, top_k=0, max_new_tokens=256)
+    c = dict(ctx(), method="sampled", n_samples=4, batch_samples=True, gen_config=cfg)
+    rows = []
+    rc.run_prompts(FakeProcessor(), model, [p], c, set(), rows.extend)
+    assert [r["sample_idx"] for r in rows] == [0, 1, 2, 3]
+    assert all(r["response_text"] == "A<|im_end|>" and r["parsed"] == "c1" for r in rows)

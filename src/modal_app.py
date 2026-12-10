@@ -189,6 +189,7 @@ def run_model(model_key: str, run_id: str, method: str, prompts: list[dict], opt
         "system_prompt": options.get("system_prompt"), "gen_config": cfg,
         "label_ids": rc.label_token_ids(tok), "run_seed": int(options["run_seed"]),
         "n_samples": int(options.get("n_samples", 1)), "thinking": thinking,
+        "batch_samples": bool(options.get("batch_samples", False)),
         "think_config": rc.thinking_config(tok) if thinking else None,
     }
     snap = Path(model.name_or_path)
@@ -207,6 +208,7 @@ def run_model(model_key: str, run_id: str, method: str, prompts: list[dict], opt
         "label_token_ids": ctx["label_ids"],
         "generation_config": cfg.to_dict(),
         "think_generation_config": ctx["think_config"].to_dict() if thinking else None,
+        "batch_samples": ctx["batch_samples"],
         "torch": torch.__version__,
         "transformers": transformers.__version__,
         "load_seconds": load_seconds,

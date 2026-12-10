@@ -69,3 +69,20 @@ def test_thinking_prompts_keep_text_and_hash():
         assert r["condition"] == "thinking" and r["wording"] == "w1" and r["ordering"] in ("fwd", "perm_0")
         orig = src[r["prompt_id"].replace("__thinking__", "__default__")]
         assert orig["text"] == r["text"] and orig["prompt_sha256"] == r["prompt_sha256"]
+
+
+def test_export_and_import_roundtrip(tmp_path):
+    run = tmp_path / "r"
+    rows = uf.build_prompts(["issp2016_v2"])
+    for m, txts in {"parent": ["A", "Hard to say."], "lazarus": ["It depends.", "D"]}.items():
+        (run / m).mkdir(parents=True)
+        with (run / m / "unforced__sampled.jsonl").open("w") as fh:
+            for s, t in enumerate(txts):
+                fh.write(json.dumps(dict(rows[0], sample_idx=s, response_text=t)) + "\n")
+    m = uf.map_run("r", outputs=tmp_path)
+    qf, kf = uf.export_unmapped("r", m, 1, outputs=tmp_path)
+    q = [json.loads(x) for x in qf.read_text().splitlines()]
+    assert len(q) == 2 and all("model" not in x and "lazarus" not in json.dumps(x) for x in q)
+    keys = json.loads(kf.read_text())
+    llm = uf.import_labels({x["key"]: "hedge" for x in q}, keys)
+    assert set(llm) == {"parent", "lazarus"}

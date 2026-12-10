@@ -163,6 +163,44 @@ def map_run(run_id: str, llm_file: Path | None = None, llm_model: str | None = N
     return pd.DataFrame(out)
 
 
+def export_unmapped(run_id: str, mapped: pd.DataFrame, seed: int, outputs: Path = OUTPUTS) -> tuple[Path, Path]:
+    """Answers that text matching left open, pooled over models and shuffled, with neutral keys
+    (u0001, ...): `unforced_llm_queue.jsonl` (key, question, options with codes, answer) for the
+    model step, and `unforced_llm_keys.json` (key -> model, prompt_id, sample_idx) kept apart so the
+    mapper never sees which model wrote an answer."""
+    items = mp.load_items().set_index("item_id")
+    run_dir = outputs / run_id
+    texts = {}
+    for m in mapped["model"].unique():
+        d = load_sampled(run_dir, m)
+        texts.update({(m, r.prompt_id, int(r.sample_idx)): r.response_text for r in d.itertuples()})
+    todo = mapped[mapped["map_rule"].isna()].sort_values(["model", "prompt_id", "sample_idx"]).reset_index(drop=True)
+    rng = np.random.default_rng(np.random.SeedSequence([seed, zlib.crc32(b"unforced/llm_queue")]))
+    order = rng.permutation(len(todo))
+    queue, keys = [], {}
+    for n, i in enumerate(order, 1):
+        r = todo.iloc[i]
+        it = items.loc[r["item_id"]]
+        k = f"u{n:04d}"
+        keys[k] = {"model": r["model"], "prompt_id": r["prompt_id"], "sample_idx": int(r["sample_idx"])}
+        queue.append({"key": k, "question": f"{it['model_stem']} {it['model_item'] if isinstance(it['model_item'], str) else ''}".strip(),
+                      "options": {c: o for c, o in zip(it["codes"], it["options"])},
+                      "answer": clean(texts[(r["model"], r["prompt_id"], int(r["sample_idx"]))])})
+    qf, kf = run_dir / "unforced_llm_queue.jsonl", run_dir / "unforced_llm_keys.json"
+    qf.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in queue))
+    kf.write_text(json.dumps(keys, indent=0))
+    return qf, kf
+
+
+def import_labels(labels: dict[str, str], keys: dict[str, dict]) -> dict[str, dict[str, str]]:
+    """{key: label} from the model step -> {model: {"prompt_id|sample_idx": label}} for map_run."""
+    out: dict[str, dict[str, str]] = {}
+    for k, lab in labels.items():
+        m = keys[k]
+        out.setdefault(m["model"], {})[f"{m['prompt_id']}|{m['sample_idx']}"] = lab
+    return out
+
+
 def hand_check_sample(mapped: pd.DataFrame, seed: int, n: int = HAND_CHECK_N) -> pd.DataFrame:
     rng = np.random.default_rng(np.random.SeedSequence([seed, zlib.crc32(b"unforced/hand_check")]))
     m = mapped.sort_values(["model", "prompt_id", "sample_idx"]).reset_index(drop=True)
