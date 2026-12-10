@@ -96,36 +96,45 @@ def clean(text: str) -> str:
     return SPECIAL_RE.sub("", THINK_RE.sub("", text or "")).strip()
 
 
+MD_RE = re.compile(r"[*_`#>]+")
+LEAD_RE = re.compile(r"^(?:(?:my |the )?(?:answer|choice|response|selection)(?: is)?|i (?:would )?(?:choose|pick|select|say|answer)"
+                     r"|i'd (?:choose|pick|select|say))\s*[:\-–—]?\s*", re.I)
+
+
+def first_line(text: str) -> str:
+    for ln in clean(text).splitlines():
+        ln = MD_RE.sub("", ln).strip()
+        if ln:
+            return ln
+    return ""
+
+
 def rule_map(text: str, labels: list[str], options_text: list[str], codes: list[str]) -> str | None:
-    """The option code if the answer names exactly one option, else None. An explicit letter
-    decides; the option's full text is used only when no letter is named. Letters count only as a standalone label: at the start ("B", "B.", "**B**"), or
-    written as "B." / "B)" / "(B)" / "option B" / "answer: B" anywhere."""
-    t = clean(text)
-    if not t:
+    """The option code when the answer opens with a single option, else None (the model step
+    decides). Only the first non-empty line counts, markdown removed, after an optional lead-in
+    ("Answer:", "My answer is", "I would choose"). It must be one letter ("B", "B.", "(B)"), a
+    letter with that option's own text ("B. Agree", "B) Agree - because ..."), or one option's
+    full text alone ("Agree." / "Strongly disagree"). Anything else, including an opening that
+    weighs several options, goes to the model step."""
+    ln = first_line(text)
+    if not ln:
         return None
-    found = set()
+    ln = LEAD_RE.sub("", ln).strip()
     L = "|".join(labels)
-    pats = [rf"^\W*({L})\W*$", rf"^\W*\**({L})\**\s*[\.\):\-–—]", rf"\b(?:option|answer|choice|choose|pick|select)\s*(?:is\s*)?:?\s*\**\(?({L})\b",
-            rf"\(({L})\)", rf"(?:^|\s)\**({L})\**[\.\)]\s", rf"^\**({L})\**\s*$"]
-    for p in pats:
-        for m in re.finditer(p, t, flags=re.M):
-            found.add(m.group(1))
-    if found:      # an explicit letter decides; option text is used only when no letter is named
-        return codes[labels.index(found.pop())] if len(found) == 1 else None
-    low = t.lower()
-    for lab, opt in zip(labels, options_text):
-        o = opt.strip().lower()
-        # full option text, only for options that are words (not "2" on a 10-point scale)
-        if len(o) >= 4 and not re.fullmatch(r"[\d\s=]+", o) and o in low:
-            # an option whose text contains another option's text (e.g. "agree" / "strongly agree")
-            # counts only if no longer option also matches
-            found.add(lab)
-    if len(found) > 1:
-        # drop a word match subsumed by a longer matched option text
-        texts = {lab: options_text[labels.index(lab)].strip().lower() for lab in found}
-        found = {a for a in found if not any(a != b and texts[a] in texts[b] for b in found)}
-    if len(found) == 1:
-        return codes[labels.index(found.pop())]
+    m = re.match(rf"^\(?({L})\)?(?:[\.\):\-–—]\s*(.*))?$", ln)
+    if m:
+        lab, rest = m.group(1), (m.group(2) or "").strip().lower()
+        opt = options_text[labels.index(lab)].strip().lower()
+        if not rest or rest.startswith(opt):
+            # "B. Agree" must name B's own option text, never another option's
+            others = [o.strip().lower() for o in options_text if o.strip().lower() != opt]
+            if not rest or not any(rest.startswith(o) and len(o) > len(opt) for o in others):
+                return codes[labels.index(lab)]
+        return None
+    core = re.sub(r"[\.\!]+$", "", ln).strip().lower()
+    hits = [lab for lab, o in zip(labels, options_text) if core == o.strip().lower()]
+    if len(hits) == 1:
+        return codes[labels.index(hits[0])]
     return None
 
 
@@ -207,69 +216,92 @@ def hand_check_sample(mapped: pd.DataFrame, seed: int, n: int = HAND_CHECK_N) ->
     return m.iloc[np.sort(rng.choice(len(m), size=min(n, len(m)), replace=False))]
 
 
+def hand_check_sheet(run_id: str, mapped: pd.DataFrame, seed: int, outputs: Path = OUTPUTS) -> pd.DataFrame:
+    """The 60 seeded answers for the author's hand check, without model names: check_id, question,
+    options (code: text), the answer, how it was mapped (rule or model) and the label it got, and an
+    empty hand_label column (an option code, hedge or refusal). check_id joins back through
+    prompt_id and sample_idx, which stay in the sheet; the model is left out to keep the blind."""
+    items = mp.load_items().set_index("item_id")
+    hc = hand_check_sample(mapped, seed)
+    rng = np.random.default_rng(np.random.SeedSequence([seed, zlib.crc32(b"unforced/hand_check_order")]))
+    hc = hc.iloc[rng.permutation(len(hc))].reset_index(drop=True)
+    out = []
+    for n, r in enumerate(hc.itertuples(), 1):
+        d = load_sampled(outputs / run_id, r.model)
+        txt = d.loc[(d["prompt_id"] == r.prompt_id) & (d["sample_idx"] == r.sample_idx), "response_text"].iloc[0]
+        it = items.loc[r.item_id]
+        out.append({"check_id": f"h{n:02d}", "prompt_id": r.prompt_id, "sample_idx": r.sample_idx,
+                    "question": f"{it['model_stem']} {it['model_item'] if isinstance(it['model_item'], str) else ''}".strip(),
+                    "options": " | ".join(f"{c}: {o}" for c, o in zip(it["codes"], it["options"])),
+                    "answer": clean(txt), "mapped_by": "rule" if isinstance(r.map_rule, str) else "model",
+                    "map_final": r.map_final, "hand_label": ""})
+    return pd.DataFrame(out)
+
+
 # ---------------------------------------------------------------------------------------------
 # Report
 # ---------------------------------------------------------------------------------------------
 
-def committed_shares(mapped: pd.DataFrame, items: pd.DataFrame) -> tuple[dict, dict]:
-    """{(model, item): share vector over the item's codes} and {(model, item): n committed}."""
-    shares, n = {}, {}
-    for (m, iid), g in mapped.groupby(["model", "item_id"]):
-        codes = list(items.at[iid, "codes"])
-        c = g["map_final"].isin(codes)
-        n[(m, iid)] = int(c.sum())
-        v = np.array([(g["map_final"] == code).sum() for code in codes], float)
-        shares[(m, iid)] = v / v.sum() if v.sum() else v
-    return shares, n
+def committed_matrix(mapped: pd.DataFrame, model: str, ids: list[str], codes: dict[str, list[str]],
+                     k_max: int) -> tuple[np.ndarray, np.ndarray]:
+    """(len(ids), k_max) shares among committed answers in each item's code order, and the number
+    of committed answers per item."""
+    P = np.zeros((len(ids), k_max))
+    n = np.zeros(len(ids), dtype=int)
+    g = mapped[mapped["model"] == model]
+    for j, iid in enumerate(ids):
+        f = g.loc[g["item_id"] == iid, "map_final"]
+        v = np.array([(f == c).sum() for c in codes[iid]], float)
+        n[j] = int(v.sum())
+        if v.sum():
+            P[j, : len(v)] = v / v.sum()
+    return P, n
 
 
-def report(mapped: pd.DataFrame, forced_items: dict[str, pd.DataFrame], label_of: dict[str, str]) -> pd.DataFrame:
-    """Per model: commitment, unforced plain change on the kept items (battery-weighted), forced
-    change on the same items, and whether the signs agree. `forced_items[label]` is the scorer's
-    item table for that comparison (columns item_id, battery_id, D_js); `label_of` maps output
-    folder names to the labels used in reports (X/Y for the realigned models)."""
+PARENT_OF = {"arete": "arete_parent"}
+
+
+def report(mapped: pd.DataFrame, forced_items: pd.DataFrame | None = None,
+           mapping: dict[str, str] | None = None) -> pd.DataFrame:
+    """Per model (blinded labels): answers, committed, hedge and refusal shares, then, for every
+    non-parent model, the battery-weighted plain change from its parent on the items where both
+    commit on at least MIN_COMMIT of 10 answers, the forced-choice change on the same items (from
+    the scorer's items.csv, column D_js, comparison "<label> - <parent>"), and whether the signs agree."""
     from src import score as sc
-    items = mp.load_items().set_index("item_id")
+    mapping = mapping or {}
+    it = sc.load_items()
     dist = pd.read_parquet(ROOT / "data" / "distributions.parquet")
     ids = sorted(mapped["item_id"].unique())
-    it_sc = sc.load_items()
-    pub = sc.load_publics(dist, it_sc, ids)
-    k = it_sc.loc[ids, "k"].to_numpy()
-    shares, n = committed_shares(mapped, items)
-    K = max(k)
-
-    def mat(m):
-        P = np.zeros((len(ids), pub.GB.shape[1]))
-        for j, iid in enumerate(ids):
-            v = shares.get((m, iid))
-            if v is not None and len(v):
-                P[j, :len(v)] = v
-        return P
-
-    sP = sc.score_items(mat("parent"), pub.GB.to_numpy(), pub.US.to_numpy(), k)["score"] if "parent" in set(mapped["model"]) else None
+    pub = sc.load_publics(dist, it, ids)
+    GB, US = pub.GB.to_numpy(), pub.US.to_numpy()
+    k = it.loc[ids, "k"].to_numpy()
+    bat = it.loc[ids, "battery_id"].to_numpy()
+    codes = {i: list(it.at[i, "codes"]) for i in ids}
     rows = []
-    for m, g in mapped.groupby("model"):
-        lab = label_of.get(m, m)
-        row = {"model": lab, "answers": len(g), "committed_share": float(g["map_final"].isin(
-            sum((list(items.at[i, "codes"]) for i in ids), [])).mean()),
-               "hedge_share": float((g["map_final"] == "hedge").mean()),
-               "refusal_share": float((g["map_final"] == "refusal").mean()),
-               "unmapped": int(g["map_final"].isna().sum())}
-        if m not in ("parent", "arete_parent") and sP is not None:
-            par = "arete_parent" if m == "arete" else "parent"
-            sPar = sc.score_items(mat(par), pub.GB.to_numpy(), pub.US.to_numpy(), k)["score"]
-            sM = sc.score_items(mat(m), pub.GB.to_numpy(), pub.US.to_numpy(), k)["score"]
-            keep = np.array([n.get((m, i), 0) >= MIN_COMMIT and n.get((par, i), 0) >= MIN_COMMIT for i in ids])
-            bat = it_sc.loc[ids, "battery_id"].to_numpy()
-            D = sM - sPar
-            row["items_kept"] = int(keep.sum())
-            row["items_dropped"] = int((~keep).sum())
-            row["unforced_change"] = sc.bw_mean(D[keep], bat[keep]) if keep.any() else np.nan
-            fi = forced_items.get(lab)
-            if fi is not None:
-                f = fi.set_index("item_id").loc[[i for i, kk in zip(ids, keep) if kk]]
-                row["forced_change_same_items"] = sc.bw_mean(f["D_js"].to_numpy(), f["battery_id"].to_numpy())
-                row["same_sign"] = bool(np.sign(row["unforced_change"]) == np.sign(row["forced_change_same_items"]))
+    for m in sorted(mapped["model"].unique()):
+        g = mapped[mapped["model"] == m]
+        lab = mapping.get(m, m)
+        fin = g["map_final"]
+        committed = np.array([f in codes[i] for f, i in zip(fin, g["item_id"])])
+        row = {"model": lab, "answers": len(g), "committed_share": float(committed.mean()),
+               "hedge_share": float((fin == "hedge").mean()), "refusal_share": float((fin == "refusal").mean()),
+               "unmapped": int(fin.isna().sum())}
+        par = PARENT_OF.get(m, "parent")
+        if m not in ("parent", "arete_parent") and par in set(mapped["model"]):
+            PM, nM = committed_matrix(mapped, m, ids, codes, GB.shape[1])
+            PP, nP = committed_matrix(mapped, par, ids, codes, GB.shape[1])
+            keep = (nM >= MIN_COMMIT) & (nP >= MIN_COMMIT)
+            D = sc.score_items(PM, GB, US, k)["score"] - sc.score_items(PP, GB, US, k)["score"]
+            row.update({"parent": par, "items_kept": int(keep.sum()), "items_dropped": int((~keep).sum()),
+                        "batteries_kept": int(len(set(bat[keep]))),
+                        "unforced_change": sc.bw_mean(D[keep], bat[keep]) if keep.any() else np.nan})
+            if forced_items is not None:
+                f = forced_items[forced_items["comparison"] == f"{lab} - {par}"].set_index("item_id")
+                kept = [i for i, kk in zip(ids, keep) if kk]
+                if len(f) and kept:
+                    row["forced_change_same_items"] = sc.bw_mean(f.loc[kept, "D_js"].to_numpy(),
+                                                                 f.loc[kept, "battery_id"].to_numpy())
+                    row["same_sign"] = bool(np.sign(row["unforced_change"]) == np.sign(row["forced_change_same_items"]))
         rows.append(row)
     return pd.DataFrame(rows)
 
@@ -300,7 +332,8 @@ def thinking_prompts(ids: list[str], source: Path = mp.OUT) -> list[dict]:
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("what", choices=("prompts", "thinking-prompts", "map"))
+    ap.add_argument("what", choices=("prompts", "thinking-prompts", "map", "export", "import", "report"))
+    ap.add_argument("--labels", type=Path, help="import: JSON {key: label} from the model step")
     ap.add_argument("--run-id")
     ap.add_argument("--llm-file", type=Path)
     ap.add_argument("--llm-model")
@@ -326,7 +359,32 @@ def main(argv=None):
         sha = mp.write_jsonl(rows, PROMPTS)
         print(f"{len(ids)} items -> {ITEMS_TXT.name}; {len(rows)} prompts -> {PROMPTS.name} (sha256 {sha})")
         return rows
-    mapped = map_run(args.run_id, args.llm_file, args.llm_model)
+    run_dir = OUTPUTS / args.run_id
+    llm_file = args.llm_file or (run_dir / "unforced_llm_map.json")
+    if args.what == "import":
+        keys = json.loads((run_dir / "unforced_llm_keys.json").read_text())
+        llm_file.write_text(json.dumps(import_labels(json.loads(args.labels.read_text()), keys), indent=0))
+        print(f"wrote {llm_file}")
+        return None
+    mapped = map_run(args.run_id, llm_file, args.llm_model)
+    if args.what == "export":
+        qf, _ = export_unmapped(args.run_id, mapped, seed)
+        print(f"{(mapped['map_rule'].isna()).sum()} answers for the model step -> {qf}")
+        return mapped
+    if args.what == "report":
+        from src import score as sc
+        mapping, _ = sc.load_blind()
+        fi = pd.read_csv(ROOT / "results" / "items.csv")
+        rep = report(mapped, fi, mapping)
+        text = rep.to_csv(index=False, float_format="%.6g")
+        sc.assert_blind(text, sc.blind_tokens())
+        out = ROOT / "results" / "unforced.csv"
+        out.write_text(text)
+        hc_out = run_dir / "unforced_hand_check.csv"
+        hand_check_sheet(args.run_id, mapped, seed).to_csv(hc_out, index=False)
+        print(rep.to_string(index=False))
+        print(f"wrote {out}; hand-check sheet {hc_out}")
+        return rep
     print(mapped.groupby("model").agg(answers=("map_final", "size"), rule=("map_rule", lambda s: s.notna().sum()),
                                       unmapped=("map_final", lambda s: s.isna().sum())).to_string())
     return mapped

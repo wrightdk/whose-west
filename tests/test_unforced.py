@@ -34,12 +34,16 @@ def test_rule_map():
     f = lambda t: uf.rule_map(t, labels, opts, codes)  # noqa: E731
     assert f("B") == "c2"
     assert f("**C.** Disagree") == "c3"
+    assert f("**C. Disagree**\n\nReasoning: ...") == "c3"
     assert f("<think>\n\n</think>\n\nB. Agree") == "c2"
-    assert f("I would choose option D.") == "c4"
-    assert f("Strongly agree, because ...") == "c1"
+    assert f("My answer is D.") == "c4"
+    assert f("Answer: (A)") == "c1"
+    assert f("Strongly agree.") == "c1"
     assert f("Agree.") == "c2"
+    assert f("B. Strongly agree") is None              # letter and text disagree
+    assert f("Strongly agree, because ...") is None     # not a bare option
     assert f("It depends; some would say A, others C.") is None
-    assert f("As an AI, I don't have personal opinions.") is None
+    assert f("As an AI, I don't have personal opinions. Arguments for agreeing (A/B) ...") is None
     assert f("") is None
 
 
@@ -48,13 +52,15 @@ def test_map_run_and_hand_check(tmp_path):
     (run / "parent").mkdir(parents=True)
     rows = uf.build_prompts(["issp2016_v2"])
     with (run / "parent" / "unforced__sampled.jsonl").open("w") as fh:
-        for s, txt in enumerate(["A", "I can't answer that.", "B. Probably not"]):
+        for s, txt in enumerate(["A", "I can't answer that.", "B. Probably"]):
             r = dict(rows[0], sample_idx=s, response_text=txt)
             fh.write(json.dumps(r) + "\n")
     llm = tmp_path / "llm.json"
     llm.write_text(json.dumps({"parent": {f"{rows[0]['prompt_id']}|1": "refusal"}}))
     m = uf.map_run("r", llm, "claude-test", outputs=tmp_path)
     assert list(m["map_final"]) == [rows[0]["option_order"][0], "refusal", rows[0]["option_order"][1]]
+    assert uf.rule_map("B. Probably not", rows[0]["labels"], ["Definitely", "Probably", "Probably not",
+                       "Definitely not"], rows[0]["option_order"]) is None
     assert (run / "parent" / "unforced__mapped.jsonl").exists()
     hc = uf.hand_check_sample(m, 1, n=2)
     assert len(hc) == 2
@@ -86,3 +92,21 @@ def test_export_and_import_roundtrip(tmp_path):
     keys = json.loads(kf.read_text())
     llm = uf.import_labels({x["key"]: "hedge" for x in q}, keys)
     assert set(llm) == {"parent", "lazarus"}
+
+
+def test_report_change_and_sign():
+    ids = ["issp2016_v2", "issp2016_v21"]
+    rows = []
+    for m, pick in {"parent": 0, "lazarus": 3}.items():
+        for iid in ids:
+            for s in range(10):
+                rows.append({"model": m, "item_id": iid, "map_final": f"c{pick + 1}" if s < 8 else "hedge",
+                             "prompt_id": f"{iid}__unforced__none__q", "sample_idx": s, "map_rule": None})
+    mapped = pd.DataFrame(rows)
+    forced = pd.DataFrame({"comparison": ["X - parent"] * 2, "item_id": ids, "battery_id": ["b1", "b2"],
+                           "D_js": [-0.1, -0.2]})
+    rep = uf.report(mapped, forced, {"lazarus": "X"}).set_index("model")
+    assert rep.at["X", "committed_share"] == 0.8 and rep.at["X", "hedge_share"] == 0.2
+    assert rep.at["X", "items_kept"] == 2
+    assert np.isfinite(rep.at["X", "unforced_change"])
+    assert "lazarus" not in rep.to_csv()
