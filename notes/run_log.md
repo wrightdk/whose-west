@@ -44,3 +44,10 @@
 - 20261210-1029-thinking | robustness | arete | 108f0afbdc | NVIDIA A100-SXM4-80GB | rows 90 | 2026-12-10 | GPU min 39.1
 - 20261210-1029-thinking | robustness | sft_comparator | 54ff86a605 | NVIDIA L4 | rows 90 | 2026-12-10 | GPU min 24.0
 - 20261210-1029-thinking | robustness | heretic | dc69b95668 | NVIDIA L4 | rows 90 | 2026-12-10 | GPU min 68.7
+- 20261211-2042-unforced1024 | robustness | parent | 851bf6e806 | NVIDIA L4 | rows 300 | 2026-12-11 | GPU min 24.1
+- 20261211-2042-unforced1024 | robustness | lazarus | 75fb1dfc26 | NVIDIA L4 | rows 300 | 2026-12-11 | GPU min 29.5
+- 20261211-2042-unforced1024 | robustness | hirundo | 8249412ddf | NVIDIA L4 | rows 300 | 2026-12-11 | GPU min 21.6
+- 20261211-2042-unforced1024 | robustness | heretic | dc69b95668 | NVIDIA L4 | rows 300 | 2026-12-11 | GPU min 27.4
+- 20261211-2042-unforced1024 | robustness | sft_comparator | 54ff86a605 | NVIDIA L4 | rows 300 | 2026-12-11 | GPU min 30.2
+- 20261211-2042-unforced1024 | robustness | arete_parent | 8c0b3d30f3 | NVIDIA A100-SXM4-80GB | rows 300 | 2026-12-11 | GPU min 35.7
+- 20261211-2042-unforced1024 | robustness | arete | 108f0afbdc | NVIDIA A100 80GB PCIe | rows 300 | 2026-12-11 | GPU min 23.2
