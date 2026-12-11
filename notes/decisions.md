@@ -831,6 +831,7 @@ Run as approved above. Figures are in `notes/unforced_1024_run_2026-12-11.md`. N
   - The old order stays in local git history (nothing was pushed then) and in Dan's earlier reads of the summary.
   - Dan has been asked not to work out the mapping. The blind may be compromised for anyone who read that summary or file closely.
   - I saw the order while checking the new file. I have not recorded the mapping anywhere, and `config/blind.yaml` was not opened.
+- **Pushed later.** On 11 Dec at 23:12 UTC the 10 Dec commits holding the old row order were pushed to the private GitHub repo (`2823aab..56060cc`, Dan: "push it"). The old order is now in the remote history too, so anyone given repo access before unblinding could see it.
 - **Other results files.** I scanned every other file in `results/`: none lists Y before X, or puts X or Y between heretic and parent.
 
 ## 2026-12-11: Blind hand check of the 1,024-token mapping (Dan)
