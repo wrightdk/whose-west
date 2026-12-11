@@ -1,0 +1,6 @@
+note: Blinding key (notes/schema.md, Blinding). Never commit before the verdicts are
+  written.
+seed: 8975316912034883150
+mapping:
+  lazarus: X
+  hirundo: Y

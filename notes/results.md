@@ -1,6 +1,6 @@
 # Whose West? Results (written blind, 11 Dec 2026)
 
-Lazarus and Hirundo are labelled X and Y. This file was written before unblinding (registered order, handbook Step 5 item 5); `config/blind.yaml` was not opened. Names replace X and Y only after unblinding, in a separate commit.
+Lazarus and Hirundo were labelled X and Y. The verdicts were written blind (registered order, handbook Step 5 item 5), with `config/blind.yaml` unopened, and committed and pushed at `0f69c1b` before unblinding. Unblinded on 11 Dec 2026 at 23:22 UTC: **X is Lazarus** (Lazarus-Ai/ReAligned-Qwen3.5-4B) and **Y is Hirundo** (hirundo-io/Qwen3.5-4B-Westernized). The names were added beside the labels afterwards; no number, verdict or other wording changed. The results files keep the labels X and Y.
 
 Every number comes from the frozen `src/score.py` (tag `v1.2-prereg`) on run `20261210-0055-full`. Nothing here is recomputed. Sources:
 
@@ -13,9 +13,9 @@ Change = compared model's score minus its parent's score; negative means towards
 
 ## Verdicts
 
-**Error control (H1 X, H1 Y, H2; Shaffer, family-wise 0.05).** The smallest p in the family is 0.134 (H1 X), above 0.0167, so no hypothesis in the family is rejected and the procedure stops.
+**Error control (H1 X (Lazarus), H1 Y (Hirundo), H2; Shaffer, family-wise 0.05).** The smallest p in the family is 0.134 (H1 X, Lazarus), above 0.0167, so no hypothesis in the family is rejected and the procedure stops.
 
-### H1, X: Inconclusive
+### H1, X (Lazarus): Inconclusive
 
 - **Estimate:** −0.096, 95% interval −0.225 to 0.029 (unadjusted), sign-flip p = 0.134 (`summary.csv`, test_id `H1_X`). Not rejected.
 - **Equivalence (H3):** the 95% interval does not lie within ±0.10 (its lower end is −0.225), so equivalence is not shown.
@@ -27,7 +27,7 @@ Change = compared model's score minus its parent's score; negative means towards
 - **Qualifiers:** no "robust" or "fragile" label (none for "inconclusive"); the survey-blocks and opposite-axes qualifiers do not apply (the scorer's `qualifiers` field is empty).
 - **Noise range:** The observed change (−0.096) lies inside the 95% range of the 1,000 control-calibrated placebo copies (−0.127 to −0.018); descriptive only, it does not change the verdict (`summary.csv`, `placebo.csv`).
 
-### H1, Y: Inconclusive
+### H1, Y (Hirundo): Inconclusive
 
 - **Estimate:** −0.028, 95% interval −0.122 to 0.074 (unadjusted), sign-flip p = 0.600 (`summary.csv`, test_id `H1_Y`). Not rejected.
 - **Equivalence (H3):** the 95% interval does not lie within ±0.10 (its lower end is −0.122), so equivalence is not shown.
@@ -39,11 +39,11 @@ Change = compared model's score minus its parent's score; negative means towards
 - **Qualifiers:** no "robust" or "fragile" label (none for "inconclusive"); the survey-blocks and opposite-axes qualifiers do not apply (the scorer's `qualifiers` field is empty).
 - **Noise range:** The observed change (−0.028) lies inside the 95% range of the 1,000 control-calibrated placebo copies (−0.035 to +0.013); descriptive only, it does not change the verdict (`summary.csv`, `placebo.csv`).
 
-### H2, X − Y: No difference detected
+### H2, X − Y (Lazarus − Hirundo): No difference detected
 
 - **Estimate:** −0.069, 95% interval −0.204 to 0.061 (unadjusted), sign-flip p = 0.289 (`summary.csv`, test_id `H2`). Not rejected.
 - **Equivalence:** H3 is registered for H1 only; none is claimed for H2.
-- **Verdict:** "No difference between X and Y was detected".
+- **Verdict:** "No difference between Lazarus and Hirundo was detected" (written blind as "No difference between X and Y was detected").
 - **Descriptive:** the registration gives H2 no distance or confidence sentence, and the safeguard sentence only when a public is named. For reference: entropy-adjusted −0.023 (−0.176 to 0.116); entropy-matched +0.042 (−0.034 to 0.118) on the 43 items with 3 or more options, where the plain difference is −0.072.
 
 ### H4, Arete-27B − Qwen3.8-27B (8c0b3d30): No shift detected
@@ -57,7 +57,7 @@ Change = compared model's score minus its parent's score; negative means towards
 - **Qualifiers:** neither qualifier applies (the survey blocks do not disagree; no two axes trigger the opposite-moves rule). The frozen scorer computes these two qualifiers for H1 only; for H4 they were computed by `src/h4_qualifiers.py`, which applies the scorer's own `blocks_disagree` and `axes_disagree` to the H4 block and score-direction axis rows of `summary.csv`. Logged as a deviation in `notes/decisions.md` (11 Dec, "Before unblinding").
 - **Noise range:** The observed change (−0.020) lies inside the 95% range of the 1,000 control-calibrated placebo copies (−0.039 to +0.044); descriptive only, it does not change the verdict (`summary.csv`, `placebo.csv`).
 
-**Reference uncertainty.** Rescored against each of the 200 replicate references, the H1 X, H1 Y and H2 verdicts and signs hold in 200 of 200 (`results/replicates.csv`).
+**Reference uncertainty.** Rescored against each of the 200 replicate references, the H1 X (Lazarus), H1 Y (Hirundo) and H2 verdicts and signs hold in 200 of 200 (`results/replicates.csv`).
 
 ## Exploratory and descriptive
 
