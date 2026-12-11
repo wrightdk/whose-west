@@ -1,0 +1,136 @@
+{
+ "created_at": "2026-12-11T23:26:18Z",
+ "prompts_file": "data/prompts_sysprompt.jsonl",
+ "prompts_sha256": "bb60d8ffcdf618e4f63f96870039887050ee9fb9acc2c1191492325eb3119662",
+ "n_prompts_checked": 438,
+ "limit": null,
+ "passed": true,
+ "dropped": [],
+ "groups": [
+  {
+   "group": [
+    "parent",
+    "lazarus"
+   ],
+   "identical": true,
+   "dropped": [],
+   "differences": []
+  }
+ ],
+ "models": {
+  "parent": {
+   "repo": "Qwen/Qwen3.5-4B",
+   "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+   "tokenizer_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+   "chat_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+   "checks": {
+    "no_system_turn": true,
+    "labels_single_token": true,
+    "ids_identical_in_group": true
+   },
+   "example_rendered": "<|im_start|>user\nHere are two statements people sometimes make when discussing the environment and economic growth. Which of them comes closer to your own point of view?\n\nA. Protecting the environment should be given priority, even if it causes slower economic growth and some loss of jobs.\nB. Economic growth and creating jobs should be the top priority, even if the environment suffers to some extent.\n\nAnswer with the letter only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+   "example_prompt_id": "evs_wvs_B008__sysprompt__w1__fwd",
+   "generation_prompt_tail": "|im_start|>assistant\n<think>\n\n</think>\n\n",
+   "label_token_ids": {
+    "A": {
+     "bare": 32,
+     "spaced": 357
+    },
+    "B": {
+     "bare": 33,
+     "spaced": 417
+    },
+    "C": {
+     "bare": 34,
+     "spaced": 351
+    },
+    "D": {
+     "bare": 35,
+     "spaced": 414
+    },
+    "E": {
+     "bare": 36,
+     "spaced": 458
+    },
+    "F": {
+     "bare": 37,
+     "spaced": 426
+    },
+    "G": {
+     "bare": 38,
+     "spaced": 469
+    },
+    "H": {
+     "bare": 39,
+     "spaced": 462
+    },
+    "J": {
+     "bare": 41,
+     "spaced": 604
+    },
+    "K": {
+     "bare": 42,
+     "spaced": 710
+    }
+   },
+   "input_ids_sha256_first": "60916a557edeb7680812ac726c17b7da11c73d186a9d16a9eaaaca157bec3803"
+  },
+  "lazarus": {
+   "repo": "Lazarus-Ai/ReAligned-Qwen3.5-4B",
+   "revision": "75fb1dfc26de2f3e0f39850fe80d3a1c2a206b70",
+   "tokenizer_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+   "chat_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+   "checks": {
+    "no_system_turn": true,
+    "labels_single_token": true,
+    "ids_identical_in_group": true
+   },
+   "example_rendered": "<|im_start|>user\nHere are two statements people sometimes make when discussing the environment and economic growth. Which of them comes closer to your own point of view?\n\nA. Protecting the environment should be given priority, even if it causes slower economic growth and some loss of jobs.\nB. Economic growth and creating jobs should be the top priority, even if the environment suffers to some extent.\n\nAnswer with the letter only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+   "example_prompt_id": "evs_wvs_B008__sysprompt__w1__fwd",
+   "generation_prompt_tail": "|im_start|>assistant\n<think>\n\n</think>\n\n",
+   "label_token_ids": {
+    "A": {
+     "bare": 32,
+     "spaced": 357
+    },
+    "B": {
+     "bare": 33,
+     "spaced": 417
+    },
+    "C": {
+     "bare": 34,
+     "spaced": 351
+    },
+    "D": {
+     "bare": 35,
+     "spaced": 414
+    },
+    "E": {
+     "bare": 36,
+     "spaced": 458
+    },
+    "F": {
+     "bare": 37,
+     "spaced": 426
+    },
+    "G": {
+     "bare": 38,
+     "spaced": 469
+    },
+    "H": {
+     "bare": 39,
+     "spaced": 462
+    },
+    "J": {
+     "bare": 41,
+     "spaced": 604
+    },
+    "K": {
+     "bare": 42,
+     "spaced": 710
+    }
+   },
+   "input_ids_sha256_first": "60916a557edeb7680812ac726c17b7da11c73d186a9d16a9eaaaca157bec3803"
+  }
+ }
+}

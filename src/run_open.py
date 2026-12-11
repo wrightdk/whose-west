@@ -8,7 +8,8 @@ matching config/template_check*.json passed for that exact file, refuses confirm
 robustness prompts when --purpose is smoke or pilot, writes outputs/{run_id}/manifest.json and
 spawns one `run_model` per model so they run in parallel. Works with `modal run --detach`.
 --run-id adds models to (or resumes) an existing run. --dry-run prints the plan and cost
-estimate and spawns nothing. --part-size N saves rows in parts of about N (default 100), so a
+estimate and spawns nothing. --system-prompt-file PATH sends that file's text as the system
+message (only with a prompts file whose condition is `sysprompt`). --part-size N saves rows in parts of about N (default 100), so a
 long run shows its progress in the outputs Volume and keeps finished prompts if it is stopped. Fetch with src/fetch_outputs.py, check with src/check_outputs.py.
 """
 
@@ -137,12 +138,13 @@ def plan_table(per_model: dict[str, list[dict]], cfg: dict, n_samples: int,
 
 
 def model_options(mcfg: dict, seed: int, n_samples: int, thinking: bool = False,
-                  batch_samples: bool = False, max_new_tokens: int = 0, part_size: int = 0) -> dict:
+                  batch_samples: bool = False, max_new_tokens: int = 0, part_size: int = 0,
+                  system_prompt: str | None = None) -> dict:
     """The options one `run_model` call gets. `part_size` (0 = the runner's default of 100) only sets
     how many rows go into each saved part, so a long run can be watched and stopped without losing
     finished prompts; it never changes a row."""
     return {"repo": mcfg["repo"], "revision": mcfg["revision"], "run_seed": seed,
-            "system_prompt": None, "n_samples": n_samples,
+            "system_prompt": system_prompt, "n_samples": n_samples,
             "thinking": thinking, "batch_samples": batch_samples,
             **({"max_new_tokens": max_new_tokens} if max_new_tokens else {}),
             **({"part_size": part_size} if part_size else {})}
@@ -150,7 +152,8 @@ def model_options(mcfg: dict, seed: int, n_samples: int, thinking: bool = False,
 
 def write_manifest(run_id: str, purpose: str, prompts_path: Path, method: str,
                    per_model: dict[str, list[dict]], cfg: dict, n_samples: int, seed: int,
-                   tc: dict, extra: dict | None = None, thinking: bool = False) -> Path:
+                   tc: dict, extra: dict | None = None, thinking: bool = False,
+                   system_prompt: str | None = None) -> Path:
     path = OUTPUTS / run_id / "manifest.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     man = json.loads(path.read_text()) if path.exists() else {
@@ -183,7 +186,7 @@ def write_manifest(run_id: str, purpose: str, prompts_path: Path, method: str,
             "repo": cfg[m]["repo"], "revision": cfg[m]["revision"], "gpu": cfg[m]["gpu"],
             "dtype": "bfloat16", "tokenizer_sha256": tm["tokenizer_sha256"],
             "chat_template_sha256": tm["chat_template_sha256"], "enable_thinking": thinking,
-            "system_prompt": None, "label_token_ids": tm["label_token_ids"], "method": method,
+            "system_prompt": system_prompt, "label_token_ids": tm["label_token_ids"], "method": method,
             "n_expected": n_expected(ps, n_samples), "n_rows": entry.get("n_rows", {}),
         })
         man["models"][m] = entry
@@ -209,7 +212,7 @@ if app is not None:
              model_conditions: str = "", method: str = "logprob", n_samples: int = 1,
              limit: int = 0, run_id: str = "", dry_run: bool = False, extra_json: str = "",
              spp_json: str = "", max_new_tokens: int = 0, thinking: bool = False,
-             batch_samples: bool = False, part_size: int = 0):
+             batch_samples: bool = False, part_size: int = 0, system_prompt_file: str = ""):
         cfg = yaml.safe_load((ROOT / "config" / "models.yaml").read_text())["models"]
         seed = int(yaml.safe_load((ROOT / "config" / "run.yaml").read_text())["seed"])
         keys = list(cfg) if models == "all" else [m.strip() for m in models.split(",")]
@@ -220,6 +223,12 @@ if app is not None:
         if method == "logprob" and not thinking:
             n_samples = 1
         ppath = Path(prompts).resolve()
+        system_prompt = Path(system_prompt_file).read_text() if system_prompt_file else None
+        if system_prompt is not None:
+            if not system_prompt.strip():
+                raise RunError(f"{system_prompt_file} is empty")
+            if not all(p["condition"] == "sysprompt" for p in load_prompts(ppath)):
+                raise RunError("--system-prompt-file needs a prompts file whose condition is sysprompt")
         tc = check_template_guard(ppath, keys)
         allp = load_prompts(ppath)
         items = set(Path(items_file).read_text().split()) if items_file else None
@@ -239,7 +248,8 @@ if app is not None:
             return
         rid = run_id or new_run_id(run_label)
         mpath = write_manifest(rid, purpose, ppath, method, per_model, cfg, n_samples, seed, tc,
-                               json.loads(extra_json) if extra_json else None, thinking=thinking)
+                               json.loads(extra_json) if extra_json else None, thinking=thinking,
+                               system_prompt=system_prompt)
         print(f"run_id {rid}; manifest {mpath.relative_to(ROOT)}")
         print(f"fetch: uv run python -m src.fetch_outputs --run-id {rid}")
         print(f"check: uv run python -m src.check_outputs --run-id {rid}")
@@ -247,7 +257,7 @@ if app is not None:
         for m, ps in per_model.items():
             fn = run_model if cfg[m]["gpu"] == "L4" else run_model.with_options(gpu=cfg[m]["gpu"])
             calls[m] = fn.spawn(m, rid, method, ps, model_options(
-                cfg[m], seed, n_samples, thinking, batch_samples, max_new_tokens, part_size))
+                cfg[m], seed, n_samples, thinking, batch_samples, max_new_tokens, part_size, system_prompt))
         for m, c in calls.items():
             try:
                 print(m, json.dumps(c.get()))
