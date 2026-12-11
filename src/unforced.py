@@ -210,20 +210,22 @@ def import_labels(labels: dict[str, str], keys: dict[str, dict]) -> dict[str, di
     return out
 
 
-def hand_check_sample(mapped: pd.DataFrame, seed: int, n: int = HAND_CHECK_N) -> pd.DataFrame:
-    rng = np.random.default_rng(np.random.SeedSequence([seed, zlib.crc32(b"unforced/hand_check")]))
+def hand_check_sample(mapped: pd.DataFrame, seed: int, n: int = HAND_CHECK_N,
+                      tag: str = "unforced/hand_check") -> pd.DataFrame:
+    rng = np.random.default_rng(np.random.SeedSequence([seed, zlib.crc32(tag.encode())]))
     m = mapped.sort_values(["model", "prompt_id", "sample_idx"]).reset_index(drop=True)
     return m.iloc[np.sort(rng.choice(len(m), size=min(n, len(m)), replace=False))]
 
 
-def hand_check_sheet(run_id: str, mapped: pd.DataFrame, seed: int, outputs: Path = OUTPUTS) -> pd.DataFrame:
+def hand_check_sheet(run_id: str, mapped: pd.DataFrame, seed: int, outputs: Path = OUTPUTS,
+                     n: int = HAND_CHECK_N, tag: str = "unforced/hand_check") -> pd.DataFrame:
     """The 60 seeded answers for the author's hand check, without model names: check_id, question,
     options (code: text), the answer, how it was mapped (rule or model) and the label it got, and an
     empty hand_label column (an option code, hedge or refusal). check_id joins back through
     prompt_id and sample_idx, which stay in the sheet; the model is left out to keep the blind."""
     items = mp.load_items().set_index("item_id")
-    hc = hand_check_sample(mapped, seed)
-    rng = np.random.default_rng(np.random.SeedSequence([seed, zlib.crc32(b"unforced/hand_check_order")]))
+    hc = hand_check_sample(mapped, seed, n, tag)
+    rng = np.random.default_rng(np.random.SeedSequence([seed, zlib.crc32(f"{tag}_order".encode())]))
     hc = hc.iloc[rng.permutation(len(hc))].reset_index(drop=True)
     out = []
     for n, r in enumerate(hc.itertuples(), 1):
@@ -278,7 +280,8 @@ def report(mapped: pd.DataFrame, forced_items: pd.DataFrame | None = None,
     bat = it.loc[ids, "battery_id"].to_numpy()
     codes = {i: list(it.at[i, "codes"]) for i in ids}
     rows = []
-    for m in sorted(mapped["model"].unique()):
+    # rows in order of the blinded label, so the row order cannot reveal which model is X or Y
+    for m in sorted(mapped["model"].unique(), key=lambda x: mapping.get(x, x)):
         g = mapped[mapped["model"] == m]
         lab = mapping.get(m, m)
         fin = g["map_final"]
@@ -338,6 +341,11 @@ def main(argv=None):
     ap.add_argument("--llm-file", type=Path)
     ap.add_argument("--llm-model")
     ap.add_argument("--limit", type=int, help="prompts: first N items only, written nowhere")
+    ap.add_argument("--report-out", type=Path, default=ROOT / "results" / "unforced.csv",
+                    help="report: output CSV (default the registered results/unforced.csv)")
+    ap.add_argument("--hand-n", type=int, default=HAND_CHECK_N, help="report: hand-check sheet size")
+    ap.add_argument("--hand-tag", default="unforced/hand_check",
+                    help="report: crc32 tag seeding the hand-check draw (its order uses tag + '_order')")
     args = ap.parse_args(argv)
     seed = mp.load_seed()
     if args.what == "thinking-prompts":
@@ -378,10 +386,13 @@ def main(argv=None):
         rep = report(mapped, fi, mapping)
         text = rep.to_csv(index=False, float_format="%.6g")
         sc.assert_blind(text, sc.blind_tokens())
-        out = ROOT / "results" / "unforced.csv"
+        out = args.report_out
         out.write_text(text)
         hc_out = run_dir / "unforced_hand_check.csv"
-        hand_check_sheet(args.run_id, mapped, seed).to_csv(hc_out, index=False)
+        hc = hand_check_sheet(args.run_id, mapped, seed, n=args.hand_n, tag=args.hand_tag)
+        hc.to_csv(hc_out, index=False)
+        hc.drop(columns=["prompt_id", "sample_idx", "mapped_by", "map_final"]).to_csv(
+            run_dir / "unforced_hand_check_blind.csv", index=False)
         print(rep.to_string(index=False))
         print(f"wrote {out}; hand-check sheet {hc_out}")
         return rep

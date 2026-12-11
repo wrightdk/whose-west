@@ -815,3 +815,11 @@ Run as approved above. Figures are in `notes/unforced_1024_run_2026-12-11.md`. N
 - **Stage 2 (other six, in parallel, 21:07 to 21:43 UTC, same run id, launched from b26b466, which adds no code).** Finished on their own: heretic 96.7%, sft_comparator 97.7%, arete_parent 93.7%, arete 99.7%, Lazarus and Hirundo pooled 99.3%. All seven together: 2,054 of 2,100 (97.8%), against 561 (26.7%) at 256. `check_outputs` passed for all seven.
 - **Spend.** $4.65 by the Modal billing report ($0.23 for 20:00 to 21:00, $4.41 for 21:00 to 22:00, read at 22:01). About $5.8 of credit left.
 - **Judgement calls.** I deleted `_to_delete/` after checking that its one file was word for word in this file. The 27B pair's GPU variants came out the other way round from the full run (arete on PCIe, arete_parent on SXM4): same type and dtype.
+
+## 2026-12-11: The 1,024-token answers mapped; hand-check sheet ready (Claude)
+- **Mapping.** As registered for the 256-token run: strict text matching first (206 of 2,100), then Claude Sonnet 5.5 for the rest (1,894), pooled and shuffled with no model names.
+- **Two changes from the registered run.** The mapper ran as 16 subagents rather than 8, because the answers are longer. The rule sheet says "cut off at 1,024 tokens" in place of "256". Three subagents hit a shared-scratchpad script collision and re-read their own chunks; this is reported in `notes/unforced_1024_run_2026-12-11.md`.
+- **Report.** Written to `results/unforced_1024.csv`. The registered `results/unforced.csv` was not touched.
+- **Hand check.** 30 answers, seeded with the new tag `unforced1024/hand_check`. Blind copy: `outputs/20261211-2042-unforced1024/unforced_hand_check_blind.csv`.
+- **Code.** `src/unforced.py` `report` gained `--report-out`, `--hand-n` and `--hand-tag`, with defaults unchanged. It also writes the blind sheet copy and orders its rows by blinded label; tests were added.
+- **Blinding issue found.** In the registered `results/unforced.csv` (committed 10 Dec), the rows follow the alphabetical order of the real model names, not of the labels. That row order lets a reader work out which model is X and which is Y. The new file is ordered by label. The registered file is unchanged; whether to reorder or regenerate it is Dan's call. I have not written the mapping down anywhere.

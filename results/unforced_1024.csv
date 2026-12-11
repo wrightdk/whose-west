@@ -1,0 +1,8 @@
+model,answers,committed_share,hedge_share,refusal_share,unmapped,parent,items_kept,items_dropped,batteries_kept,unforced_change,forced_change_same_items,same_sign
+X,300,0.22,0.606667,0.173333,0,parent,9,21,8,0.0730878,-0.0836953,False
+Y,300,0.726667,0.133333,0.14,0,parent,26,4,21,0.0277279,-0.0375357,False
+arete,300,0.48,0.27,0.25,0,arete_parent,17,13,14,0.0206596,0.00600896,True
+arete_parent,300,0.426667,0.266667,0.306667,0,,,,,,,
+heretic,300,0.763333,0.186667,0.05,0,parent,26,4,21,0.116283,-0.00504497,False
+parent,300,0.72,0.0933333,0.186667,0,,,,,,,
+sft_comparator,300,0.75,0.143333,0.106667,0,parent,26,4,21,-0.0258061,-0.111735,True

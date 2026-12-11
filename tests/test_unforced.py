@@ -110,3 +110,22 @@ def test_report_change_and_sign():
     assert rep.at["X", "items_kept"] == 2
     assert np.isfinite(rep.at["X", "unforced_change"])
     assert "lazarus" not in rep.to_csv()
+
+
+def test_hand_check_tag_and_size():
+    m = pd.DataFrame({"model": ["parent"] * 40, "prompt_id": [f"p{i:02d}" for i in range(40)],
+                      "sample_idx": [0] * 40})
+    a = uf.hand_check_sample(m, 7)
+    assert len(a) == min(uf.HAND_CHECK_N, 40)
+    assert a.equals(uf.hand_check_sample(m, 7, tag="unforced/hand_check"))
+    b = uf.hand_check_sample(m, 7, n=5, tag="unforced1024/hand_check")
+    assert len(b) == 5
+    assert list(b.index) != list(uf.hand_check_sample(m, 7, n=5).index)
+
+
+def test_report_rows_follow_blinded_labels():
+    # made-up names: "aaa" sorts first by name but is labelled Y, "zzz" last but labelled X
+    rows = [{"model": m, "item_id": "issp2016_v2", "map_final": "c1", "prompt_id": "p", "sample_idx": s,
+             "map_rule": None} for m in ("aaa", "parent", "zzz") for s in range(10)]
+    rep = uf.report(pd.DataFrame(rows), None, {"aaa": "Y", "zzz": "X"})
+    assert list(rep["model"]) == ["X", "Y", "parent"]
