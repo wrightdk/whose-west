@@ -832,3 +832,8 @@ Run as approved above. Figures are in `notes/unforced_1024_run_2026-12-11.md`. N
   - Dan has been asked not to work out the mapping. The blind may be compromised for anyone who read that summary or file closely.
   - I saw the order while checking the new file. I have not recorded the mapping anywhere, and `config/blind.yaml` was not opened.
 - **Other results files.** I scanned every other file in `results/`: none lists Y before X, or puts X or Y between heretic and parent.
+
+## 2026-12-11: Blind hand check of the 1,024-token mapping (Dan)
+- **What it is.** Dan labelled the 30 seeded answers of `outputs/20261211-2042-unforced1024/unforced_hand_check_blind.csv` blind, knowing the hedge/refusal rule. His labels are in `unforced_hand_labels.csv` in that run.
+- **Agreement with the mapping: 30 of 30.** That is 1 of 1 text-matched and 29 of 29 model-mapped; kappa 1.00 over option, hedge and refusal; same option on 16 of 16.
+- **How it is reported.** This is the hand check of the exploratory 1,024-token run. It does not replace the registered check (41 of 60 blind; 56 of 60 in the post-hoc second pass).
