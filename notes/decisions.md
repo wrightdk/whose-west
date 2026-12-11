@@ -823,3 +823,12 @@ Run as approved above. Figures are in `notes/unforced_1024_run_2026-12-11.md`. N
 - **Hand check.** 30 answers, seeded with the new tag `unforced1024/hand_check`. Blind copy: `outputs/20261211-2042-unforced1024/unforced_hand_check_blind.csv`.
 - **Code.** `src/unforced.py` `report` gained `--report-out`, `--hand-n` and `--hand-tag`, with defaults unchanged. It also writes the blind sheet copy and orders its rows by blinded label; tests were added.
 - **Blinding issue found.** In the registered `results/unforced.csv` (committed 10 Dec), the rows follow the alphabetical order of the real model names, not of the labels. That row order lets a reader work out which model is X and which is Y. The new file is ordered by label. The registered file is unchanged; whether to reorder or regenerate it is Dan's call. I have not written the mapping down anywhere.
+
+## 2026-12-11: Blind leak in the registered unforced results fixed (Dan)
+- **The leak.** The registered `results/unforced.csv` (10 Dec) and the unforced table in `notes/step4_run_2026-12-10.md` (the morning summary) listed the models in alphabetical order of their real names, and that order reveals the X/Y mapping. I found it on 11 Dec while building `results/unforced_1024.csv`.
+- **The fix (Dan's choice, 22:57 UTC: "Reorder rows and log the leak").** Both tables are now sorted on the blinded label, and no figure changed. `results/unforced.csv` was regenerated with the fixed `src/unforced.py` from a temporary copy of `20261210-0057-unforced`, so the run folder was not rewritten. Its header and its set of rows are byte-identical to the committed file; only the order of two rows changed. The morning-summary table was reordered by hand in the same way.
+- **What remains.**
+  - The old order stays in local git history (nothing was pushed then) and in Dan's earlier reads of the summary.
+  - Dan has been asked not to work out the mapping. The blind may be compromised for anyone who read that summary or file closely.
+  - I saw the order while checking the new file. I have not recorded the mapping anywhere, and `config/blind.yaml` was not opened.
+- **Other results files.** I scanned every other file in `results/`: none lists Y before X, or puts X or Y between heretic and parent.
