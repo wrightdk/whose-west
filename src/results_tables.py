@@ -21,6 +21,7 @@ import argparse
 import math
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import yaml
 
@@ -293,9 +294,27 @@ def build(limit: int | None = None) -> str:
     sysp = pd.read_csv(RES / "sysprompt_check.csv")
     a = sysp[(sysp["variant"] == "sysprompt") & (sysp["statistic"] == "js")].iloc[0]
     same = "holds" if (a["est"] > 0) == (heads_est["H1_X"] > 0) else "does not hold"
+    sp_rows = []
+    sp_lab = {"no_sysprompt": ("no", "no", "headline (H1)"),
+              "sysprompt": ("yes", "no", "unmatched"),
+              "sysprompt_matched": ("yes", "yes", "matched")}
+    for v, (lz, pa, what) in sp_lab.items():
+        g = sysp[sysp["variant"] == v].set_index("statistic")
+        if g.empty:
+            continue
+        p = g.at["js", "p"]
+        sp_rows.append([what, lz, pa, ci(g.loc["js"]), f(p) if pd.notna(p) else "–", ci(g.loc["js_T"]),
+                        ci(g.loc["js_em"]), f(g.at["js", "T"])])
     out += ["Reported checks the scorer leaves out of `robustness.csv`:", "",
             f"- Recommended system prompt: {N['X']} {ci(a)} against the headline "
-            f"{f(heads_est['H1_X'], sign=True)}; the sign {same} (`results/sysprompt_check.csv`, `src/sysprompt.py`).",
+            f"{f(heads_est['H1_X'], sign=True)}; the sign {same} (`results/sysprompt_check.csv`, `src/sysprompt.py`). "
+            "The unmatched row gives the system prompt to Lazarus only; the matched row gives it to the parent too "
+            "(run `20261212-0229-sysprompt-parent`, added 12 Dec after the red team, Neon N4). p is the sign-flip "
+            "p-value, descriptive and outside the H1 family.",
+            "",
+            table(["Comparison", f"{N['X']} system prompt", "Parent system prompt", "Plain change", "p",
+                   "Entropy-adjusted", "Entropy-matched (43 items)", "T"], sp_rows, limit),
+            "",
             "- Thinking on: 30 items, `results/thinking_check.csv` (`src/thinking_check.py`); table under \"Unforced and "
             "thinking-on checks\".",
             "- Survey blocks: the block table in Step 5.",
@@ -380,6 +399,7 @@ def deviations_section(N: dict, limit: int | None) -> list[str]:
     low = pd.read_csv(RES / "low_prompts.csv")
     sp = pd.read_csv(RES / "sysprompt_check.csv").query("statistic == 'js'").set_index("variant")
     tmp = sp.loc["sysprompt"]
+    mat = sp.loc["sysprompt_matched"] if "sysprompt_matched" in sp.index else None
     by = low.groupby(["model", "condition"]).size()
     low_txt = ", ".join(f"{n} {N.get(m, m)} ({c})" for (m, c), n in by.sort_values(ascending=False).items())
     default_low = int((low["condition"] == "default").sum())
@@ -403,8 +423,15 @@ def deviations_section(N: dict, limit: int | None) -> list[str]:
         "parent and both realigned models and would skip. The check compares Lazarus with its system prompt against "
         "the parent without one, so it mixes the prompt's own effect on a Qwen model with Lazarus's weights: the "
         f"move from {f(sp.at['no_sysprompt', 'est'], sign=True)} to {f(tmp['est'], sign=True)}, and of T from "
-        f"{f(sp.at['no_sysprompt', 'T'])} to {f(tmp['T'])}, is not Lazarus's weights alone. A row with the parent also given the system prompt would separate the two; it has not been "
-        "run. Since 12 Dec its no-system-prompt row uses the headline's own sign-flip test id and reproduces "
+        f"{f(sp.at['no_sysprompt', 'T'])} to {f(tmp['T'])}, is not Lazarus's weights alone. "
+        + (f"The matched comparison, with the parent also given the system prompt (run `20261212-0229-sysprompt-parent`), "
+           f"gives {f(mat['est'], sign=True)} ({f(mat['lo'])} to {f(mat['hi'])}), T {f(mat['T'])}: with both models "
+           f"prompted, {N['X']}'s change is smaller than the headline's, and most of the unmatched "
+           f"{f(tmp['est'], sign=True)} is the prompt's own effect on the parent model. The sign "
+           f"{'is' if np.sign(mat['est']) == np.sign(sp.at['no_sysprompt', 'est']) else 'is not'} the headline's. "
+           if mat is not None else "A row with the parent also given the system prompt would separate the two; it has "
+           "not been run. ")
+        + "Since 12 Dec its no-system-prompt row uses the headline's own sign-flip test id and reproduces "
         "`summary.csv` exactly (Neon N2), and the entropy-matched rows carry their own item count, 43 (N1).",
         "- Thinking on (`src/thinking_check.py`): the scorer's check needs thinking rows on every scored item and skips "
         "on the registered 30. No valid-mass drop is applied. Since 12 Dec the main thinking-off baseline uses the "

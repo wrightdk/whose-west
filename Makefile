@@ -72,6 +72,7 @@ report:
 FULL_RUN     = 20261210-0055-full
 THINK_RUNS   = --run 20261210-0122-thinking --run 20261210-1029-thinking
 SYSP_RUN     = 20261211-2327-sysprompt
+SYSP_PARENT_RUN = 20261212-0229-sysprompt-parent
 UNF_RUN      = 20261210-0057-unforced
 UNF1024_RUN  = 20261211-2042-unforced1024
 MAP_MODEL    = claude-sonnet-5-5
@@ -84,7 +85,7 @@ rescore:
 	uv sync --frozen
 	uv run --frozen python -m src.score --run $(FULL_RUN) $(THINK_RUNS)
 	uv run --frozen python -m src.thinking_check --run $(FULL_RUN) $(THINK_RUNS)
-	uv run --frozen python -m src.sysprompt score --run $(FULL_RUN) --run $(SYSP_RUN)
+	uv run --frozen python -m src.sysprompt score --run $(FULL_RUN) --run $(SYSP_RUN) --run $(SYSP_PARENT_RUN)
 	uv run --frozen python -m src.unforced report --run-id $(UNF_RUN) --llm-model $(MAP_MODEL)
 	uv run --frozen python -m src.unforced report --run-id $(UNF1024_RUN) --llm-model $(MAP_MODEL) \
 		--report-out results/unforced_1024.csv --hand-n 30 --hand-tag unforced1024/hand_check

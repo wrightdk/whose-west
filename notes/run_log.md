@@ -52,3 +52,4 @@
 - 20261211-2042-unforced1024 | robustness | arete_parent | 8c0b3d30f3 | NVIDIA A100-SXM4-80GB | rows 300 | 2026-12-11 | GPU min 35.7
 - 20261211-2042-unforced1024 | robustness | arete | 108f0afbdc | NVIDIA A100 80GB PCIe | rows 300 | 2026-12-11 | GPU min 23.2
 - 20261211-2327-sysprompt | robustness | lazarus | 75fb1dfc26 | NVIDIA L4 | rows 438 | 2026-12-11 | GPU min 4.5
+- 20261212-0229-sysprompt-parent | robustness | parent | 851bf6e806 | NVIDIA L4 | rows 438 | 2026-12-12 | GPU min 4.3
