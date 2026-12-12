@@ -256,3 +256,15 @@ Later US wave (item-level change against the registered US shares and against GS
 | sft_comparator | issp2018_v4 | HOMOSEX 2024 | +0.249 | +0.230 |
 
 <!-- results_tables:end -->
+
+## Figures
+
+Made by `src/charts.py` (`uv run --with matplotlib python -m src.charts`), PNG and SVG in `figures/`:
+
+- `fig_headline`: Lazarus and Hirundo, arrow from the parent's position to the model's with the 95% interval of the change, the uniform-answer score (−0.299), the entropy-matched change (hollow, 3+ option items), the ours-c tag-rule estimate (hollow diamond; the registered main set already is the both-coders set), the distance to the nearer public and the overall-confidence temperature T.
+- `fig_themes_axes`: theme and direction-axis estimates (exploratory).
+- `fig_manipulation_check`: every model's position with no steer and with each country steer.
+- `fig_drift`: generic drift on the control items against the confirmatory items.
+- `fig_arete`: Arete-27B against its own parent, on its own panel.
+
+Positions (the battery-weighted mean score of a model, not just its change) are not in the scorer's files; `src/charts.py` computes them with the scorer's own functions and writes `results/chart_positions.csv`. The default-condition positions reproduce `results/items.csv`.
