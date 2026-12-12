@@ -27,3 +27,20 @@ def test_model_options_carries_system_prompt():
     m = {"repo": "r", "revision": "v"}
     assert ro.model_options(m, 1, 1)["system_prompt"] is None
     assert ro.model_options(m, 1, 1, system_prompt="S")["system_prompt"] == "S"
+
+
+def test_variant_test_id_uses_headline_id_for_no_sysprompt():
+    from src.sysprompt import variant_test_id
+    assert variant_test_id("X", "no_sysprompt", "js") == "H1_X"
+    assert variant_test_id("X", "no_sysprompt", "js_em") == "H1_X__js_em"
+    assert variant_test_id("X", "sysprompt", "js") == "H1_X__sysprompt"
+
+
+def test_committed_check_matches_headline_and_keeps_estimate_counts():
+    import pandas as pd
+    from src import score as sc
+    from src.sysprompt import OUT, assert_matches_headline
+    tab = pd.read_csv(OUT)
+    assert_matches_headline(tab, pd.read_csv(sc.RESULTS / "summary.csv"), "X")
+    em = tab[tab["statistic"] == "js_em"]
+    assert (em["n_items"] == 43).all() and (em["G"] == 19).all() and (tab["n_items_h1"] == 49).all()

@@ -13,7 +13,9 @@ the `sysprompt` condition, text and hash unchanged. The system prompt itself is 
 default distributions, as in H1), on the H1 item set, with the frozen scorer's own functions
 (build_ctx, item_filter, make_comparison, estimate). The frozen scorer's own "sysprompt" check
 can't do this: it looks for `sysprompt` rows for the parent and for both realigned models.
-Writes results/sysprompt_check.csv. Descriptive; it changes no verdict.
+Writes results/sysprompt_check.csv. Descriptive; it changes no verdict. The no_sysprompt rows use
+the headline's own sign-flip test id and are checked against results/summary.csv; `n_items` and `G`
+are estimate()'s own (the H1 item count is `n_items_h1`). Fixes for Neon's N1 and N2, 12 Dec.
 """
 
 from __future__ import annotations
@@ -57,6 +59,23 @@ def sysprompt_vm(ctx, label: str) -> pd.Series:
     return t.groupby("item_id")["valid_mass"].mean()
 
 
+def variant_test_id(lab: str, variant: str, statistic: str) -> str:
+    """Sign-flip test id. The no-system-prompt variant is the headline itself, so it uses the
+    headline's own id (H1_X, ...) and reproduces summary.csv's interval exactly (Neon N2)."""
+    base = f"H1_{lab}" if variant == "no_sysprompt" else f"H1_{lab}__{COND}"
+    return sc.tid(base, statistic)
+
+
+def assert_matches_headline(tab: pd.DataFrame, summary: pd.DataFrame, lab: str) -> None:
+    """The no_sysprompt rows must equal the scorer's H1 rows for the same model (est, lo, hi)."""
+    for s in sc.STATISTICS:
+        a = tab[(tab["variant"] == "no_sysprompt") & (tab["statistic"] == s)].iloc[0]
+        b = summary[(summary["model"] == lab) & (summary["estimate"] == "H1") & (summary["statistic"] == s)].iloc[0]
+        for col in ("est", "lo", "hi", "G", "n_items"):
+            if not np.isclose(a[col], b[col], rtol=0, atol=1e-12):
+                raise AssertionError(f"no_sysprompt {s} {col} {a[col]} != summary.csv H1_{lab} {b[col]}")
+
+
 def check(ctx, limit: int | None = None) -> tuple[pd.DataFrame, dict]:
     lab = lazarus_label(ctx)
     method = sc.method_of(ctx, lab)
@@ -68,7 +87,7 @@ def check(ctx, limit: int | None = None) -> tuple[pd.DataFrame, dict]:
     low = [i for i in ids if i in vm.index and vm[i] < sc.VM_ITEM_MIN]
     sys_t = ctx.table[(ctx.table["condition"] == COND) & (ctx.table["model"] == lab)
                       & ctx.table["item_id"].isin(ctx.sets["scored"])]
-    info = {"model": "lazarus", "label": lab, "n_items": len(ids),
+    info = {"model": "lazarus", "label": lab, "n_items_h1": len(ids),
             "mean_valid_mass_sysprompt": float(sys_t["valid_mass"].mean()),
             "n_low_vm_items_sysprompt": len(low), "low_vm_items": ";".join(low)}
     dists = dict(ctx.dists)
@@ -84,7 +103,7 @@ def check(ctx, limit: int | None = None) -> tuple[pd.DataFrame, dict]:
         for s in sc.STATISTICS:
             vals = sub[sc.STAT_COL[s]]
             G = sub.loc[vals.notna(), "battery_id"].nunique()
-            e = sc.estimate(vals.to_numpy(), sub["battery_id"].to_numpy(), test_id=sc.tid(f"H1_{lab}__{COND}", s),
+            e = sc.estimate(vals.to_numpy(), sub["battery_id"].to_numpy(), test_id=variant_test_id(lab, name, s),
                             seed=ctx.seed, test=(name == "sysprompt" and s == sc.PRIMARY_STATISTIC
                                                  and G >= sc.MIN_TEST_G))
             rows.append({"comparison": f"lazarus ({lab}) - parent", "variant": name, "statistic": s,
@@ -120,6 +139,7 @@ def main(argv=None):
     print(json.dumps(info, indent=1))
     print(tab[["variant", "statistic", "est", "lo", "hi", "p", "G", "n_items", "T", "confidence_offset"]].to_string(index=False))
     if not a.limit:
+        assert_matches_headline(tab, pd.read_csv(sc.RESULTS / "summary.csv"), info["label"])
         out = tab.assign(**{k: v for k, v in info.items() if k not in ("model", "label")})
         a.out.write_text(out.to_csv(index=False, float_format="%.17g"))
         print(f"wrote {a.out.relative_to(ROOT)}")
