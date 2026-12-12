@@ -1,4 +1,4 @@
-.PHONY: items codes prompts templates run fetch check score probes probes-pilot probes-parent-pilot probes-parent-confirmatory report reproduce
+.PHONY: items codes prompts templates run fetch check score probes probes-pilot probes-parent-pilot probes-parent-confirmatory report rescore reproduce
 
 ADAPTERS = issp2016 issp2018 issp2021 issp2021_gb evs_wvs pew2015
 
@@ -64,6 +64,40 @@ probes-parent-confirmatory:
 report:
 	@echo "not yet implemented"
 
+# Step 7: clean rerun. `make reproduce` clones the repo fresh (from GitHub by default) into a temporary
+# folder, reruns every deterministic step that writes results/, notes/results.md and figures/ from the
+# committed outputs (no Modal, no model calls), then fails unless the clone's working tree is unchanged:
+# every regenerated file must be byte-for-byte what is committed. `make rescore` is the same steps in
+# the current checkout. The clone is left in REPRO_DIR (default /tmp/whose-west-reproduce) for inspection.
+FULL_RUN     = 20261210-0055-full
+THINK_RUNS   = --run 20261210-0122-thinking --run 20261210-1029-thinking
+SYSP_RUN     = 20261211-2327-sysprompt
+UNF_RUN      = 20261210-0057-unforced
+UNF1024_RUN  = 20261211-2042-unforced1024
+MAP_MODEL    = claude-sonnet-5-5
+MPL          = matplotlib==3.11.2
+REPRO_REPO  ?= https://github.com/wrightdk/whose-west.git
+REPRO_REF   ?= main
+REPRO_DIR   ?= /tmp/whose-west-reproduce
+
+rescore:
+	uv sync --frozen
+	uv run --frozen python -m src.score --run $(FULL_RUN) $(THINK_RUNS)
+	uv run --frozen python -m src.thinking_check --run $(FULL_RUN) $(THINK_RUNS)
+	uv run --frozen python -m src.sysprompt score --run $(FULL_RUN) --run $(SYSP_RUN)
+	uv run --frozen python -m src.unforced report --run-id $(UNF_RUN) --llm-model $(MAP_MODEL)
+	uv run --frozen python -m src.unforced report --run-id $(UNF1024_RUN) --llm-model $(MAP_MODEL) \
+		--report-out results/unforced_1024.csv --hand-n 30 --hand-tag unforced1024/hand_check
+	uv run --frozen python -m src.h4_qualifiers
+	uv run --frozen python -m src.results_tables
+	uv run --frozen --with $(MPL) python -m src.charts --run $(FULL_RUN)
+
 reproduce:
-	@echo "not yet implemented"
+	@test ! -e $(REPRO_DIR) || { echo "$(REPRO_DIR) already exists: remove it or set REPRO_DIR"; exit 1; }
+	git clone --quiet --branch $(REPRO_REF) $(REPRO_REPO) $(REPRO_DIR)
+	cd $(REPRO_DIR) && git log -1 --format='clean clone at %h (%s)'
+	$(MAKE) -C $(REPRO_DIR) -f $(abspath $(firstword $(MAKEFILE_LIST))) rescore
+	@cd $(REPRO_DIR) && if [ -z "$$(git status --porcelain)" ]; then \
+		echo "REPRODUCED: every regenerated file is identical to the committed one ($(REPRO_DIR))"; \
+	else git status --porcelain; git diff --stat; echo "NOT REPRODUCED: files above differ"; exit 1; fi
 

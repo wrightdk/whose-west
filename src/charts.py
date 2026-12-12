@@ -64,7 +64,9 @@ def check_positions(pos: pd.DataFrame) -> None:
 
 def _style(plt):
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
-                         "axes.spines.left": False, "svg.fonttype": "none", "font.family": "DejaVu Sans"})
+                         "axes.spines.left": False, "svg.fonttype": "none", "font.family": "DejaVu Sans",
+                         # fixed salt makes SVG element ids deterministic, so `make reproduce` can compare figures byte-for-byte
+                         "svg.hashsalt": "whose-west"})
 
 
 def _save(fig, name: str) -> list[Path]:
