@@ -43,3 +43,18 @@ def test_thinking_check_all_models_limit(tmp_path):
     assert js.loc[["H1_X", "H1_Y", "H2"], "vm_model_on"].isna().all()
     assert js.loc["H4", "vm_model_on"] > 0.9
     assert "lazarus" not in tab.to_csv() and "hirundo" not in tab.to_csv()
+
+
+@pytest.mark.skipif(not all((sc.OUTPUTS / r).exists() for r in RUNS), reason="Step 4 outputs not present")
+def test_matched_baseline_columns(tmp_path):
+    tab = tc.main(sum((["--run", r] for r in RUNS), []) + ["--limit", "4", "--out", str(tmp_path / "t.csv")])
+    for c in ("est_off", "lo_off", "hi_off", "same_sign", "est_off_all", "lo_off_all", "hi_off_all", "same_sign_all"):
+        assert c in tab.columns
+    js = tab[tab["statistic"] == "js"]
+    assert (js["est_off"] != js["est_off_all"]).any()   # w1 first-ordering only vs every prompt
+
+
+def test_committed_matched_baseline_values():
+    import pandas as pd
+    js = pd.read_csv(sc.RESULTS / "thinking_check.csv").query("statistic == 'js'").set_index("test")
+    assert abs(js.at["H1_X", "est_off"] - (-0.0577)) < 5e-5 and abs(js.at["H1_X", "est_off_all"] - (-0.0383)) < 5e-5
